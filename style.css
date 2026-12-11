@@ -616,7 +616,42 @@ main {
     font-size: 15px;
 }
 
+/* ---------- AD SLOTS ---------- */
+
+.ad-slot {
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 40px auto 0;
+
+    min-height: 100px;
+
+    text-align: center;
+}
+
+.ad-label {
+
+    display: block;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    color: #64748b;
+
+    margin-bottom: 6px;
+}
+
 /* ---------- FOOTER ---------- */
+
+footer a {
+
+    color: #94a3b8;
+}
 
 footer {
 
@@ -696,4 +731,4 @@ footer {
     .seo-container h2 {
         font-size: 28px;
     }
-}
+}
