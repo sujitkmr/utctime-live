@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>World Time Zones List & Time Zone Converter – UTC Time Live</title>
+
+    <meta
+        name="description"
+        content="Live list of every world time zone with current time and UTC offset, searchable and sortable, plus a time zone converter. Works fully in your browser.">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="canonical" href="https://utctime.live/time-zones.html">
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div
+        class="logo"
+        onclick="window.location.href='index.html';"
+        style="cursor:pointer;"
+    >
+        UTC Time
+    </div>
+
+    <nav>
+        <a href="index.html">
+            Home
+        </a>
+    </nav>
+
+</header>
+
+<main class="tool-page">
+
+    <div class="tool-wrap">
+
+        <section class="tool-card">
+
+            <h1>Time Zone Converter</h1>
+
+            <p class="lead">Convert a date and time from one time zone to another.</p>
+
+            <div class="form-row">
+                <div class="field">
+                    <label for="convWhen">Date and time</label>
+                    <input type="datetime-local" id="convWhen">
+                </div>
+                <div class="field">
+                    <label for="convFrom">From</label>
+                    <select id="convFrom"></select>
+                </div>
+                <div class="field">
+                    <label for="convTo">To</label>
+                    <select id="convTo"></select>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn" id="convSwap">⇄ Swap</button>
+                <button class="btn" id="convNow">Now</button>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat">
+                    <div class="stat-label" id="convFromLabel">From</div>
+                    <div class="stat-value" id="convFromOut"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label" id="convToLabel">To</div>
+                    <div class="stat-value" id="convToOut"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">UTC</div>
+                    <div class="stat-value" id="convUtcOut"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="tool-card">
+
+            <h2>All World Time Zones</h2>
+
+            <div class="form-row">
+                <div class="field">
+                    <label for="zoneSearch">Search</label>
+                    <input class="search-input" id="zoneSearch" type="search"
+                        placeholder="City, region or offset, e.g. Tokyo or +05:30">
+                </div>
+                <div class="field">
+                    <label for="zoneSort">Sort by</label>
+                    <select id="zoneSort">
+                        <option value="offset">UTC offset</option>
+                        <option value="name">Name</option>
+                    </select>
+                </div>
+                <div class="toggle" style="margin:0;">
+                    <button id="btn24" class="active">24h</button>
+                    <button id="btn12">12h</button>
+                </div>
+            </div>
+
+            <p class="muted" id="zoneCount"></p>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time zone</th>
+                            <th>Local time</th>
+                            <th>Date</th>
+                            <th>UTC offset</th>
+                            <th>Abbr.</th>
+                        </tr>
+                    </thead>
+                    <tbody id="zoneBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <nav class="footer-links" aria-label="Site pages">
+        <a href="current-time.html">Current Time Now</a>
+        <a href="time-zone.html">Current Time Zone</a>
+        <a href="time-zones.html" aria-current="page">Time Zones</a>
+        <a href="this-day-in-history.html">This Day in History</a>
+        <a href="countdown.html">Countdown</a>
+        <a href="timer.html">Timer</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="faq.html">FAQ</a>
+        <a href="how-to-use.html">How to Use UTC Time Live</a>
+    </nav>
+
+    <div class="footer-meta">
+        © 2026 UTC Time Live · v1.2.0
+    </div>
+
+</footer>
+
+<script src="tools.js"></script>
+<script>
+(function () {
+
+    const mine = UTL.userTimeZone();
+    const zones = UTL.allTimeZones();
+    const el = id => document.getElementById(id);
+    let format = "24";
+
+    /* ---------- CONVERTER ---------- */
+
+    [el("convFrom"), el("convTo")].forEach(sel => {
+        zones.forEach(z => {
+            const o = document.createElement("option");
+            o.value = z;
+            o.textContent = z.replace(/_/g, " ");
+            sel.appendChild(o);
+        });
+    });
+
+    el("convFrom").value = zones.includes(mine) ? mine : "UTC";
+    el("convTo").value = mine === "UTC" ? "Asia/Kolkata" : "UTC";
+
+    function setNow() {
+        const now = new Date();
+        const off = UTL.offsetMinutes(el("convFrom").value, now);
+        const local = new Date(now.getTime() + off * 60000);
+        el("convWhen").value = local.toISOString().slice(0, 16);
+        convert();
+    }
+
+    function full(date, tz) {
+        return UTL.timeString(date, tz, format, false) + ", " +
+            new Intl.DateTimeFormat("en-US", {
+                timeZone: tz, weekday: "short", month: "short", day: "numeric", year: "numeric"
+            }).format(date) + " (" + UTL.formatOffset(UTL.offsetMinutes(tz, date)) + ")";
+    }
+
+    function convert() {
+        const v = el("convWhen").value;
+        const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v);
+        const from = el("convFrom").value, to = el("convTo").value;
+        el("convFromLabel").textContent = from.replace(/_/g, " ");
+        el("convToLabel").textContent = to.replace(/_/g, " ");
+        if (!m) {
+            el("convFromOut").textContent = el("convToOut").textContent = el("convUtcOut").textContent = "–";
+            return;
+        }
+        const date = UTL.zonedToDate(+m[1], +m[2], +m[3], +m[4], +m[5], from);
+        el("convFromOut").textContent = full(date, from);
+        el("convToOut").textContent = full(date, to);
+        el("convUtcOut").textContent = full(date, "UTC");
+    }
+
+    ["convWhen", "convFrom", "convTo"].forEach(id => el(id).addEventListener("input", convert));
+    ["convFrom", "convTo"].forEach(id => el(id).addEventListener("change", convert));
+
+    el("convSwap").addEventListener("click", () => {
+        const a = el("convFrom").value;
+        el("convFrom").value = el("convTo").value;
+        el("convTo").value = a;
+        convert();
+    });
+
+    el("convNow").addEventListener("click", setNow);
+
+    /* ---------- TABLE ---------- */
+
+    const rows = zones.map(z => {
+        const tr = document.createElement("tr");
+        if (z === mine) tr.className = "mine";
+        tr.innerHTML = "<td class='zone'></td><td></td><td></td><td></td><td></td>";
+        tr.cells[0].textContent = z.replace(/_/g, " ") + (z === mine ? " (you)" : "");
+        return { zone: z, tr, off: 0, search: z.toLowerCase().replace(/_/g, " ") };
+    });
+
+    function fillTable() {
+        const now = new Date();
+        const dateFmt = {};
+        rows.forEach(r => {
+            r.off = UTL.offsetMinutes(r.zone, now);
+            r.offText = UTL.formatOffset(r.off);
+            r.tr.cells[1].textContent = UTL.timeString(now, r.zone, format);
+            r.tr.cells[2].textContent = new Intl.DateTimeFormat("en-US", {
+                timeZone: r.zone, weekday: "short", month: "short", day: "numeric"
+            }).format(now);
+            r.tr.cells[3].textContent = r.offText;
+            if (!r.abbr) {
+                r.abbr = UTL.zoneName(r.zone, "short", now);
+                r.tr.cells[4].textContent = r.abbr;
+            }
+        });
+    }
+
+    function layout() {
+        const q = el("zoneSearch").value.trim().toLowerCase();
+        const sort = el("zoneSort").value;
+        const list = rows.filter(r =>
+            !q || r.search.includes(q) || r.offText.toLowerCase().includes(q) ||
+            (r.abbr || "").toLowerCase().includes(q));
+        list.sort((a, b) => sort === "name"
+            ? a.zone.localeCompare(b.zone)
+            : a.off - b.off || a.zone.localeCompare(b.zone));
+        const body = el("zoneBody");
+        body.textContent = "";
+        list.forEach(r => body.appendChild(r.tr));
+        el("zoneCount").textContent = list.length + " of " + rows.length + " time zones";
+    }
+
+    el("zoneSearch").addEventListener("input", layout);
+    el("zoneSort").addEventListener("change", layout);
+
+    /* Update the visible clock column every second; cheap enough for ~420 rows */
+
+    UTL.bindFormatToggle(el("btn24"), el("btn12"), f => {
+        format = f;
+        fillTable();
+        convert();
+    });
+
+    fillTable();
+    layout();
+    setNow();
+    setInterval(fillTable, 1000);
+
+})();
+</script>
+</body>
+</html>

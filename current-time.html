@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Current Time Now | Exact Local Time Clock – UTC Time Live</title>
+
+    <meta
+        name="description"
+        content="Exact current local time now with seconds, today's date, your time zone, UTC offset, Unix timestamp, day of year and week number.">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="canonical" href="https://utctime.live/current-time.html">
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div
+        class="logo"
+        onclick="window.location.href='index.html';"
+        style="cursor:pointer;"
+    >
+        UTC Time
+    </div>
+
+    <nav>
+        <a href="index.html">
+            Home
+        </a>
+    </nav>
+
+</header>
+
+<main class="tool-page">
+
+    <div class="tool-wrap">
+
+        <section class="tool-card">
+
+            <h1 class="center">Current Time Now</h1>
+
+            <p class="lead center">
+                Your exact local time, taken from your device clock and updated every second.
+            </p>
+
+            <div class="big-clock" id="localClock">00:00:00</div>
+
+            <div class="big-date" id="localDate"></div>
+
+            <p class="center muted" id="localZone"></p>
+
+            <div class="toggle">
+                <button id="btn24" class="active">24 Hour</button>
+                <button id="btn12">12 Hour (AM/PM)</button>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat">
+                    <div class="stat-label">UTC time</div>
+                    <div class="stat-value" id="utcNow"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">UTC offset</div>
+                    <div class="stat-value" id="offsetNow"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Unix timestamp</div>
+                    <div class="stat-value" id="unixNow"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Day of year</div>
+                    <div class="stat-value" id="doyNow"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">ISO week</div>
+                    <div class="stat-value" id="weekNow"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">ISO 8601</div>
+                    <div class="stat-value" id="isoNow"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="tool-card">
+            <h2>About the current time</h2>
+            <p>
+                This clock shows the time in the time zone your device is set to. If it looks wrong,
+                check the date, time and time zone settings on your phone or computer. The UTC time
+                and Unix timestamp shown above are the same everywhere in the world at this moment.
+            </p>
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <nav class="footer-links" aria-label="Site pages">
+        <a href="current-time.html" aria-current="page">Current Time Now</a>
+        <a href="time-zone.html">Current Time Zone</a>
+        <a href="time-zones.html">Time Zones</a>
+        <a href="this-day-in-history.html">This Day in History</a>
+        <a href="countdown.html">Countdown</a>
+        <a href="timer.html">Timer</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="faq.html">FAQ</a>
+        <a href="how-to-use.html">How to Use UTC Time Live</a>
+    </nav>
+
+    <div class="footer-meta">
+        © 2026 UTC Time Live · v1.2.0
+    </div>
+
+</footer>
+
+<script src="tools.js"></script>
+<script>
+(function () {
+
+    const tz = UTL.userTimeZone();
+    let format = "24";
+
+    const el = id => document.getElementById(id);
+
+    function tick() {
+
+        const now = new Date();
+        const off = UTL.offsetMinutes(tz, now);
+        const local = new Date(now.getTime() + off * 60000);
+        const y = local.getUTCFullYear();
+        const m = local.getUTCMonth() + 1;
+        const d = local.getUTCDate();
+
+        el("localClock").textContent = UTL.timeString(now, tz, format);
+        el("localDate").textContent = UTL.dateString(now, tz);
+        el("localZone").textContent = tz.replace(/_/g, " ") + " · " + UTL.zoneName(tz, "long", now);
+        el("utcNow").textContent = UTL.timeString(now, "UTC", format);
+        el("offsetNow").textContent = UTL.formatOffset(off);
+        el("unixNow").textContent = Math.floor(now.getTime() / 1000);
+        el("doyNow").textContent = UTL.dayOfYear(y, m, d) + " of " + (UTL.isLeap(y) ? 366 : 365);
+        el("weekNow").textContent = "Week " + UTL.isoWeek(y, m, d);
+        el("isoNow").textContent = now.toISOString().replace(/\.\d{3}Z$/, "Z");
+
+        document.title = UTL.timeString(now, tz, format) + " – Current Time Now";
+    }
+
+    UTL.bindFormatToggle(el("btn24"), el("btn12"), f => { format = f; tick(); });
+    setInterval(tick, 1000);
+
+})();
+</script>
+</body>
+</html>

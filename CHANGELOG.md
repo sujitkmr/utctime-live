@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0 (2026-12-14)
+
+- New pages: Current Time Now, Current Time Zone, Time Zones (live list + converter), This Day in History, Countdown, Timer & Stopwatch, Calendar, FAQ and How to Use.
+- New footer on every page linking to all tools and the Privacy Policy, with the version number.
+- This Day in History loads live from Wikipedia in the browser, with a fallback link if it can't connect.
+- Everything runs in the browser; no backend. Brand logo and dark theme unchanged.
+
 ## v1.1.0 (2026-12-14)
 
 - New: three Google AdSense ad slots (below the main clocks, between world clocks and info, above the footer).
