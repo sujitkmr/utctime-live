@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.1 (2026-12-14)
+
+- Work Hours is now second in the header menu, right after Home, on desktop and in the phone ☰ menu.
+- Work Hours Tracker is now the first link in the footer.
+
 ## v1.6.0 (2026-12-14)
 
 - Search engines: added `sitemap.xml` (all 12 pages) and `robots.txt` that points Google to it.
