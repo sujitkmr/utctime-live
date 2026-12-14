@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.1 (2026-12-14)
+
+- Fix: the ☰ menu button no longer shows on desktop. It now appears only on phones and small tablets (768px wide and below).
+- Laptops and smaller desktop windows show all header links, wrapping onto a second row when needed.
+- CSS and JS links now carry the version number, so browsers load the new files right after a release instead of an old cached copy.
+
 ## v1.3.0 (2026-12-14)
 
 - Header now links to Home, Current Time, My Time Zone, Time Zones, This Day in History, Countdown, Timer, Calendar and How to Use on every page.

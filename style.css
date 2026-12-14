@@ -1612,7 +1612,24 @@ footer {
     background: var(--button-hover);
 }
 
-@media (max-width: 1100px) {
+/* Laptops and small desktop windows: links wrap onto a second row */
+
+@media (max-width: 1199px) and (min-width: 769px) {
+
+    header {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .site-nav {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Phones and small tablets: links fold into the menu button */
+
+@media (max-width: 768px) {
 
     header {
         flex-wrap: wrap;
