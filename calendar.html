@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Calendar 2026 – Monthly Calendar with Week Numbers | UTC Time Live</title>
+
+    <meta
+        name="description"
+        content="Interactive monthly calendar with ISO week numbers, today's date highlighted, day of year and days between dates. Browse any month and year.">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="canonical" href="https://utctime.live/calendar.html">
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div
+        class="logo"
+        onclick="window.location.href='index.html';"
+        style="cursor:pointer;"
+    >
+        UTC Time
+    </div>
+
+    <nav>
+        <a href="index.html">
+            Home
+        </a>
+    </nav>
+
+</header>
+
+<main class="tool-page">
+
+    <div class="tool-wrap">
+
+        <section class="tool-card">
+
+            <div class="cal-head">
+                <button class="btn" id="calPrev" aria-label="Previous month">‹</button>
+                <h1 class="cal-title" id="calTitle">Calendar</h1>
+                <button class="btn" id="calNext" aria-label="Next month">›</button>
+            </div>
+
+            <div class="form-row">
+                <div class="field">
+                    <label for="calMonth">Month</label>
+                    <select id="calMonth"></select>
+                </div>
+                <div class="field">
+                    <label for="calYear">Year</label>
+                    <input id="calYear" type="number" min="1" max="9999">
+                </div>
+                <div class="field">
+                    <label for="calStart">Week starts on</label>
+                    <select id="calStart">
+                        <option value="1">Monday</option>
+                        <option value="0">Sunday</option>
+                    </select>
+                </div>
+                <button class="btn" id="calToday">Today</button>
+            </div>
+
+            <div class="cal-grid" id="calGrid"></div>
+
+        </section>
+
+        <section class="tool-card">
+
+            <h2 id="dayTitle">Selected day</h2>
+
+            <div class="stat-grid">
+                <div class="stat">
+                    <div class="stat-label">Day of year</div>
+                    <div class="stat-value" id="dayDoy"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">ISO week</div>
+                    <div class="stat-value" id="dayWeek"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">From today</div>
+                    <div class="stat-value" id="dayFrom"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Days left in year</div>
+                    <div class="stat-value" id="dayLeft"></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Quarter</div>
+                    <div class="stat-value" id="dayQuarter"></div>
+                </div>
+            </div>
+
+            <div class="btn-row" style="justify-content:flex-start;">
+                <a class="btn" id="dayHistory" href="this-day-in-history.html" style="text-decoration:none;">This day in history</a>
+                <a class="btn" id="dayCountdown" href="countdown.html" style="text-decoration:none;">Count down to this day</a>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <nav class="footer-links" aria-label="Site pages">
+        <a href="current-time.html">Current Time Now</a>
+        <a href="time-zone.html">Current Time Zone</a>
+        <a href="time-zones.html">Time Zones</a>
+        <a href="this-day-in-history.html">This Day in History</a>
+        <a href="countdown.html">Countdown</a>
+        <a href="timer.html">Timer</a>
+        <a href="calendar.html" aria-current="page">Calendar</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="faq.html">FAQ</a>
+        <a href="how-to-use.html">How to Use UTC Time Live</a>
+    </nav>
+
+    <div class="footer-meta">
+        © 2026 UTC Time Live · v1.2.0
+    </div>
+
+</footer>
+
+<script src="tools.js"></script>
+<script>
+(function () {
+
+    const el = id => document.getElementById(id);
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+        "August", "September", "October", "November", "December"];
+    const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    function todayParts() {
+        const t = new Date();
+        return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate() };
+    }
+
+    let today = todayParts();
+    let view = { y: today.y, m: today.m };
+    let selected = { ...today };
+    let weekStart = 1;
+
+    try {
+        const saved = localStorage.getItem("utl-weekstart");
+        if (saved === "0" || saved === "1") weekStart = +saved;
+    } catch (e) {}
+
+    MONTHS.forEach((name, i) => {
+        const o = document.createElement("option");
+        o.value = i + 1;
+        o.textContent = name;
+        el("calMonth").appendChild(o);
+    });
+    el("calStart").value = weekStart;
+
+    const utc = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
+    const parts = date => ({ y: date.getUTCFullYear(), m: date.getUTCMonth() + 1, d: date.getUTCDate() });
+    const same = (a, b) => a.y === b.y && a.m === b.m && a.d === b.d;
+
+    function render() {
+
+        today = todayParts();
+        el("calTitle").textContent = MONTHS[view.m - 1] + " " + view.y;
+        el("calMonth").value = view.m;
+        el("calYear").value = view.y;
+        document.title = MONTHS[view.m - 1] + " " + view.y + " Calendar – UTC Time Live";
+
+        const grid = el("calGrid");
+        grid.textContent = "";
+
+        const wk = document.createElement("div");
+        wk.className = "cal-dow";
+        wk.textContent = "Wk";
+        grid.appendChild(wk);
+
+        for (let i = 0; i < 7; i++) {
+            const h = document.createElement("div");
+            h.className = "cal-dow";
+            h.textContent = DOW[(weekStart + i) % 7];
+            grid.appendChild(h);
+        }
+
+        const first = utc(view.y, view.m, 1);
+        const lead = (first.getUTCDay() - weekStart + 7) % 7;
+        let cursor = utc(view.y, view.m, 1 - lead);
+
+        for (let row = 0; row < 6; row++) {
+
+            /* ISO week of the Thursday-ish middle of the row (Monday start) */
+            const mon = new Date(cursor.getTime() + ((1 - cursor.getUTCDay() + 7) % 7) * 86400000);
+            const p = parts(mon);
+            const w = document.createElement("div");
+            w.className = "cal-wk";
+            w.textContent = UTL.isoWeek(p.y, p.m, p.d);
+            grid.appendChild(w);
+
+            for (let i = 0; i < 7; i++) {
+                const dp = parts(cursor);
+                const b = document.createElement("button");
+                b.className = "cal-day";
+                if (dp.m !== view.m) b.classList.add("other");
+                const dow = cursor.getUTCDay();
+                if (dow === 0 || dow === 6) b.classList.add("weekend");
+                if (same(dp, today)) b.classList.add("today");
+                if (same(dp, selected)) b.classList.add("selected");
+                b.textContent = dp.d;
+                b.setAttribute("aria-label", UTL.dateString(cursor, "UTC"));
+                b.addEventListener("click", () => {
+                    selected = dp;
+                    if (dp.m !== view.m || dp.y !== view.y) view = { y: dp.y, m: dp.m };
+                    render();
+                });
+                grid.appendChild(b);
+                cursor = new Date(cursor.getTime() + 86400000);
+            }
+        }
+
+        renderDay();
+    }
+
+    function renderDay() {
+        const s = selected;
+        const date = utc(s.y, s.m, s.d);
+        const diff = Math.round((date - utc(today.y, today.m, today.d)) / 86400000);
+        const doy = UTL.dayOfYear(s.y, s.m, s.d);
+        const len = UTL.isLeap(s.y) ? 366 : 365;
+
+        el("dayTitle").textContent = UTL.dateString(date, "UTC");
+        el("dayDoy").textContent = doy + " of " + len;
+        el("dayWeek").textContent = "Week " + UTL.isoWeek(s.y, s.m, s.d);
+        el("dayFrom").textContent = diff === 0 ? "Today" :
+            Math.abs(diff).toLocaleString("en-US") + (Math.abs(diff) === 1 ? " day " : " days ") +
+            (diff > 0 ? "from now" : "ago");
+        el("dayLeft").textContent = len - doy;
+        el("dayQuarter").textContent = "Q" + Math.ceil(s.m / 3);
+        el("dayHistory").href = "this-day-in-history.html#" + UTL.pad(s.m) + "-" + UTL.pad(s.d);
+        el("dayCountdown").href = "countdown.html?" + new URLSearchParams({
+            n: UTL.dateString(date, "UTC"),
+            t: s.y + "-" + UTL.pad(s.m) + "-" + UTL.pad(s.d) + "T00:00",
+            z: UTL.userTimeZone()
+        }).toString();
+    }
+
+    function shiftMonth(delta) {
+        const d = utc(view.y, view.m + delta, 1);
+        view = { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1 };
+        render();
+    }
+
+    el("calPrev").addEventListener("click", () => shiftMonth(-1));
+    el("calNext").addEventListener("click", () => shiftMonth(1));
+    el("calMonth").addEventListener("change", e => { view.m = +e.target.value; render(); });
+    el("calYear").addEventListener("change", e => {
+        const y = parseInt(e.target.value, 10);
+        if (y >= 1 && y <= 9999) { view.y = y; }
+        render();
+    });
+    el("calStart").addEventListener("change", e => {
+        weekStart = +e.target.value;
+        try { localStorage.setItem("utl-weekstart", weekStart); } catch (err) {}
+        render();
+    });
+    el("calToday").addEventListener("click", () => {
+        today = todayParts();
+        view = { y: today.y, m: today.m };
+        selected = { ...today };
+        render();
+    });
+
+    document.addEventListener("keydown", e => {
+        if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+        if (e.key === "ArrowLeft") shiftMonth(-1);
+        if (e.key === "ArrowRight") shiftMonth(1);
+    });
+
+    render();
+
+    /* Roll over to the new day at midnight */
+    setInterval(() => {
+        const t = todayParts();
+        if (!same(t, today)) render();
+    }, 60000);
+
+})();
+</script>
+</body>
+</html>

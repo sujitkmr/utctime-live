@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Online Timer and Stopwatch – Free Countdown Timer with Alarm | UTC Time Live</title>
+
+    <meta
+        name="description"
+        content="Free online timer with alarm sound and a stopwatch with laps. Set hours, minutes and seconds or use quick presets. Works in your browser, no sign-up.">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="canonical" href="https://utctime.live/timer.html">
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div
+        class="logo"
+        onclick="window.location.href='index.html';"
+        style="cursor:pointer;"
+    >
+        UTC Time
+    </div>
+
+    <nav>
+        <a href="index.html">
+            Home
+        </a>
+    </nav>
+
+</header>
+
+<main class="tool-page">
+
+    <div class="tool-wrap">
+
+        <section class="tool-card">
+
+            <div class="toggle" style="margin-top:0;">
+                <button id="modeTimer" class="active">Timer</button>
+                <button id="modeWatch">Stopwatch</button>
+            </div>
+
+            <!-- TIMER -->
+            <div id="timerPanel">
+
+                <h1 class="center">Timer</h1>
+
+                <div class="big-clock" id="tDisplay">05:00</div>
+
+                <div class="done-banner" id="tDone" hidden>⏰ Time's up!</div>
+
+                <div class="form-row" id="tInputs" style="max-width:480px;margin:0 auto 10px;">
+                    <div class="field">
+                        <label for="tH">Hours</label>
+                        <input id="tH" type="number" min="0" max="99" value="0">
+                    </div>
+                    <div class="field">
+                        <label for="tM">Minutes</label>
+                        <input id="tM" type="number" min="0" max="59" value="5">
+                    </div>
+                    <div class="field">
+                        <label for="tS">Seconds</label>
+                        <input id="tS" type="number" min="0" max="59" value="0">
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn primary" id="tStart">Start</button>
+                    <button class="btn" id="tPause" disabled>Pause</button>
+                    <button class="btn" id="tReset">Reset</button>
+                </div>
+
+                <div class="btn-row" id="tPresets">
+                    <button class="btn chip" data-sec="60">1 min</button>
+                    <button class="btn chip" data-sec="180">3 min</button>
+                    <button class="btn chip" data-sec="300">5 min</button>
+                    <button class="btn chip" data-sec="600">10 min</button>
+                    <button class="btn chip" data-sec="900">15 min</button>
+                    <button class="btn chip" data-sec="1800">30 min</button>
+                    <button class="btn chip" data-sec="3600">1 hour</button>
+                </div>
+
+            </div>
+
+            <!-- STOPWATCH -->
+            <div id="watchPanel" hidden>
+
+                <h1 class="center">Stopwatch</h1>
+
+                <div class="big-clock accent" id="wDisplay">00:00.00</div>
+
+                <div class="btn-row">
+                    <button class="btn primary" id="wStart">Start</button>
+                    <button class="btn" id="wLap" disabled>Lap</button>
+                    <button class="btn" id="wReset">Reset</button>
+                </div>
+
+                <ol class="laps" id="wLaps"></ol>
+
+            </div>
+
+        </section>
+
+        <section class="tool-card">
+            <h2>How it works</h2>
+            <p>
+                The timer counts down from the time you set and plays a short alarm when it reaches
+                zero. It keeps accurate time even if you switch tabs. The stopwatch counts up with
+                hundredths of a second and records lap times. Keyboard: press <strong>Space</strong>
+                to start or pause.
+            </p>
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <nav class="footer-links" aria-label="Site pages">
+        <a href="current-time.html">Current Time Now</a>
+        <a href="time-zone.html">Current Time Zone</a>
+        <a href="time-zones.html">Time Zones</a>
+        <a href="this-day-in-history.html">This Day in History</a>
+        <a href="countdown.html">Countdown</a>
+        <a href="timer.html" aria-current="page">Timer</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="faq.html">FAQ</a>
+        <a href="how-to-use.html">How to Use UTC Time Live</a>
+    </nav>
+
+    <div class="footer-meta">
+        © 2026 UTC Time Live · v1.2.0
+    </div>
+
+</footer>
+
+<script src="tools.js"></script>
+<script>
+(function () {
+
+    const el = id => document.getElementById(id);
+
+    function fmt(ms, hundredths) {
+        const total = Math.max(0, ms);
+        const s = hundredths ? Math.floor(total / 1000) : Math.ceil(total / 1000);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor(s / 60) % 60;
+        const sec = s % 60;
+        let out = (h ? UTL.pad(h) + ":" : "") + UTL.pad(m) + ":" + UTL.pad(sec);
+        if (hundredths) out += "." + UTL.pad(Math.floor(total / 10) % 100);
+        return out;
+    }
+
+    /* ---------- MODE ---------- */
+
+    let mode = "timer";
+
+    function setMode(m) {
+        mode = m;
+        el("modeTimer").classList.toggle("active", m === "timer");
+        el("modeWatch").classList.toggle("active", m === "watch");
+        el("timerPanel").hidden = m !== "timer";
+        el("watchPanel").hidden = m !== "watch";
+        history.replaceState(null, "", m === "watch" ? "#stopwatch" : location.pathname);
+    }
+
+    el("modeTimer").addEventListener("click", () => setMode("timer"));
+    el("modeWatch").addEventListener("click", () => setMode("watch"));
+    if (location.hash === "#stopwatch") setMode("watch");
+
+    /* ---------- TIMER ---------- */
+
+    let duration = 300000;   /* ms set by the user */
+    let remaining = 300000;  /* ms left when paused */
+    let endAt = null;        /* timestamp when running */
+
+    function readInputs() {
+        const h = Math.min(99, Math.max(0, parseInt(el("tH").value, 10) || 0));
+        const m = Math.min(59, Math.max(0, parseInt(el("tM").value, 10) || 0));
+        const s = Math.min(59, Math.max(0, parseInt(el("tS").value, 10) || 0));
+        return (h * 3600 + m * 60 + s) * 1000;
+    }
+
+    function writeInputs(ms) {
+        const s = Math.round(ms / 1000);
+        el("tH").value = Math.floor(s / 3600);
+        el("tM").value = Math.floor(s / 60) % 60;
+        el("tS").value = s % 60;
+    }
+
+    function timerLeft() {
+        return endAt ? endAt - Date.now() : remaining;
+    }
+
+    function renderTimer() {
+        const left = timerLeft();
+        el("tDisplay").textContent = fmt(left, false);
+        if (endAt && left <= 0) {
+            endAt = null;
+            remaining = 0;
+            el("tDone").hidden = false;
+            el("tStart").disabled = false;
+            el("tPause").disabled = true;
+            el("tInputs").style.opacity = 1;
+            UTL.beep(5);
+            document.title = "⏰ Time's up! – Timer";
+            return;
+        }
+        if (endAt) document.title = fmt(left, false) + " – Timer";
+    }
+
+    function startTimer() {
+        if (endAt) return;
+        if (remaining <= 0 || remaining === duration) {
+            duration = readInputs();
+            remaining = duration;
+        }
+        if (remaining <= 0) return;
+        endAt = Date.now() + remaining;
+        el("tDone").hidden = true;
+        el("tStart").disabled = true;
+        el("tPause").disabled = false;
+        el("tInputs").style.opacity = 0.5;
+        UTL.beep(0); /* unlock audio on user gesture */
+        renderTimer();
+    }
+
+    function pauseTimer() {
+        if (!endAt) return;
+        remaining = Math.max(0, endAt - Date.now());
+        endAt = null;
+        el("tStart").disabled = false;
+        el("tStart").textContent = "Resume";
+        el("tPause").disabled = true;
+        document.title = "Paused – Timer";
+    }
+
+    function resetTimer() {
+        endAt = null;
+        duration = readInputs();
+        remaining = duration;
+        el("tDone").hidden = true;
+        el("tStart").disabled = false;
+        el("tStart").textContent = "Start";
+        el("tPause").disabled = true;
+        el("tInputs").style.opacity = 1;
+        document.title = "Online Timer and Stopwatch – UTC Time Live";
+        renderTimer();
+    }
+
+    el("tStart").addEventListener("click", startTimer);
+    el("tPause").addEventListener("click", pauseTimer);
+    el("tReset").addEventListener("click", resetTimer);
+
+    ["tH", "tM", "tS"].forEach(id => el(id).addEventListener("input", () => {
+        if (!endAt) resetTimer();
+    }));
+
+    el("tPresets").addEventListener("click", e => {
+        const b = e.target.closest("button[data-sec]");
+        if (!b) return;
+        endAt = null;
+        writeInputs(+b.dataset.sec * 1000);
+        resetTimer();
+        startTimer();
+    });
+
+    /* ---------- STOPWATCH ---------- */
+
+    let wStart = null;   /* timestamp when running */
+    let wElapsed = 0;    /* ms banked while paused */
+    let lastLap = 0;
+
+    function watchTime() {
+        return wElapsed + (wStart ? performance.now() - wStart : 0);
+    }
+
+    function renderWatch() {
+        el("wDisplay").textContent = fmt(watchTime(), true);
+    }
+
+    el("wStart").addEventListener("click", () => {
+        if (wStart) {
+            wElapsed += performance.now() - wStart;
+            wStart = null;
+            el("wStart").textContent = "Start";
+            el("wLap").disabled = true;
+        } else {
+            wStart = performance.now();
+            el("wStart").textContent = "Stop";
+            el("wLap").disabled = false;
+        }
+        renderWatch();
+    });
+
+    el("wLap").addEventListener("click", () => {
+        const t = watchTime();
+        const li = document.createElement("li");
+        const n = el("wLaps").children.length + 1;
+        li.innerHTML = "<span></span><span></span>";
+        li.children[0].textContent = "Lap " + n + "  (+" + fmt(t - lastLap, true) + ")";
+        li.children[1].textContent = fmt(t, true);
+        el("wLaps").prepend(li);
+        lastLap = t;
+    });
+
+    el("wReset").addEventListener("click", () => {
+        wStart = null;
+        wElapsed = 0;
+        lastLap = 0;
+        el("wStart").textContent = "Start";
+        el("wLap").disabled = true;
+        el("wLaps").textContent = "";
+        renderWatch();
+    });
+
+    /* ---------- KEYBOARD ---------- */
+
+    document.addEventListener("keydown", e => {
+        if (e.code !== "Space" || /INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
+        e.preventDefault();
+        if (mode === "timer") {
+            endAt ? pauseTimer() : startTimer();
+        } else {
+            el("wStart").click();
+        }
+    });
+
+    /* ---------- LOOP ---------- */
+
+    function loop() {
+        if (mode === "timer" || endAt) renderTimer();
+        if (wStart) renderWatch();
+        requestAnimationFrame(loop);
+    }
+
+    /* Keep the timer alarm working in background tabs, where animation frames pause */
+    setInterval(() => { if (endAt) renderTimer(); }, 500);
+
+    renderTimer();
+    renderWatch();
+    loop();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Countdown Timer to Any Date – New Year, Events & Deadlines | UTC Time Live</title>
+
+    <meta
+        name="description"
+        content="Free online countdown to any date and time. Count down to New Year, birthdays, holidays or deadlines, in any time zone, and share your countdown link.">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="canonical" href="https://utctime.live/countdown.html">
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div
+        class="logo"
+        onclick="window.location.href='index.html';"
+        style="cursor:pointer;"
+    >
+        UTC Time
+    </div>
+
+    <nav>
+        <a href="index.html">
+            Home
+        </a>
+    </nav>
+
+</header>
+
+<main class="tool-page">
+
+    <div class="tool-wrap">
+
+        <section class="tool-card">
+
+            <h1 class="center" id="cdTitle">Countdown</h1>
+
+            <p class="lead center" id="cdTarget"></p>
+
+            <div class="units" id="cdUnits">
+                <div class="unit"><div class="unit-num" id="cdDays">0</div><div class="unit-label">Days</div></div>
+                <div class="unit"><div class="unit-num" id="cdHours">00</div><div class="unit-label">Hours</div></div>
+                <div class="unit"><div class="unit-num" id="cdMins">00</div><div class="unit-label">Minutes</div></div>
+                <div class="unit"><div class="unit-num" id="cdSecs">00</div><div class="unit-label">Seconds</div></div>
+            </div>
+
+            <div class="done-banner" id="cdDone" hidden>🎉 It's time!</div>
+
+            <p class="center muted" id="cdTotal"></p>
+
+        </section>
+
+        <section class="tool-card">
+
+            <h2>Set your countdown</h2>
+
+            <div class="form-row">
+                <div class="field">
+                    <label for="cdName">Event name</label>
+                    <input id="cdName" type="text" maxlength="60" placeholder="e.g. My birthday">
+                </div>
+                <div class="field">
+                    <label for="cdWhen">Date and time</label>
+                    <input id="cdWhen" type="datetime-local">
+                </div>
+                <div class="field">
+                    <label for="cdZone">Time zone</label>
+                    <select id="cdZone"></select>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn primary" id="cdStart">Start countdown</button>
+                <button class="btn" id="cdShare">Copy share link</button>
+            </div>
+
+            <p class="center muted" id="cdMsg"></p>
+
+            <h3>Quick picks</h3>
+            <div class="btn-row" id="cdPresets" style="justify-content:flex-start;">
+                <button class="btn chip" data-preset="newyear">New Year</button>
+                <button class="btn chip" data-preset="christmas">Christmas</button>
+                <button class="btn chip" data-preset="midnight">Midnight tonight</button>
+                <button class="btn chip" data-preset="weekend">The weekend</button>
+                <button class="btn chip" data-preset="hour">Next full hour</button>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <nav class="footer-links" aria-label="Site pages">
+        <a href="current-time.html">Current Time Now</a>
+        <a href="time-zone.html">Current Time Zone</a>
+        <a href="time-zones.html">Time Zones</a>
+        <a href="this-day-in-history.html">This Day in History</a>
+        <a href="countdown.html" aria-current="page">Countdown</a>
+        <a href="timer.html">Timer</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="faq.html">FAQ</a>
+        <a href="how-to-use.html">How to Use UTC Time Live</a>
+    </nav>
+
+    <div class="footer-meta">
+        © 2026 UTC Time Live · v1.2.0
+    </div>
+
+</footer>
+
+<script src="tools.js"></script>
+<script>
+(function () {
+
+    const el = id => document.getElementById(id);
+    const mine = UTL.userTimeZone();
+    const zones = UTL.allTimeZones();
+
+    zones.forEach(z => {
+        const o = document.createElement("option");
+        o.value = z;
+        o.textContent = z.replace(/_/g, " ");
+        el("cdZone").appendChild(o);
+    });
+
+    let state = null; /* { name, when: "YYYY-MM-DDTHH:MM", zone, target: ms } */
+    let beeped = false;
+
+    function localParts(tz, date = new Date()) {
+        const off = UTL.offsetMinutes(tz, date);
+        const d = new Date(date.getTime() + off * 60000);
+        return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(),
+                 h: d.getUTCHours(), mi: d.getUTCMinutes(), dow: d.getUTCDay() };
+    }
+
+    function stamp(y, m, d, h = 0, mi = 0) {
+        const t = new Date(Date.UTC(y, m - 1, d, h, mi));
+        return t.toISOString().slice(0, 16);
+    }
+
+    function presetWhen(p, tz) {
+        const n = localParts(tz);
+        switch (p) {
+            case "newyear": return ["New Year " + (n.y + 1), stamp(n.y + 1, 1, 1)];
+            case "christmas": {
+                const y = (n.m === 12 && n.d >= 25) ? n.y + 1 : n.y;
+                return ["Christmas " + y, stamp(y, 12, 25)];
+            }
+            case "midnight": return ["Midnight", stamp(n.y, n.m, n.d + 1)];
+            case "weekend": {
+                const add = ((6 - n.dow + 7) % 7) || 7;
+                return ["The weekend", stamp(n.y, n.m, n.d + add)];
+            }
+            case "hour": return ["Next full hour", stamp(n.y, n.m, n.d, n.h + 1)];
+        }
+    }
+
+    function parse(when, zone) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(when || "");
+        if (!m || !zones.includes(zone)) return null;
+        return UTL.zonedToDate(+m[1], +m[2], +m[3], +m[4], +m[5], zone).getTime();
+    }
+
+    function apply(name, when, zone, save = true) {
+        const target = parse(when, zone);
+        if (target === null || isNaN(target)) {
+            el("cdMsg").textContent = "Please pick a valid date and time.";
+            return false;
+        }
+        state = { name: name || "Countdown", when, zone, target };
+        beeped = target <= Date.now();
+        el("cdName").value = name;
+        el("cdWhen").value = when;
+        el("cdZone").value = zone;
+        el("cdMsg").textContent = "";
+        if (save) {
+            try { localStorage.setItem("utl-countdown", JSON.stringify({ name, when, zone })); } catch (e) {}
+        }
+        const params = new URLSearchParams({ n: name, t: when, z: zone });
+        history.replaceState(null, "", "?" + params.toString());
+        tick();
+        return true;
+    }
+
+    function tick() {
+        if (!state) return;
+        const diff = state.target - Date.now();
+        const left = Math.max(0, diff);
+        const s = Math.floor(left / 1000);
+
+        el("cdDays").textContent = Math.floor(s / 86400);
+        el("cdHours").textContent = UTL.pad(Math.floor(s / 3600) % 24);
+        el("cdMins").textContent = UTL.pad(Math.floor(s / 60) % 60);
+        el("cdSecs").textContent = UTL.pad(s % 60);
+
+        el("cdTitle").textContent = state.name;
+        el("cdTarget").textContent = "Until " + UTL.dateString(new Date(state.target), state.zone) +
+            ", " + UTL.timeString(new Date(state.target), state.zone, UTL.getFormat(), false) +
+            " (" + state.zone.replace(/_/g, " ") + ")";
+        el("cdDone").hidden = diff > 0;
+        el("cdTotal").textContent = diff > 0
+            ? "That's " + s.toLocaleString("en-US") + " seconds, or " +
+              (s / 3600).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " hours."
+            : "";
+
+        document.title = (diff > 0
+            ? Math.floor(s / 86400) + "d " + UTL.pad(Math.floor(s / 3600) % 24) + ":" +
+              UTL.pad(Math.floor(s / 60) % 60) + ":" + UTL.pad(s % 60)
+            : "It's time!") + " – " + state.name;
+
+        if (diff <= 0 && !beeped) {
+            beeped = true;
+            UTL.beep(4);
+        }
+    }
+
+    el("cdStart").addEventListener("click", () =>
+        apply(el("cdName").value.trim(), el("cdWhen").value, el("cdZone").value));
+
+    el("cdPresets").addEventListener("click", e => {
+        const b = e.target.closest("button[data-preset]");
+        if (!b) return;
+        const zone = el("cdZone").value || mine;
+        const [name, when] = presetWhen(b.dataset.preset, zone);
+        apply(name, when, zone);
+    });
+
+    el("cdShare").addEventListener("click", async () => {
+        if (!state) {
+            el("cdMsg").textContent = "Start a countdown first.";
+            return;
+        }
+        const url = location.href;
+        try {
+            await navigator.clipboard.writeText(url);
+            el("cdMsg").textContent = "Link copied. Anyone who opens it sees the same countdown.";
+        } catch (e) {
+            el("cdMsg").textContent = url;
+        }
+    });
+
+    /* Load from link, then saved, then default to New Year */
+
+    const q = new URLSearchParams(location.search);
+    let loaded = false;
+    if (q.get("t")) {
+        loaded = apply(q.get("n") || "", q.get("t"), q.get("z") || mine, false);
+    }
+    if (!loaded) {
+        try {
+            const saved = JSON.parse(localStorage.getItem("utl-countdown") || "null");
+            if (saved && parse(saved.when, saved.zone) > Date.now()) {
+                loaded = apply(saved.name, saved.when, saved.zone, false);
+            }
+        } catch (e) {}
+    }
+    if (!loaded) {
+        el("cdZone").value = zones.includes(mine) ? mine : "UTC";
+        const [name, when] = presetWhen("newyear", el("cdZone").value);
+        apply(name, when, el("cdZone").value, false);
+    }
+
+    setInterval(tick, 250);
+
+})();
+</script>
+</body>
+</html>
