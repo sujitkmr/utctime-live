@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.2 (2026-12-14)
+
+- Header and footer now come from one shared template (`scripts/layout.py`), so every page, including Home and Privacy, has exactly the same logo, menu, footer and version.
+- Fix: header links no longer shift sideways between pages (the current page is underlined instead of bold, and space for the scrollbar is always reserved).
+- Fix: the logo is now a normal link to Home on every page (Home used to reload itself instead).
+- Privacy Policy page restyled to match the other pages, renamed from "UTC Time Utility" to "UTC Time Live", and updated to mention saved settings and the Wikipedia feed.
+- Tool pages now use the same content width as the Home page.
+
 ## v1.3.1 (2026-12-14)
 
 - Fix: the ☰ menu button no longer shows on desktop. It now appears only on phones and small tablets (768px wide and below).
