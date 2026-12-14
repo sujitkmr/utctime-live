@@ -4,6 +4,12 @@
 
 html {
     scroll-behavior: smooth;
+
+    /* Reserve scrollbar space so the header never shifts between short and long pages */
+    scrollbar-gutter: stable;
+
+    /* Dark behind the reserved scrollbar space too */
+    background: #020617;
 }
 
 :root {
@@ -84,6 +90,10 @@ header {
     color: #ffffff;
 
     letter-spacing: 0.4px;
+
+    text-decoration: none;
+
+    cursor: pointer;
 }
 
 nav a {
@@ -746,7 +756,7 @@ footer {
 
     width: 100%;
 
-    max-width: 1000px;
+    max-width: 1100px;
 }
 
 .tool-card {
@@ -1581,7 +1591,8 @@ footer {
 
     color: #ffffff;
 
-    font-weight: 700;
+    /* Underline instead of bold, so links never shift position between pages */
+    box-shadow: 0 2px 0 var(--utc-color);
 }
 
 .nav-toggle {
@@ -1671,5 +1682,7 @@ footer {
     .site-nav a[aria-current="page"] {
 
         background: var(--button-bg);
+
+        box-shadow: none;
     }
 }
