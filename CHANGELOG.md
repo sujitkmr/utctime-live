@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.1 (2026-12-14)
+
+- Work Hours Tracker: the Track my work hours button is now a professional emerald green, with matching hover, pressed and keyboard-focus states. White text on it meets WCAG AA contrast.
+
 ## v1.5.0 (2026-12-14)
 
 - Work Hours Tracker now has two ways to count: **Start now** (from the moment you press start) or **From my login time** (from the office login time you enter, e.g. 9:30 AM).

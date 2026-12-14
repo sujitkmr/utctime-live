@@ -1880,3 +1880,26 @@ footer {
     margin: 8px 0 0;
     text-align: center;
 }
+
+/* ---------- WORK HOURS: GREEN START BUTTON (v1.5.1) ---------- */
+
+.btn.wh-go {
+    background: #047857;
+    border-color: #10b981;
+    box-shadow: 0 8px 20px rgba(16,185,129,0.30);
+}
+
+.btn.wh-go:hover {
+    background: #059669;
+    box-shadow: 0 10px 24px rgba(16,185,129,0.40);
+}
+
+.btn.wh-go:active {
+    background: #065f46;
+    transform: translateY(0);
+}
+
+.btn.wh-go:focus-visible {
+    outline: 3px solid rgba(16,185,129,0.55);
+    outline-offset: 2px;
+}
