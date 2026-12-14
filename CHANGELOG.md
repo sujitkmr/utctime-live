@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.6.0 (2026-12-14)
+
+- Search engines: added `sitemap.xml` (all 12 pages) and `robots.txt` that points Google to it.
+- Home page: new search title and description, a canonical link, and one main heading (the IST clock title is now a sub-heading, looks the same).
+- Every page now has Open Graph and Twitter tags, so shared links show a title, description and preview image.
+- Structured data for Google: WebSite on the home page, WebApplication on each tool page, WebPage on Privacy, FAQ and How to Use.
+- New favicon and app icon (a clock), plus a 1200×630 share image.
+- `scripts/layout.py` now generates these tags, the sitemap and robots.txt, and `--check` flags any page without a canonical link.
+
 ## v1.5.1 (2026-12-14)
 
 - Work Hours Tracker: the Track my work hours button is now a professional emerald green, with matching hover, pressed and keyboard-focus states. White text on it meets WCAG AA contrast.

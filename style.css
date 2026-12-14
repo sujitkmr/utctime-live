@@ -247,6 +247,12 @@ main {
     letter-spacing: -0.5px;
 }
 
+/* Home page: the IST card title is an h2 (one h1 per page) but looks the same */
+h2.title {
+
+    margin-top: 0.67em;
+}
+
 .subtitle {
 
     font-size: 15px;
