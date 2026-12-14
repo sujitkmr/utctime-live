@@ -41,9 +41,44 @@ const UTL = (function () {
         apply(getFormat());
     }
 
+    /* Some browsers report old IANA names (e.g. Asia/Calcutta). Show the modern ones. */
+
+    const ALIASES = {
+        "Asia/Calcutta": "Asia/Kolkata",
+        "Asia/Katmandu": "Asia/Kathmandu",
+        "Asia/Saigon": "Asia/Ho_Chi_Minh",
+        "Asia/Rangoon": "Asia/Yangon",
+        "Asia/Dacca": "Asia/Dhaka",
+        "Asia/Thimbu": "Asia/Thimphu",
+        "Asia/Ulan_Bator": "Asia/Ulaanbaatar",
+        "Europe/Kiev": "Europe/Kyiv",
+        "Atlantic/Faeroe": "Atlantic/Faroe",
+        "America/Godthab": "America/Nuuk",
+        "Pacific/Truk": "Pacific/Chuuk",
+        "Pacific/Ponape": "Pacific/Pohnpei",
+        "Pacific/Enderbury": "Pacific/Kanton",
+        "Africa/Asmera": "Africa/Asmara",
+        "America/Buenos_Aires": "America/Argentina/Buenos_Aires",
+        "America/Indianapolis": "America/Indiana/Indianapolis",
+        "America/Louisville": "America/Kentucky/Louisville",
+        "Etc/UTC": "UTC",
+        "Etc/GMT": "UTC"
+    };
+
+    function canonicalZone(z) {
+        const modern = ALIASES[z];
+        if (!modern) return z;
+        try {
+            new Intl.DateTimeFormat("en-US", { timeZone: modern });
+            return modern;
+        } catch (e) {
+            return z;
+        }
+    }
+
     function userTimeZone() {
         try {
-            return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+            return canonicalZone(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC");
         } catch (e) {
             return "UTC";
         }
@@ -159,6 +194,7 @@ const UTL = (function () {
         if (!zones.length) {
             zones = FALLBACK_ZONES.slice();
         }
+        zones = Array.from(new Set(zones.map(canonicalZone)));
         if (!zones.includes("UTC")) {
             zones = ["UTC"].concat(zones);
         }

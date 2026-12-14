@@ -810,6 +810,13 @@ footer {
     color: var(--utc-color);
 }
 
+.tool-card a.btn {
+
+    color: #ffffff;
+
+    text-decoration: none;
+}
+
 .lead {
 
     color: var(--text-secondary);
