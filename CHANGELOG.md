@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.1 (2026-12-14)
+
+- Work Hours Tracker: the progress percentage now shows two decimals (for example 12.37%), so it visibly moves every few seconds. Before, it only went up by whole numbers, which takes about 5 minutes per step on a 9-hour day.
+
 ## v1.4.0 (2026-12-14)
 
 - New page: Work Hours Tracker. Set a target (9 hours by default), press Track my work hours, and watch the time left count down in HH:MM:SS:MS.
