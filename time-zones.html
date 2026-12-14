@@ -35,10 +35,24 @@
         UTC Time
     </div>
 
-    <nav>
-        <a href="index.html">
-            Home
-        </a>
+    <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="siteNav"
+    >☰</button>
+
+    <nav id="siteNav" class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="current-time.html">Current Time</a>
+        <a href="time-zone.html">My Time Zone</a>
+        <a href="time-zones.html" aria-current="page">Time Zones</a>
+        <a href="this-day-in-history.html">This Day in History</a>
+        <a href="countdown.html">Countdown</a>
+        <a href="timer.html">Timer</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="how-to-use.html">How to Use</a>
     </nav>
 
 </header>
@@ -152,7 +166,7 @@
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.2.0
+        © 2026 UTC Time Live · v1.3.0
     </div>
 
 </footer>
@@ -284,5 +298,7 @@
 
 })();
 </script>
+<script src="nav.js" defer></script>
+
 </body>
 </html>
