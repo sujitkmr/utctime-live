@@ -19,7 +19,7 @@
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.4.1">
+        href="style.css?v=1.5.0">
 
 </head>
 
@@ -109,6 +109,22 @@
                 <button class="btn chip" type="button" data-min="600">10 h</button>
             </div>
 
+            <div class="toggle wh-mode" id="whMode" role="group" aria-label="How to count your hours">
+                <button type="button" data-mode="now" class="active">Start now</button>
+                <button type="button" data-mode="login">From my login time</button>
+            </div>
+
+            <div class="wh-login" id="whLoginBox">
+                <div class="field">
+                    <label for="whLogin">Office login time</label>
+                    <div class="wh-login-row">
+                        <input id="whLogin" type="time">
+                        <button class="btn chip" id="whLoginClear" type="button">Clear</button>
+                    </div>
+                </div>
+                <p class="wh-login-note" id="whLoginNote"></p>
+            </div>
+
             <div class="btn-row">
                 <button class="btn primary" id="whStart" type="button">▶ Track my work hours</button>
                 <button class="btn" id="whPause" type="button" hidden>❚❚ Pause</button>
@@ -118,7 +134,7 @@
 
             <div class="stat-grid wh-stats" id="whStats" hidden>
                 <div class="stat">
-                    <div class="stat-label">Started at</div>
+                    <div class="stat-label" id="whStartedLabel">Started at</div>
                     <div class="stat-value" id="whStarted">–</div>
                 </div>
                 <div class="stat">
@@ -156,6 +172,11 @@
                 the whole browser and come back later. At the start of a new day it resets by itself and
                 asks you to start again. Keyboard: press <strong>Space</strong> to start, pause or resume.
             </p>
+            <p>
+                There are two ways to count. <strong>Start now</strong> counts from the moment you press
+                start. <strong>From my login time</strong> counts from the office login time you enter, for
+                example 9:30 AM, even if you open the page later. Your choice and login time are remembered.
+            </p>
         </section>
 
     </div>
@@ -179,18 +200,20 @@
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.4.1
+        © 2026 UTC Time Live · v1.5.0
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.4.1"></script>
+<script src="tools.js?v=1.5.0"></script>
 <script>
 (function () {
 
     const el = id => document.getElementById(id);
     const KEY = "utl.workHours";
     const TARGET_KEY = "utl.workHours.target";
+    const LOGIN_KEY = "utl.workHours.login";
+    const MODE_KEY = "utl.workHours.mode";
     const RING = 2 * Math.PI * 96;
 
     const CHEERS = [
@@ -281,6 +304,78 @@
         el("whNewDay").hidden = false;
     }
 
+    /* ---------- LOGIN TIME ---------- */
+
+    /* Two ways of counting: "now" (from pressing start) or "login" (from office login time) */
+    let mode = "now";
+
+    function currentMode() {
+        return state ? (state.mode || "now") : mode;
+    }
+
+    function setCountMode(m) {
+        mode = m === "login" ? "login" : "now";
+        try { localStorage.setItem(MODE_KEY, mode); } catch (e) {}
+        loginWarn = "";
+        render();
+    }
+
+    el("whMode").addEventListener("click", e => {
+        const b = e.target.closest("button[data-mode]");
+        if (b && !state) setCountMode(b.dataset.mode);
+    });
+
+    /* Today's date at the "HH:MM" the user typed, or null when empty or not in login mode */
+    function loginTs() {
+        if (currentMode() !== "login") return null;
+        const v = el("whLogin").value;
+        if (!/^\d{2}:\d{2}/.test(v)) return null;
+        const d = new Date();
+        d.setHours(+v.slice(0, 2), +v.slice(3, 5), 0, 0);
+        return d.getTime();
+    }
+
+    let loginWarn = "";
+
+    function loginNote() {
+        const ts = loginTs();
+        if (loginWarn) return loginWarn;
+        if (ts === null) return state
+            ? "Enter your office login time to count from then. Until then it counts from when you pressed start."
+            : "Enter the time you logged in at the office. It's remembered for the next days.";
+        return state
+            ? "Counting your work from your login time, " + timeOf(state.startedAt) + "."
+            : "Tracking will count from " + timeOf(ts) + " when you press start.";
+    }
+
+    /* Move the start of a running session to the login time */
+    function applyLogin() {
+        loginWarn = "";
+        const ts = loginTs();
+        try {
+            if (ts === null) localStorage.removeItem(LOGIN_KEY);
+            else localStorage.setItem(LOGIN_KEY, el("whLogin").value.slice(0, 5));
+        } catch (e) {}
+        if (currentMode() !== "login") return render();
+        if (ts !== null && ts > Date.now()) {
+            loginWarn = "That's later than the time now, so it can't be used yet.";
+            return render();
+        }
+        if (!state || ts === null) return render();
+        const now = Date.now();
+        state.startedAt = ts;
+        if (workedMs(now) < state.targetMs) {
+            state.celebrated = false;
+            delete state.finishedAt;
+            el("whMilestone").hidden = true;
+        }
+        save();
+        render();
+    }
+
+    el("whLogin").addEventListener("change", applyLogin);
+    el("whLoginClear").addEventListener("click", () => { el("whLogin").value = ""; applyLogin(); });
+
     /* ---------- ACTIONS ---------- */
 
     function start() {
@@ -288,12 +383,22 @@
         const min = readTarget();
         if (min <= 0) { el("whH").focus(); return; }
         try { localStorage.setItem(TARGET_KEY, String(min)); } catch (e) {}
+        const now = Date.now();
+        const login = loginTs();
+        if (mode === "login" && login === null) {
+            loginWarn = "Enter your office login time first.";
+            el("whLogin").focus();
+            return render();
+        }
+        loginWarn = login !== null && login > now
+            ? "Your login time is later than now, so tracking started from now." : "";
         state = {
             targetMs: min * 60000,
-            startedAt: Date.now(),
+            startedAt: login !== null && login <= now ? login : now,
             pausedTotal: 0,
             pausedAt: null,
             day: today(),
+            mode,
             celebrated: false
         };
         el("whNewDay").hidden = true;
@@ -388,12 +493,12 @@
 
     let lastMode = "";
 
-    function setMode(mode) {
-        if (mode === lastMode) return;
-        lastMode = mode;
-        el("whCard").dataset.state = mode;
-        const idle = mode === "idle";
-        const paused = mode.endsWith("paused");
+    function setView(view) {
+        if (view === lastMode) return;
+        lastMode = view;
+        el("whCard").dataset.state = view;
+        const idle = view === "idle";
+        const paused = view.endsWith("paused");
         el("whStart").hidden = !idle;
         el("whPause").hidden = idle || paused;
         el("whResume").hidden = !paused;
@@ -403,13 +508,22 @@
         el("whStats").hidden = idle;
     }
 
+    function syncLoginUI() {
+        const m = currentMode();
+        el("whMode").hidden = !!state;
+        el("whMode").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+        el("whLoginBox").hidden = m !== "login";
+        el("whLoginNote").textContent = loginNote();
+    }
+
     function render() {
         const now = Date.now();
         checkNewDay();
+        syncLoginUI();
 
         if (!state) {
             const target = readTarget() * 60000;
-            setMode("idle");
+            setView("idle");
             const [hms, ms] = clockParts(target);
             el("whClock").innerHTML = hms + '<span class="wh-ms">:' + ms + "</span>";
             el("whLabel").textContent = "Time left";
@@ -427,7 +541,7 @@
 
         if (over && !state.celebrated) celebrate(now);
 
-        setMode((over ? "over" : "run") + (paused ? "-paused" : ""));
+        setView((over ? "over" : "run") + (paused ? "-paused" : ""));
 
         const [hms, ms] = clockParts(Math.abs(left));
         el("whClock").innerHTML = (over ? "+" : "") + hms + '<span class="wh-ms">:' + ms + "</span>";
@@ -443,6 +557,7 @@
             : "Tracking your workday. Keep it up!";
 
         el("whStarted").textContent = timeOf(state.startedAt);
+        el("whStartedLabel").textContent = currentMode() === "login" ? "Logged in at" : "Started at";
         el("whTargetVal").textContent = human(state.targetMs);
         el("whWorked").textContent = human(worked);
         el("whBreaks").textContent = human(pausedMs(now));
@@ -459,6 +574,10 @@
     state = load();
     if (state && (typeof state.startedAt !== "number" || typeof state.targetMs !== "number")) state = null;
     writeTarget(state ? Math.round(state.targetMs / 60000) : savedTarget());
+    try {
+        mode = localStorage.getItem(MODE_KEY) === "login" ? "login" : "now";
+        el("whLogin").value = localStorage.getItem(LOGIN_KEY) || "";
+    } catch (e) {}
 
     function loop() {
         render();
@@ -473,7 +592,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.4.1" defer></script>
+<script src="nav.js?v=1.5.0" defer></script>
 
 </body>
 

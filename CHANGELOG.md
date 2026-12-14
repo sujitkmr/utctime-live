@@ -1,6 +1,13 @@
 # Changelog
 
-## v1.4.1 (2026-12-14)
+## v1.5.0 (2026-12-14)
+
+- Work Hours Tracker now has two ways to count: **Start now** (from the moment you press start) or **From my login time** (from the office login time you enter, e.g. 9:30 AM).
+- Your login time and chosen way are remembered in the browser, so the next day you just press start after the daily reset.
+- You can correct the login time while tracking; time left, progress, finish time and the milestone update straight away.
+- A login time later than now is not used, and the page says so.
+
+## v1.4.1 (2026-12-14) · stable
 
 - Work Hours Tracker: the progress percentage now shows two decimals (for example 12.37%), so it visibly moves every few seconds. Before, it only went up by whole numbers, which takes about 5 minutes per step on a 9-hour day.
 

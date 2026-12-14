@@ -1853,3 +1853,30 @@ footer {
 .wh-card [hidden] {
     display: none !important;
 }
+
+/* ---------- WORK HOURS: LOGIN TIME (v1.5.0) ---------- */
+
+.wh-mode {
+    margin: 18px auto 6px;
+}
+
+.wh-login {
+    max-width: 360px;
+    margin: 12px auto 0;
+}
+
+.wh-login-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.wh-login-row input {
+    flex: 1;
+}
+
+.tool-card p.wh-login-note {
+    font-size: 13px;
+    margin: 8px 0 0;
+    text-align: center;
+}

@@ -15,7 +15,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.4.1"
+VERSION = "1.5.0"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
