@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.4.0 (2026-12-14)
+
+- New page: Work Hours Tracker. Set a target (9 hours by default), press Track my work hours, and watch the time left count down in HH:MM:SS:MS.
+- At zero you get a "Milestone achieved" message, then the clock counts overtime with a + sign.
+- Pause, Resume and Reset buttons; break time is not counted as work.
+- Keeps the right time after closing the tab or browser, and resets itself on a new day with a prompt to start again.
+- Progress ring plus start time, time worked, breaks and expected finish time.
+- Added to the header menu, footer and How to Use page.
+
 ## v1.3.2 (2026-12-14)
 
 - Header and footer now come from one shared template (`scripts/layout.py`), so every page, including Home and Privacy, has exactly the same logo, menu, footer and version.

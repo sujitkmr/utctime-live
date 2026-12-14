@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Work Hours Tracker – Track Your 9-Hour Workday Online | UTC Time Live</title>
+
+    <meta
+        name="description"
+        content="Free work hours tracker. Press start and watch the hours left in your workday count down to zero, then track overtime. Pause for breaks, set your own target, keeps running after you close the browser.">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="canonical" href="https://utctime.live/work-hours.html">
+
+    <link
+        rel="stylesheet"
+        href="style.css?v=1.4.0">
+
+</head>
+
+<body>
+
+<header>
+
+    <a class="logo" href="index.html">UTC Time</a>
+
+    <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="siteNav"
+    >☰</button>
+
+    <nav id="siteNav" class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="current-time.html">Current Time</a>
+        <a href="time-zone.html">My Time Zone</a>
+        <a href="time-zones.html">Time Zones</a>
+        <a href="this-day-in-history.html">This Day in History</a>
+        <a href="countdown.html">Countdown</a>
+        <a href="timer.html">Timer</a>
+        <a href="work-hours.html" aria-current="page">Work Hours</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="how-to-use.html">How to Use</a>
+    </nav>
+
+</header>
+
+<main class="tool-page">
+
+    <div class="tool-wrap">
+
+        <section class="tool-card wh-card" id="whCard" data-state="idle">
+
+            <h1 class="center">Work Hours Tracker</h1>
+
+            <p class="center muted wh-sub" id="whSub">Set your target for today and press start.</p>
+
+            <div class="notice wh-newday" id="whNewDay" hidden>
+                <strong>Good morning! A new day has started.</strong>
+                Your tracker has been reset. Press <strong>Track my work hours</strong> when you're ready.
+            </div>
+
+            <div class="wh-ring-wrap">
+
+                <svg class="wh-ring" viewBox="0 0 220 220" aria-hidden="true">
+                    <circle class="wh-ring-bg" cx="110" cy="110" r="96"></circle>
+                    <circle class="wh-ring-fg" id="whRing" cx="110" cy="110" r="96"></circle>
+                </svg>
+
+                <div class="wh-ring-inner">
+                    <div class="wh-label" id="whLabel">Time left</div>
+                    <div class="wh-clock" id="whClock" aria-live="off">09:00:00<span class="wh-ms">:000</span></div>
+                    <div class="wh-pct" id="whPct">0% done</div>
+                </div>
+
+            </div>
+
+            <div class="wh-milestone" id="whMilestone" hidden role="status">
+                <div class="wh-trophy">🏆</div>
+                <div class="wh-ms-title">Milestone achieved!</div>
+                <p class="wh-ms-text" id="whMsText"></p>
+                <button class="btn chip" id="whMsClose" type="button">Keep going</button>
+            </div>
+
+            <div class="form-row wh-target" id="whTarget">
+                <div class="field">
+                    <label for="whH">Target hours</label>
+                    <input id="whH" type="number" min="0" max="23" value="9" inputmode="numeric">
+                </div>
+                <div class="field">
+                    <label for="whM">Minutes</label>
+                    <input id="whM" type="number" min="0" max="59" value="0" inputmode="numeric">
+                </div>
+            </div>
+
+            <div class="btn-row" id="whPresets">
+                <button class="btn chip" type="button" data-min="240">4 h</button>
+                <button class="btn chip" type="button" data-min="360">6 h</button>
+                <button class="btn chip" type="button" data-min="480">8 h</button>
+                <button class="btn chip" type="button" data-min="510">8 h 30 m</button>
+                <button class="btn chip" type="button" data-min="540">9 h</button>
+                <button class="btn chip" type="button" data-min="600">10 h</button>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn primary" id="whStart" type="button">▶ Track my work hours</button>
+                <button class="btn" id="whPause" type="button" hidden>❚❚ Pause</button>
+                <button class="btn primary" id="whResume" type="button" hidden>▶ Resume</button>
+                <button class="btn" id="whReset" type="button" hidden>↺ Reset</button>
+            </div>
+
+            <div class="stat-grid wh-stats" id="whStats" hidden>
+                <div class="stat">
+                    <div class="stat-label">Started at</div>
+                    <div class="stat-value" id="whStarted">–</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Target</div>
+                    <div class="stat-value" id="whTargetVal">–</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Worked</div>
+                    <div class="stat-value" id="whWorked">–</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Breaks</div>
+                    <div class="stat-value" id="whBreaks">–</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label" id="whFinishLabel">Finish at</div>
+                    <div class="stat-value" id="whFinish">–</div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="tool-card">
+            <h2>How it works</h2>
+            <p>
+                Set how long you want to work today (9 hours by default) and press
+                <strong>Track my work hours</strong>. The tracker notes your start time and counts the
+                hours, minutes, seconds and milliseconds you have left down to zero. When you reach your
+                target you get a milestone message, and the clock then counts your overtime with a
+                <strong>+</strong> sign.
+            </p>
+            <p>
+                Press <strong>Pause</strong> for breaks; paused time does not count as work. Your session
+                is saved in this browser, so the tracker keeps the right time even if you close the tab or
+                the whole browser and come back later. At the start of a new day it resets by itself and
+                asks you to start again. Keyboard: press <strong>Space</strong> to start, pause or resume.
+            </p>
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <nav class="footer-links" aria-label="Site pages">
+        <a href="current-time.html">Current Time Now</a>
+        <a href="time-zone.html">Current Time Zone</a>
+        <a href="time-zones.html">Time Zones</a>
+        <a href="this-day-in-history.html">This Day in History</a>
+        <a href="countdown.html">Countdown</a>
+        <a href="timer.html">Timer</a>
+        <a href="work-hours.html" aria-current="page">Work Hours Tracker</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="faq.html">FAQ</a>
+        <a href="how-to-use.html">How to Use UTC Time Live</a>
+    </nav>
+
+    <div class="footer-meta">
+        © 2026 UTC Time Live · v1.4.0
+    </div>
+
+</footer>
+
+<script src="tools.js?v=1.4.0"></script>
+<script>
+(function () {
+
+    const el = id => document.getElementById(id);
+    const KEY = "utl.workHours";
+    const TARGET_KEY = "utl.workHours.target";
+    const RING = 2 * Math.PI * 96;
+
+    const CHEERS = [
+        "You put in a full day of focused work. Be proud of it!",
+        "Target reached! Great discipline and consistency today.",
+        "Well done! Every hour you put in today counts.",
+        "You crushed today's goal. Time to recharge, you've earned it.",
+        "Fantastic work! Your dedication really shows."
+    ];
+
+    /* ---------- STATE ----------
+       Saved as timestamps so time stays right across reloads:
+       { targetMs, startedAt, pausedTotal, pausedAt, day, celebrated, finishedAt } */
+
+    let state = null;
+
+    function today(d = new Date()) {
+        return d.getFullYear() + "-" + UTL.pad(d.getMonth() + 1) + "-" + UTL.pad(d.getDate());
+    }
+
+    function load() {
+        try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; }
+    }
+
+    function save() {
+        try {
+            if (state) localStorage.setItem(KEY, JSON.stringify(state));
+            else localStorage.removeItem(KEY);
+        } catch (e) { /* storage blocked: tracker still works for this visit */ }
+    }
+
+    function savedTarget() {
+        const v = parseInt(localStorage.getItem(TARGET_KEY), 10);
+        return v > 0 ? v : 540;
+    }
+
+    function readTarget() {
+        const h = Math.min(23, Math.max(0, parseInt(el("whH").value, 10) || 0));
+        const m = Math.min(59, Math.max(0, parseInt(el("whM").value, 10) || 0));
+        return h * 60 + m;
+    }
+
+    function writeTarget(min) {
+        el("whH").value = Math.floor(min / 60);
+        el("whM").value = min % 60;
+    }
+
+    function pausedMs(now) {
+        return state.pausedTotal + (state.pausedAt ? now - state.pausedAt : 0);
+    }
+
+    function workedMs(now) {
+        return Math.max(0, now - state.startedAt - pausedMs(now));
+    }
+
+    /* ---------- FORMAT ---------- */
+
+    function clockParts(ms) {
+        ms = Math.max(0, Math.floor(ms));
+        const h = Math.floor(ms / 3600000);
+        const m = Math.floor(ms / 60000) % 60;
+        const s = Math.floor(ms / 1000) % 60;
+        const milli = String(ms % 1000).padStart(3, "0");
+        return [UTL.pad(h) + ":" + UTL.pad(m) + ":" + UTL.pad(s), milli];
+    }
+
+    function human(ms) {
+        const totalMin = Math.floor(ms / 60000);
+        const h = Math.floor(totalMin / 60), m = totalMin % 60;
+        return h ? h + "h " + UTL.pad(m) + "m" : m + "m";
+    }
+
+    function timeOf(ts) {
+        return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    /* ---------- DAY CHANGE ---------- */
+
+    function checkNewDay() {
+        if (!state || state.day === today()) return false;
+        state = null;
+        save();
+        showNewDay();
+        return true;
+    }
+
+    function showNewDay() {
+        el("whNewDay").hidden = false;
+    }
+
+    /* ---------- ACTIONS ---------- */
+
+    function start() {
+        if (state) return;
+        const min = readTarget();
+        if (min <= 0) { el("whH").focus(); return; }
+        try { localStorage.setItem(TARGET_KEY, String(min)); } catch (e) {}
+        state = {
+            targetMs: min * 60000,
+            startedAt: Date.now(),
+            pausedTotal: 0,
+            pausedAt: null,
+            day: today(),
+            celebrated: false
+        };
+        el("whNewDay").hidden = true;
+        UTL.beep(0); /* unlock audio on a user gesture */
+        save();
+        render();
+    }
+
+    function pause() {
+        if (!state || state.pausedAt) return;
+        state.pausedAt = Date.now();
+        save();
+        render();
+    }
+
+    function resume() {
+        if (!state || !state.pausedAt) return;
+        state.pausedTotal += Date.now() - state.pausedAt;
+        state.pausedAt = null;
+        save();
+        render();
+    }
+
+    function reset() {
+        if (state && !confirmReset()) return;
+        state = null;
+        el("whMilestone").hidden = true;
+        save();
+        render();
+    }
+
+    /* Two-step reset (no browser dialog): first press arms it */
+    let armedUntil = 0;
+    function confirmReset() {
+        if (Date.now() < armedUntil) { armedUntil = 0; return true; }
+        armedUntil = Date.now() + 3000;
+        el("whReset").textContent = "Tap again to reset";
+        el("whReset").classList.add("wh-danger");
+        setTimeout(() => {
+            if (Date.now() >= armedUntil) {
+                el("whReset").textContent = "↺ Reset";
+                el("whReset").classList.remove("wh-danger");
+            }
+        }, 3100);
+        return false;
+    }
+
+    function celebrate(now) {
+        /* Work time can't grow while paused, so the target was reached at this moment */
+        state.finishedAt = state.startedAt + state.targetMs + pausedMs(now);
+        const live = now - state.finishedAt < 5000;
+        state.celebrated = true;
+        save();
+        el("whMsText").textContent = CHEERS[Math.floor(Math.random() * CHEERS.length)]
+            + " You completed " + human(state.targetMs) + " of work.";
+        el("whMilestone").hidden = false;
+        if (live) UTL.beep(3);
+    }
+
+    el("whStart").addEventListener("click", start);
+    el("whPause").addEventListener("click", pause);
+    el("whResume").addEventListener("click", resume);
+    el("whReset").addEventListener("click", reset);
+    el("whMsClose").addEventListener("click", () => { el("whMilestone").hidden = true; });
+
+    el("whPresets").addEventListener("click", e => {
+        const b = e.target.closest("button[data-min]");
+        if (!b || state) return;
+        writeTarget(+b.dataset.min);
+        render();
+    });
+
+    ["whH", "whM"].forEach(id => el(id).addEventListener("input", () => { if (!state) render(); }));
+
+    document.addEventListener("keydown", e => {
+        if (e.code !== "Space" || /INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
+        e.preventDefault();
+        if (!state) start();
+        else if (state.pausedAt) resume();
+        else pause();
+    });
+
+    /* Keep several open tabs in step */
+    window.addEventListener("storage", e => {
+        if (e.key !== KEY) return;
+        state = load();
+        if (!state) { el("whMilestone").hidden = true; }
+        render();
+    });
+
+    /* ---------- RENDER ---------- */
+
+    let lastMode = "";
+
+    function setMode(mode) {
+        if (mode === lastMode) return;
+        lastMode = mode;
+        el("whCard").dataset.state = mode;
+        const idle = mode === "idle";
+        const paused = mode.endsWith("paused");
+        el("whStart").hidden = !idle;
+        el("whPause").hidden = idle || paused;
+        el("whResume").hidden = !paused;
+        el("whReset").hidden = idle;
+        el("whTarget").hidden = !idle;
+        el("whPresets").hidden = !idle;
+        el("whStats").hidden = idle;
+    }
+
+    function render() {
+        const now = Date.now();
+        checkNewDay();
+
+        if (!state) {
+            const target = readTarget() * 60000;
+            setMode("idle");
+            const [hms, ms] = clockParts(target);
+            el("whClock").innerHTML = hms + '<span class="wh-ms">:' + ms + "</span>";
+            el("whLabel").textContent = "Time left";
+            el("whPct").textContent = "Ready";
+            el("whSub").textContent = "Set your target for today and press start.";
+            el("whRing").style.strokeDashoffset = RING;
+            document.title = "Work Hours Tracker – UTC Time Live";
+            return;
+        }
+
+        const worked = workedMs(now);
+        const left = state.targetMs - worked;
+        const over = left <= 0;
+        const paused = !!state.pausedAt;
+
+        if (over && !state.celebrated) celebrate(now);
+
+        setMode((over ? "over" : "run") + (paused ? "-paused" : ""));
+
+        const [hms, ms] = clockParts(Math.abs(left));
+        el("whClock").innerHTML = (over ? "+" : "") + hms + '<span class="wh-ms">:' + ms + "</span>";
+        el("whLabel").textContent = paused ? "Paused" : over ? "Overtime" : "Time left";
+
+        const pct = Math.min(100, (worked / state.targetMs) * 100);
+        el("whPct").textContent = over ? "Target reached 🎉" : Math.floor(pct) + "% done";
+        el("whRing").style.strokeDashoffset = RING * (1 - pct / 100);
+
+        el("whSub").textContent = paused
+            ? "On a break. Paused time is not counted."
+            : over ? "You've hit your target. Everything from here is overtime."
+            : "Tracking your workday. Keep it up!";
+
+        el("whStarted").textContent = timeOf(state.startedAt);
+        el("whTargetVal").textContent = human(state.targetMs);
+        el("whWorked").textContent = human(worked);
+        el("whBreaks").textContent = human(pausedMs(now));
+        el("whFinishLabel").textContent = over ? "Finished at" : "Finish at";
+        el("whFinish").textContent = over
+            ? timeOf(state.finishedAt)
+            : timeOf(state.startedAt + state.targetMs + pausedMs(now)) + (paused ? " (on hold)" : "");
+
+        document.title = (paused ? "⏸ " : "") + (over ? "+" : "") + hms + " – Work Hours";
+    }
+
+    /* ---------- INIT ---------- */
+
+    state = load();
+    if (state && (typeof state.startedAt !== "number" || typeof state.targetMs !== "number")) state = null;
+    writeTarget(state ? Math.round(state.targetMs / 60000) : savedTarget());
+
+    function loop() {
+        render();
+        requestAnimationFrame(loop);
+    }
+
+    /* Animation frames pause in background tabs; keep milestone and day change working */
+    setInterval(() => { if (document.hidden) render(); }, 1000);
+
+    render();
+    loop();
+
+})();
+</script>
+<script src="nav.js?v=1.4.0" defer></script>
+
+</body>
+
+</html>

@@ -1686,3 +1686,170 @@ footer {
         box-shadow: none;
     }
 }
+
+/* ===================================================
+   WORK HOURS TRACKER (v1.4.0)
+=================================================== */
+
+.wh-sub {
+    margin-top: -4px;
+    margin-bottom: 18px;
+}
+
+.wh-newday {
+    margin: 0 auto 18px;
+    max-width: 560px;
+    text-align: center;
+}
+
+.wh-newday strong:first-child {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.wh-ring-wrap {
+    position: relative;
+    width: min(360px, 100%);
+    aspect-ratio: 1;
+    margin: 6px auto 10px;
+}
+
+.wh-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.wh-ring circle {
+    fill: none;
+    stroke-width: 12;
+}
+
+.wh-ring-bg {
+    stroke: rgba(255,255,255,0.08);
+}
+
+.wh-ring-fg {
+    stroke: var(--utc-color);
+    stroke-linecap: round;
+    stroke-dasharray: 603.19;
+    stroke-dashoffset: 603.19;
+    transition: stroke-dashoffset 0.3s linear, stroke 0.4s ease;
+    filter: drop-shadow(0 0 8px rgba(56,189,248,0.45));
+}
+
+.wh-ring-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.wh-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.wh-clock {
+    font-size: clamp(30px, 9vw, 48px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--utc-color);
+    line-height: 1.15;
+    margin: 6px 0;
+    white-space: nowrap;
+}
+
+.wh-ms {
+    font-size: 0.5em;
+    font-weight: 700;
+    opacity: 0.75;
+}
+
+.wh-pct {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* paused: dim and slow pulse */
+.wh-card[data-state$="paused"] .wh-clock {
+    color: #94a3b8;
+    animation: wh-pulse 1.6s ease-in-out infinite;
+}
+
+.wh-card[data-state$="paused"] .wh-ring-fg {
+    stroke: #64748b;
+    filter: none;
+}
+
+/* overtime: amber */
+.wh-card[data-state^="over"] .wh-clock {
+    color: var(--ist-color);
+}
+
+.wh-card[data-state="over"] .wh-ring-fg {
+    stroke: var(--ist-color);
+    filter: drop-shadow(0 0 10px rgba(245,158,11,0.55));
+}
+
+@keyframes wh-pulse {
+    50% { opacity: 0.45; }
+}
+
+.wh-milestone {
+    max-width: 520px;
+    margin: 6px auto 16px;
+    padding: 22px 20px 18px;
+    text-align: center;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(37,99,235,0.18));
+    border: 1px solid rgba(245,158,11,0.4);
+    animation: wh-pop 0.5s ease-out;
+}
+
+.wh-trophy {
+    font-size: 44px;
+    line-height: 1;
+}
+
+.wh-ms-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: #fde68a;
+    margin: 8px 0 6px;
+}
+
+.tool-card p.wh-ms-text {
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+@keyframes wh-pop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.wh-target {
+    max-width: 360px;
+    margin: 10px auto 0;
+}
+
+.wh-stats {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.btn.wh-danger {
+    background: rgba(239,68,68,0.25);
+    border-color: rgba(239,68,68,0.6);
+}
+
+.wh-card [hidden] {
+    display: none !important;
+}

@@ -15,7 +15,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.3.2"
+VERSION = "1.4.0"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -28,6 +28,7 @@ HEADER_LINKS = [
     ("this-day-in-history.html", "This Day in History"),
     ("countdown.html", "Countdown"),
     ("timer.html", "Timer"),
+    ("work-hours.html", "Work Hours"),
     ("calendar.html", "Calendar"),
     ("how-to-use.html", "How to Use"),
 ]
@@ -39,6 +40,7 @@ FOOTER_LINKS = [
     ("this-day-in-history.html", "This Day in History"),
     ("countdown.html", "Countdown"),
     ("timer.html", "Timer"),
+    ("work-hours.html", "Work Hours Tracker"),
     ("calendar.html", "Calendar"),
     ("privacy.html", "Privacy Policy"),
     ("faq.html", "FAQ"),
