@@ -18,7 +18,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -32,25 +32,25 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Header links (Privacy Policy and FAQ are footer-only by request)
 HEADER_LINKS = [
     ("index.html", "Home"),
+    ("work-hours.html", "Work Hours"),
     ("current-time.html", "Current Time"),
     ("time-zone.html", "My Time Zone"),
     ("time-zones.html", "Time Zones"),
     ("this-day-in-history.html", "This Day in History"),
     ("countdown.html", "Countdown"),
     ("timer.html", "Timer"),
-    ("work-hours.html", "Work Hours"),
     ("calendar.html", "Calendar"),
     ("how-to-use.html", "How to Use"),
 ]
 
 FOOTER_LINKS = [
+    ("work-hours.html", "Work Hours Tracker"),
     ("current-time.html", "Current Time Now"),
     ("time-zone.html", "Current Time Zone"),
     ("time-zones.html", "Time Zones"),
     ("this-day-in-history.html", "This Day in History"),
     ("countdown.html", "Countdown"),
     ("timer.html", "Timer"),
-    ("work-hours.html", "Work Hours Tracker"),
     ("calendar.html", "Calendar"),
     ("privacy.html", "Privacy Policy"),
     ("faq.html", "FAQ"),
