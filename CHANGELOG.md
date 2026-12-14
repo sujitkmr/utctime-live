@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0 (2026-12-14)
+
+- Header now links to Home, Current Time, My Time Zone, Time Zones, This Day in History, Countdown, Timer, Calendar and How to Use on every page.
+- Privacy Policy and FAQ stay in the footer only.
+- On phones and tablets the header links fold into a ☰ menu button.
+- The current page is highlighted in the header. Brand logo unchanged.
+
 ## v1.2.0 (2026-12-14)
 
 - New pages: Current Time Now, Current Time Zone, Time Zones (live list + converter), This Day in History, Countdown, Timer & Stopwatch, Calendar, FAQ and How to Use.
