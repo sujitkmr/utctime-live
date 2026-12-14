@@ -19,7 +19,7 @@
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.4.0">
+        href="style.css?v=1.4.1">
 
 </head>
 
@@ -179,12 +179,12 @@
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.4.0
+        © 2026 UTC Time Live · v1.4.1
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.4.0"></script>
+<script src="tools.js?v=1.4.1"></script>
 <script>
 (function () {
 
@@ -434,7 +434,7 @@
         el("whLabel").textContent = paused ? "Paused" : over ? "Overtime" : "Time left";
 
         const pct = Math.min(100, (worked / state.targetMs) * 100);
-        el("whPct").textContent = over ? "Target reached 🎉" : Math.floor(pct) + "% done";
+        el("whPct").textContent = over ? "Target reached 🎉" : (Math.floor(pct * 100) / 100).toFixed(2) + "% done";
         el("whRing").style.strokeDashoffset = RING * (1 - pct / 100);
 
         el("whSub").textContent = paused
@@ -473,7 +473,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.4.0" defer></script>
+<script src="nav.js?v=1.4.1" defer></script>
 
 </body>
 
