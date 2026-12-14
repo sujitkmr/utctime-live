@@ -9,7 +9,7 @@
 - New favicon and app icon (a clock), plus a 1200×630 share image.
 - `scripts/layout.py` now generates these tags, the sitemap and robots.txt, and `--check` flags any page without a canonical link.
 
-## v1.5.1 (2026-12-14)
+## v1.5.1 (2026-12-14) · stable
 
 - Work Hours Tracker: the Track my work hours button is now a professional emerald green, with matching hover, pressed and keyboard-focus states. White text on it meets WCAG AA contrast.
 
@@ -20,7 +20,7 @@
 - You can correct the login time while tracking; time left, progress, finish time and the milestone update straight away.
 - A login time later than now is not used, and the page says so.
 
-## v1.4.1 (2026-12-14) · stable
+## v1.4.1 (2026-12-14)
 
 - Work Hours Tracker: the progress percentage now shows two decimals (for example 12.37%), so it visibly moves every few seconds. Before, it only went up by whole numbers, which takes about 5 minutes per step on a 9-hour day.
 
