@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.7.2 (2026-12-15)
+
+- Work Hours Tracker: removed the **Start now** button. It only picked a counting mode, so it looked like it did nothing. The green **Track my work hours** button starts tracking from now.
+- **From my login time** is now a single on/off switch: tap it to count from your office login time, tap again to go back to counting from now.
+- "How it works" text updated to match.
+
 ## v1.7.1 (2026-12-15)
 
 - Google Analytics is now switched on with the site's Google tag (GTM-TPLN4K45), so visitor numbers start showing in Google Analytics.

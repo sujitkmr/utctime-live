@@ -57,12 +57,12 @@
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.7.1" defer></script>
+    <script src="analytics.js?v=1.7.2" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.7.1">
+        href="style.css?v=1.7.2">
 
 </head>
 
@@ -153,8 +153,7 @@
             </div>
 
             <div class="toggle wh-mode" id="whMode" role="group" aria-label="How to count your hours">
-                <button type="button" data-mode="now" class="active">Start now</button>
-                <button type="button" data-mode="login">From my login time</button>
+                <button type="button" data-mode="login" aria-pressed="false">From my login time</button>
             </div>
 
             <div class="wh-login" id="whLoginBox">
@@ -216,9 +215,10 @@
                 asks you to start again. Keyboard: press <strong>Space</strong> to start, pause or resume.
             </p>
             <p>
-                There are two ways to count. <strong>Start now</strong> counts from the moment you press
-                start. <strong>From my login time</strong> counts from the office login time you enter, for
-                example 9:30 AM, even if you open the page later. Your choice and login time are remembered.
+                By default the tracker counts from the moment you press <strong>Track my work hours</strong>.
+                Turn on <strong>From my login time</strong> to count from the office login time you enter, for
+                example 9:30 AM, even if you open the page later. Tap it again to turn it off. Your choice and
+                login time are remembered.
             </p>
         </section>
 
@@ -243,12 +243,12 @@
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.7.1
+        © 2026 UTC Time Live · v1.7.2
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.7.1"></script>
+<script src="tools.js?v=1.7.2"></script>
 <script>
 (function () {
 
@@ -365,7 +365,9 @@
 
     el("whMode").addEventListener("click", e => {
         const b = e.target.closest("button[data-mode]");
-        if (b && !state) setCountMode(b.dataset.mode);
+        if (!b || state) return;
+        /* One switch: on = count from login time, off = count from pressing start */
+        setCountMode(mode === "login" ? "now" : "login");
     });
 
     /* Today's date at the "HH:MM" the user typed, or null when empty or not in login mode */
@@ -554,7 +556,10 @@
     function syncLoginUI() {
         const m = currentMode();
         el("whMode").hidden = !!state;
-        el("whMode").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+        el("whMode").querySelectorAll("button").forEach(b => {
+            b.classList.toggle("active", b.dataset.mode === m);
+            b.setAttribute("aria-pressed", String(b.dataset.mode === m));
+        });
         el("whLoginBox").hidden = m !== "login";
         el("whLoginNote").textContent = loginNote();
     }
@@ -635,7 +640,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.7.1" defer></script>
+<script src="nav.js?v=1.7.2" defer></script>
 
 </body>
 
