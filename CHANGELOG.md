@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.1 (2026-12-15)
+
+- Google Analytics is now switched on with the site's Google tag (GTM-TPLN4K45), so visitor numbers start showing in Google Analytics.
+- `analytics.js` accepts either a `GTM-` tag ID or a `G-` Measurement ID.
+
 ## v1.7.0 (2026-12-15)
 
 - Visitor stats: Google Analytics (GA4) is added to every page, so you can see how many people use the site and which pages they open.
