@@ -153,8 +153,7 @@
             </div>
 
             <div class="toggle wh-mode" id="whMode" role="group" aria-label="How to count your hours">
-                <button type="button" data-mode="now" class="active">Start now</button>
-                <button type="button" data-mode="login">From my login time</button>
+                <button type="button" data-mode="login" aria-pressed="false">From my login time</button>
             </div>
 
             <div class="wh-login" id="whLoginBox">
@@ -216,9 +215,10 @@
                 asks you to start again. Keyboard: press <strong>Space</strong> to start, pause or resume.
             </p>
             <p>
-                There are two ways to count. <strong>Start now</strong> starts tracking straight away and
-                counts from that moment. <strong>From my login time</strong> counts from the office login time you enter, for
-                example 9:30 AM, even if you open the page later. Your choice and login time are remembered.
+                By default the tracker counts from the moment you press <strong>Track my work hours</strong>.
+                Turn on <strong>From my login time</strong> to count from the office login time you enter, for
+                example 9:30 AM, even if you open the page later. Tap it again to turn it off. Your choice and
+                login time are remembered.
             </p>
         </section>
 
@@ -366,9 +366,8 @@
     el("whMode").addEventListener("click", e => {
         const b = e.target.closest("button[data-mode]");
         if (!b || state) return;
-        setCountMode(b.dataset.mode);
-        /* "Start now" reads as an action, so it starts tracking straight away */
-        if (b.dataset.mode === "now") start();
+        /* One switch: on = count from login time, off = count from pressing start */
+        setCountMode(mode === "login" ? "now" : "login");
     });
 
     /* Today's date at the "HH:MM" the user typed, or null when empty or not in login mode */
@@ -557,7 +556,10 @@
     function syncLoginUI() {
         const m = currentMode();
         el("whMode").hidden = !!state;
-        el("whMode").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+        el("whMode").querySelectorAll("button").forEach(b => {
+            b.classList.toggle("active", b.dataset.mode === m);
+            b.setAttribute("aria-pressed", String(b.dataset.mode === m));
+        });
         el("whLoginBox").hidden = m !== "login";
         el("whLoginNote").textContent = loginNote();
     }
