@@ -1,6 +1,13 @@
 # Changelog
 
-## v1.6.2 (2026-12-15)
+## v1.7.0 (2026-12-15)
+
+- Visitor stats: Google Analytics (GA4) is added to every page, so you can see how many people use the site and which pages they open.
+- The Measurement ID lives in one place, `analytics.js`. Until a real `G-` ID is pasted there, nothing loads and nothing is tracked.
+- Tracking only runs on utctime.live itself, not on local copies or previews.
+- Privacy Policy now explains the use of Google Analytics and links to Google's opt-out add-on.
+
+## v1.6.2 (2026-12-15) · stable
 
 - Work Hours Tracker: the Reset button is now a soft rose outline instead of plain grey, and turns solid red on "Tap again to reset".
 
