@@ -8,7 +8,8 @@ changing them, adding a page, or bumping the version:
     python3 scripts/layout.py           # rewrite all pages
     python3 scripts/layout.py --check   # only report pages that differ
 
-Only the <header>, <footer> blocks, the <!-- seo --> block in <head> and
+Only the <header>, <footer> blocks, the <!-- seo --> block in <head> (which
+also loads analytics.js) and
 ?v= asset versions are touched. It also writes sitemap.xml and robots.txt.
 """
 
@@ -18,7 +19,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.6.2"
+VERSION = "1.7.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -57,7 +58,7 @@ FOOTER_LINKS = [
     ("how-to-use.html", "How to Use UTC Time Live"),
 ]
 
-ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js"]
+ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "analytics.js"]
 
 
 def links(items, current):
@@ -170,6 +171,8 @@ def seo(name, text):
     <script type="application/ld+json">
 {ld}
     </script>
+    <!-- Google Analytics (ID is set in analytics.js; off until set) -->
+    <script src="analytics.js?v={VERSION}" defer></script>
     <!-- seo:end -->"""
 
 
