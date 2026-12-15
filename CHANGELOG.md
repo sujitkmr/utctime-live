@@ -1,11 +1,8 @@
 # Changelog
 
-## v1.7.0 (2026-12-15)
+## v1.6.2 (2026-12-15)
 
-- Work Hours Tracker: desktop alert when you reach your target while on another tab or with the browser minimised. Click it to jump back to the tracker. The page asks for permission when you press start (or use the 🔔 button).
-- A short beep and a flashing tab title ("🎉 Target reached!") also mark the moment, so you notice it even if alerts are blocked. The title stops flashing when you come back.
-- Reset button is now a soft rose outline instead of plain grey, and turns solid red on "Tap again to reset".
-- Note: alerts need the browser to be open. A closed browser can't show them.
+- Work Hours Tracker: the Reset button is now a soft rose outline instead of plain grey, and turns solid red on "Tap again to reset".
 
 ## v1.6.1 (2026-12-14) · stable
 

@@ -1910,7 +1910,7 @@ footer {
     outline-offset: 2px;
 }
 
-/* ---------- WORK HOURS: RESET BUTTON + DESKTOP ALERT (v1.7.0) ---------- */
+/* ---------- WORK HOURS: RESET BUTTON COLOUR (v1.6.2) ---------- */
 
 .btn.wh-reset {
     background: rgba(244,63,94,0.10);
@@ -1935,19 +1935,3 @@ footer {
     color: #ffffff;
     box-shadow: 0 8px 20px rgba(225,29,72,0.35);
 }
-
-.wh-notify {
-    margin: 14px auto 0;
-    text-align: center;
-}
-
-.tool-card p.wh-notify-note {
-    font-size: 13px;
-    margin: 8px 0 0;
-    text-align: center;
-}
-
-.tool-card p.wh-notify-note:empty {
-    display: none;
-}
-
