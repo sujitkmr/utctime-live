@@ -793,6 +793,16 @@ footer {
     letter-spacing: -0.5px;
 }
 
+/* Timer page: the Stopwatch panel title is an h2 (one h1 per page) but looks like the Timer h1 */
+.tool-card h2.panel-title {
+
+    font-size: 30px;
+
+    margin: 0 0 8px;
+
+    letter-spacing: -0.5px;
+}
+
 .tool-card h2 {
 
     font-size: 22px;
@@ -1483,6 +1493,43 @@ footer {
     margin: 12px 0 0;
 }
 
+/* ---------- PAGE GUIDES (text + questions under each tool) ---------- */
+
+.page-guide ol {
+
+    padding-left: 22px;
+}
+
+.page-guide p.related {
+
+    margin-top: 18px;
+
+    font-size: 14px;
+}
+
+.cv-result {
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    color: #ffffff;
+
+    margin: 18px 0 8px;
+}
+
+.seo-container.faq details p {
+
+    color: var(--text-secondary);
+
+    line-height: 1.8;
+}
+
+.seo-content a {
+
+    color: var(--utc-color);
+}
+
 /* ---------- FOOTER LINKS ---------- */
 
 .footer-links {
@@ -1532,7 +1579,8 @@ footer {
         padding: 26px 18px;
     }
 
-    .tool-card h1 {
+    .tool-card h1,
+    .tool-card h2.panel-title {
         font-size: 24px;
     }
 

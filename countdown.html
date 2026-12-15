@@ -5,7 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <title>Countdown Timer to Any Date – New Year, Events & Deadlines | UTC Time Live</title>
+    <title>Countdown Timer to Any Date | UTC Time Live</title>
 
     <meta
         name="description"
@@ -24,45 +24,103 @@
     <meta name="theme-color" content="#020617">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="UTC Time Live">
-    <meta property="og:title" content="Countdown Timer to Any Date – New Year, Events &amp; Deadlines | UTC Time Live">
+    <meta property="og:title" content="Countdown Timer to Any Date | UTC Time Live">
     <meta property="og:description" content="Free online countdown to any date and time. Count down to New Year, birthdays, holidays or deadlines, in any time zone, and share your countdown link.">
     <meta property="og:url" content="https://utctime.live/countdown.html">
     <meta property="og:image" content="https://utctime.live/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Countdown Timer to Any Date – New Year, Events &amp; Deadlines | UTC Time Live">
+    <meta name="twitter:title" content="Countdown Timer to Any Date | UTC Time Live">
     <meta name="twitter:description" content="Free online countdown to any date and time. Count down to New Year, birthdays, holidays or deadlines, in any time zone, and share your countdown link.">
     <meta name="twitter:image" content="https://utctime.live/og-image.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Countdown Timer to Any Date",
-  "url": "https://utctime.live/countdown.html",
-  "description": "Free online countdown to any date and time. Count down to New Year, birthdays, holidays or deadlines, in any time zone, and share your countdown link.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "UTC Time Live",
-    "url": "https://utctime.live/"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Countdown Timer to Any Date",
+      "url": "https://utctime.live/countdown.html",
+      "description": "Free online countdown to any date and time. Count down to New Year, birthdays, holidays or deadlines, in any time zone, and share your countdown link.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "UTC Time Live",
+        "url": "https://utctime.live/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://utctime.live/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Countdown",
+          "item": "https://utctime.live/countdown.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many days until New Year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose the New Year option on this page to see the exact days, hours, minutes and seconds left until 1 January."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share a countdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The page creates a link that holds the date, time and name, so anyone who opens it sees the same countdown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the countdown work in other time zones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can set the event's time zone, and the target is stored as an exact moment, so viewers anywhere count down to the same instant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when the countdown reaches zero?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The page shows \"It's time!\" and plays a short beep."
+          }
+        }
+      ]
+    }
+  ]
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.7.2" defer></script>
+    <script src="analytics.js?v=1.8.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.7.2">
+        href="style.css?v=1.8.0">
 
 </head>
 
@@ -155,6 +213,45 @@
 
         </section>
 
+
+        <section class="tool-card faq page-guide">
+
+            <h2>About the countdown timer</h2>
+
+            <p>The countdown shows exactly how many days, hours, minutes and seconds are left until any date and time you choose: New Year, a birthday, an exam, a product launch or a holiday. It keeps counting live in your browser and is based on the real clock, so it stays accurate even when the tab is in the background.</p>
+            <p>You can name your countdown and share it with a link. Anyone who opens the link sees the same countdown to the same moment.</p>
+
+            <h3>How to use it</h3>
+
+            <ol>
+                <li>Pick a date and time, or choose a quick option such as New Year.</li>
+                <li>Give the event a name if you like.</li>
+                <li>Copy the share link to send the countdown to friends or colleagues.</li>
+            </ol>
+
+            <h3>Common questions</h3>
+
+            <details>
+                <summary>How many days until New Year?</summary>
+                <p>Choose the New Year option on this page to see the exact days, hours, minutes and seconds left until 1 January.</p>
+            </details>
+            <details>
+                <summary>Can I share a countdown?</summary>
+                <p>Yes. The page creates a link that holds the date, time and name, so anyone who opens it sees the same countdown.</p>
+            </details>
+            <details>
+                <summary>Does the countdown work in other time zones?</summary>
+                <p>Yes. You can set the event's time zone, and the target is stored as an exact moment, so viewers anywhere count down to the same instant.</p>
+            </details>
+            <details>
+                <summary>What happens when the countdown reaches zero?</summary>
+                <p>The page shows "It's time!" and plays a short beep.</p>
+            </details>
+
+            <p class="related">Related: <a href="timer.html">Timer and stopwatch</a> · <a href="calendar.html">Calendar</a> · <a href="this-day-in-history.html">This day in history</a></p>
+
+        </section>
+
     </div>
 
 </main>
@@ -170,18 +267,22 @@
         <a href="countdown.html" aria-current="page">Countdown</a>
         <a href="timer.html">Timer</a>
         <a href="calendar.html">Calendar</a>
+        <a href="utc-to-ist.html">UTC to IST</a>
+        <a href="ist-to-utc.html">IST to UTC</a>
+        <a href="utc-to-est.html">UTC to EST</a>
+        <a href="gmt-vs-utc.html">GMT vs UTC</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="faq.html">FAQ</a>
         <a href="how-to-use.html">How to Use UTC Time Live</a>
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.7.2
+        © 2026 UTC Time Live · v1.8.0
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.7.2"></script>
+<script src="tools.js?v=1.8.0"></script>
 <script>
 (function () {
 
@@ -337,7 +438,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.7.2" defer></script>
+<script src="nav.js?v=1.8.0" defer></script>
 
 </body>
 </html>

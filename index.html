@@ -5,7 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <title>UTC Time Now – Live Current UTC Clock, IST & World Time | UTC Time Live</title>
+    <title>UTC Time Now – Live UTC Clock &amp; World Time | UTC Time Live</title>
 
     <meta
         name="description"
@@ -24,38 +24,87 @@
     <meta name="theme-color" content="#020617">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="UTC Time Live">
-    <meta property="og:title" content="UTC Time Now – Live Current UTC Clock, IST &amp; World Time | UTC Time Live">
+    <meta property="og:title" content="UTC Time Now – Live UTC Clock &amp; World Time | UTC Time Live">
     <meta property="og:description" content="Current UTC time now, live to the second. Free world clock with UTC, GMT, IST, Tokyo, London, Paris and New York, plus time zone converter, timer, countdown and calendar.">
     <meta property="og:url" content="https://utctime.live/">
     <meta property="og:image" content="https://utctime.live/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="UTC Time Now – Live Current UTC Clock, IST &amp; World Time | UTC Time Live">
+    <meta name="twitter:title" content="UTC Time Now – Live UTC Clock &amp; World Time | UTC Time Live">
     <meta name="twitter:description" content="Current UTC time now, live to the second. Free world clock with UTC, GMT, IST, Tokyo, London, Paris and New York, plus time zone converter, timer, countdown and calendar.">
     <meta name="twitter:image" content="https://utctime.live/og-image.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "UTC Time Live",
-  "alternateName": "UTCTime.live",
-  "url": "https://utctime.live/",
-  "description": "Current UTC time now, live to the second. Free world clock with UTC, GMT, IST, Tokyo, London, Paris and New York, plus time zone converter, timer, countdown and calendar.",
-  "inLanguage": "en"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "UTC Time Live",
+      "alternateName": "UTCTime.live",
+      "url": "https://utctime.live/",
+      "description": "Current UTC time now, live to the second. Free world clock with UTC, GMT, IST, Tokyo, London, Paris and New York, plus time zone converter, timer, countdown and calendar.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the current UTC time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The UTC clock at the top of this page shows the current Coordinated Universal Time, updated every second."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is UTC the same as GMT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They show the same clock time. UTC is the atomic time standard; GMT is the UK's winter time zone. The UK moves to BST (UTC+01:00) in summer, but UTC never changes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is UTC time in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "India uses IST, which is UTC+05:30 all year. Add 5 hours 30 minutes to UTC to get the time in India."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does UTC change for daylight saving time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. UTC is the same all year. Only local time zones such as London, New York or Sydney move their clocks for daylight saving."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Z in 12:00Z mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Z stands for \"Zulu\" time, which is another name for UTC. 12:00Z means 12:00 UTC. You see it in aviation, the military and ISO 8601 timestamps."
+          }
+        }
+      ]
+    }
+  ]
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.7.2" defer></script>
+    <script src="analytics.js?v=1.8.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.7.2">
+        href="style.css?v=1.8.0">
 
     <!-- Google AdSense (IDs are set in ads.js) -->
     <script
-        src="ads.js?v=1.7.2"
+        src="ads.js?v=1.8.0"
         defer
     ></script>
 
@@ -359,39 +408,79 @@
 
     <section class="seo-content">
 
-        <div class="seo-container">
+        <div class="seo-container faq">
 
-            <h2>
-                About UTC and IST Time
-            </h2>
+            <h2>What is UTC time?</h2>
 
             <div class="seo-block">
-
-                <h3>
-                    What is UTC?
-                </h3>
-
                 <p>
-                    UTC (Coordinated Universal Time)
-                    is the global time standard used
-                    worldwide.
+                    UTC (Coordinated Universal Time) is the world's main time standard. It is kept by atomic
+                    clocks, never changes for daylight saving, and every time zone on Earth is described as an
+                    offset from it, for example UTC+05:30 for India or UTC-05:00 for New York in winter.
+                    Pilots, programmers, scientists and global teams use UTC so that everyone refers to the
+                    same moment, wherever they are.
                 </p>
-
+                <p>
+                    The clock at the top of this page shows the current UTC time live, to the second, next to
+                    India Standard Time and world clocks for major cities. All times come from your device
+                    clock, so nothing is sent to a server.
+                </p>
             </div>
 
             <div class="seo-block">
-
-                <h3>
-                    What is IST?
-                </h3>
-
+                <h3>UTC and IST</h3>
                 <p>
-                    IST (Indian Standard Time)
-                    is UTC +5:30 and is used
-                    throughout India.
+                    IST (India Standard Time) is always 5 hours 30 minutes ahead of UTC, because India does
+                    not use daylight saving time. When it is 00:00 UTC it is 05:30 in India, and 12:00 UTC is
+                    17:30 IST. Use the <a href="utc-to-ist.html">UTC to IST converter</a> or the
+                    <a href="ist-to-utc.html">IST to UTC converter</a> for any date and time.
                 </p>
-
             </div>
+
+            <div class="seo-block">
+                <h3>UTC and GMT</h3>
+                <p>
+                    For everyday use UTC and GMT show the same time. GMT is a time zone used by the UK in
+                    winter, while UTC is the scientific standard. Read more in
+                    <a href="gmt-vs-utc.html">GMT vs UTC</a>.
+                </p>
+            </div>
+
+            <div class="seo-block">
+                <h3>More free time tools</h3>
+                <p>
+                    Find <a href="time-zone.html">your time zone</a>, convert times with the
+                    <a href="time-zones.html">time zone converter</a>, see the
+                    <a href="current-time.html">current local time</a>, set a
+                    <a href="timer.html">timer or stopwatch</a>, count down to any date with the
+                    <a href="countdown.html">countdown</a>, check week numbers in the
+                    <a href="calendar.html">calendar</a>, or track your day with the
+                    <a href="work-hours.html">work hours tracker</a>.
+                </p>
+            </div>
+
+            <h2>Common questions</h2>
+
+            <details>
+                <summary>What is the current UTC time?</summary>
+                <p>The UTC clock at the top of this page shows the current Coordinated Universal Time, updated every second.</p>
+            </details>
+            <details>
+                <summary>Is UTC the same as GMT?</summary>
+                <p>They show the same clock time. UTC is the atomic time standard; GMT is the UK's winter time zone. The UK moves to BST (UTC+01:00) in summer, but UTC never changes.</p>
+            </details>
+            <details>
+                <summary>What is UTC time in India?</summary>
+                <p>India uses IST, which is UTC+05:30 all year. Add 5 hours 30 minutes to UTC to get the time in India.</p>
+            </details>
+            <details>
+                <summary>Does UTC change for daylight saving time?</summary>
+                <p>No. UTC is the same all year. Only local time zones such as London, New York or Sydney move their clocks for daylight saving.</p>
+            </details>
+            <details>
+                <summary>What does the Z in 12:00Z mean?</summary>
+                <p>Z stands for "Zulu" time, which is another name for UTC. 12:00Z means 12:00 UTC. You see it in aviation, the military and ISO 8601 timestamps.</p>
+            </details>
 
         </div>
 
@@ -419,23 +508,27 @@
         <a href="countdown.html">Countdown</a>
         <a href="timer.html">Timer</a>
         <a href="calendar.html">Calendar</a>
+        <a href="utc-to-ist.html">UTC to IST</a>
+        <a href="ist-to-utc.html">IST to UTC</a>
+        <a href="utc-to-est.html">UTC to EST</a>
+        <a href="gmt-vs-utc.html">GMT vs UTC</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="faq.html">FAQ</a>
         <a href="how-to-use.html">How to Use UTC Time Live</a>
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.7.2
+        © 2026 UTC Time Live · v1.8.0
     </div>
 
 </footer>
 
 <script
-    src="script.js?v=1.7.2"
+    src="script.js?v=1.8.0"
     defer
 ></script>
 
-<script src="nav.js?v=1.7.2" defer></script>
+<script src="nav.js?v=1.8.0" defer></script>
 
 </body>
 </html>

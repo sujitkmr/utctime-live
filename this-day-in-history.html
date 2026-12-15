@@ -5,7 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <title>This Day in History – Events, Births and Deaths on Any Date | UTC Time Live</title>
+    <title>This Day in History – Events &amp; Births | UTC Time Live</title>
 
     <meta
         name="description"
@@ -24,45 +24,95 @@
     <meta name="theme-color" content="#020617">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="UTC Time Live">
-    <meta property="og:title" content="This Day in History – Events, Births and Deaths on Any Date | UTC Time Live">
+    <meta property="og:title" content="This Day in History – Events &amp; Births | UTC Time Live">
     <meta property="og:description" content="What happened on this day in history? See events, famous births, deaths and holidays for today or any date, powered by Wikipedia.">
     <meta property="og:url" content="https://utctime.live/this-day-in-history.html">
     <meta property="og:image" content="https://utctime.live/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="This Day in History – Events, Births and Deaths on Any Date | UTC Time Live">
+    <meta name="twitter:title" content="This Day in History – Events &amp; Births | UTC Time Live">
     <meta name="twitter:description" content="What happened on this day in history? See events, famous births, deaths and holidays for today or any date, powered by Wikipedia.">
     <meta name="twitter:image" content="https://utctime.live/og-image.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "This Day in History",
-  "url": "https://utctime.live/this-day-in-history.html",
-  "description": "What happened on this day in history? See events, famous births, deaths and holidays for today or any date, powered by Wikipedia.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "UTC Time Live",
-    "url": "https://utctime.live/"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "This Day in History",
+      "url": "https://utctime.live/this-day-in-history.html",
+      "description": "What happened on this day in history? See events, famous births, deaths and holidays for today or any date, powered by Wikipedia.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "UTC Time Live",
+        "url": "https://utctime.live/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://utctime.live/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "This Day in History",
+          "item": "https://utctime.live/this-day-in-history.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What happened on this day in history?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The list on this page shows major events, famous births and deaths for today's date, newest first. Change the date to explore any other day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the information come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From Wikipedia's \"On this day\" feed, which is edited and checked by Wikipedia's community. Each entry links to the full article."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I see what happened on my birthday?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Pick your birthday's month and day to see events and famous people born on that date."
+          }
+        }
+      ]
+    }
+  ]
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.7.2" defer></script>
+    <script src="analytics.js?v=1.8.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.7.2">
+        href="style.css?v=1.8.0">
 
 </head>
 
@@ -139,6 +189,41 @@
 
         </section>
 
+
+        <section class="tool-card faq page-guide">
+
+            <h2>About This Day in History</h2>
+
+            <p>This page lists notable events, births and deaths that happened on today's date in past years, or on any date you choose. The list comes from Wikipedia's "On this day" feed and loads directly in your browser, so it is always up to date.</p>
+            <p>It is a quick way to find a fun fact for a class, a newsletter, a social post or a birthday message. Pick any day of the year to see what happened on your birthday, an anniversary or a special date.</p>
+
+            <h3>How to use it</h3>
+
+            <ol>
+                <li>Open the page to see events for today.</li>
+                <li>Change the date to look up any other day of the year.</li>
+                <li>Switch between events, births and deaths, and follow the links to read more on Wikipedia.</li>
+            </ol>
+
+            <h3>Common questions</h3>
+
+            <details>
+                <summary>What happened on this day in history?</summary>
+                <p>The list on this page shows major events, famous births and deaths for today's date, newest first. Change the date to explore any other day.</p>
+            </details>
+            <details>
+                <summary>Where does the information come from?</summary>
+                <p>From Wikipedia's "On this day" feed, which is edited and checked by Wikipedia's community. Each entry links to the full article.</p>
+            </details>
+            <details>
+                <summary>Can I see what happened on my birthday?</summary>
+                <p>Yes. Pick your birthday's month and day to see events and famous people born on that date.</p>
+            </details>
+
+            <p class="related">Related: <a href="calendar.html">Calendar</a> · <a href="countdown.html">Countdown to a date</a> · <a href="current-time.html">Current time</a></p>
+
+        </section>
+
     </div>
 
 </main>
@@ -154,18 +239,22 @@
         <a href="countdown.html">Countdown</a>
         <a href="timer.html">Timer</a>
         <a href="calendar.html">Calendar</a>
+        <a href="utc-to-ist.html">UTC to IST</a>
+        <a href="ist-to-utc.html">IST to UTC</a>
+        <a href="utc-to-est.html">UTC to EST</a>
+        <a href="gmt-vs-utc.html">GMT vs UTC</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="faq.html">FAQ</a>
         <a href="how-to-use.html">How to Use UTC Time Live</a>
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.7.2
+        © 2026 UTC Time Live · v1.8.0
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.7.2"></script>
+<script src="tools.js?v=1.8.0"></script>
 <script>
 (function () {
 
@@ -353,7 +442,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.7.2" defer></script>
+<script src="nav.js?v=1.8.0" defer></script>
 
 </body>
 </html>

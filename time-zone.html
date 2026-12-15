@@ -5,7 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <title>What Is My Time Zone? Current Time Zone Detector – UTC Time Live</title>
+    <title>What Is My Time Zone? Find It Instantly | UTC Time Live</title>
 
     <meta
         name="description"
@@ -24,45 +24,103 @@
     <meta name="theme-color" content="#020617">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="UTC Time Live">
-    <meta property="og:title" content="What Is My Time Zone? Current Time Zone Detector – UTC Time Live">
+    <meta property="og:title" content="What Is My Time Zone? Find It Instantly | UTC Time Live">
     <meta property="og:description" content="Find your current time zone instantly: IANA name, abbreviation, UTC offset, daylight saving status and the next clock change. Check any other time zone too.">
     <meta property="og:url" content="https://utctime.live/time-zone.html">
     <meta property="og:image" content="https://utctime.live/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="What Is My Time Zone? Current Time Zone Detector – UTC Time Live">
+    <meta name="twitter:title" content="What Is My Time Zone? Find It Instantly | UTC Time Live">
     <meta name="twitter:description" content="Find your current time zone instantly: IANA name, abbreviation, UTC offset, daylight saving status and the next clock change. Check any other time zone too.">
     <meta name="twitter:image" content="https://utctime.live/og-image.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "What Is My Time Zone? Current Time Zone Detector",
-  "url": "https://utctime.live/time-zone.html",
-  "description": "Find your current time zone instantly: IANA name, abbreviation, UTC offset, daylight saving status and the next clock change. Check any other time zone too.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "UTC Time Live",
-    "url": "https://utctime.live/"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "What Is My Time Zone? Find It Instantly",
+      "url": "https://utctime.live/time-zone.html",
+      "description": "Find your current time zone instantly: IANA name, abbreviation, UTC offset, daylight saving status and the next clock change. Check any other time zone too.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "UTC Time Live",
+        "url": "https://utctime.live/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://utctime.live/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "My Time Zone",
+          "item": "https://utctime.live/time-zone.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is my time zone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is shown at the top of this page, taken from your device settings. If it looks wrong, check the time zone in your phone or computer's date and time settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does UTC+05:30 mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means the local time is 5 hours and 30 minutes ahead of UTC. India Standard Time (IST) is UTC+05:30, so when it is 12:00 UTC it is 17:30 in India."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an IANA time zone name?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the standard name used by computers, such as Europe/London. Unlike abbreviations such as IST or CST, which can mean more than one zone, IANA names are unique and include daylight saving rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my time zone use daylight saving time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This page tells you whether daylight saving is on right now and when the next change happens. Many countries, including India, China and Japan, do not use daylight saving at all."
+          }
+        }
+      ]
+    }
+  ]
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.7.2" defer></script>
+    <script src="analytics.js?v=1.8.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.7.2">
+        href="style.css?v=1.8.0">
 
 </head>
 
@@ -159,6 +217,45 @@
 
         </section>
 
+
+        <section class="tool-card faq page-guide">
+
+            <h2>About your time zone</h2>
+
+            <p>Your browser knows which time zone your device is set to. This page reads it and shows the full IANA name (for example Asia/Kolkata or America/New_York), the short abbreviation, your current offset from UTC, whether daylight saving time is in effect and when the clocks next change.</p>
+            <p>Knowing your exact time zone helps when you schedule meetings across countries, set up servers or calendars, or fill in forms that ask for a UTC offset. You can also look up any other zone to see the same details for a city you are calling or travelling to.</p>
+
+            <h3>How to use it</h3>
+
+            <ol>
+                <li>Open the page to see your own time zone, offset and daylight saving status.</li>
+                <li>Use the time zone picker to check any other place in the world.</li>
+                <li>Use the <a href="time-zones.html">time zone converter</a> to turn a meeting time in one zone into another.</li>
+            </ol>
+
+            <h3>Common questions</h3>
+
+            <details>
+                <summary>What is my time zone?</summary>
+                <p>It is shown at the top of this page, taken from your device settings. If it looks wrong, check the time zone in your phone or computer's date and time settings.</p>
+            </details>
+            <details>
+                <summary>What does UTC+05:30 mean?</summary>
+                <p>It means the local time is 5 hours and 30 minutes ahead of UTC. India Standard Time (IST) is UTC+05:30, so when it is 12:00 UTC it is 17:30 in India.</p>
+            </details>
+            <details>
+                <summary>What is an IANA time zone name?</summary>
+                <p>It is the standard name used by computers, such as Europe/London. Unlike abbreviations such as IST or CST, which can mean more than one zone, IANA names are unique and include daylight saving rules.</p>
+            </details>
+            <details>
+                <summary>Does my time zone use daylight saving time?</summary>
+                <p>This page tells you whether daylight saving is on right now and when the next change happens. Many countries, including India, China and Japan, do not use daylight saving at all.</p>
+            </details>
+
+            <p class="related">Related: <a href="current-time.html">Current time now</a> · <a href="time-zones.html">World time zones</a> · <a href="gmt-vs-utc.html">GMT vs UTC</a></p>
+
+        </section>
+
     </div>
 
 </main>
@@ -174,18 +271,22 @@
         <a href="countdown.html">Countdown</a>
         <a href="timer.html">Timer</a>
         <a href="calendar.html">Calendar</a>
+        <a href="utc-to-ist.html">UTC to IST</a>
+        <a href="ist-to-utc.html">IST to UTC</a>
+        <a href="utc-to-est.html">UTC to EST</a>
+        <a href="gmt-vs-utc.html">GMT vs UTC</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="faq.html">FAQ</a>
         <a href="how-to-use.html">How to Use UTC Time Live</a>
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.7.2
+        © 2026 UTC Time Live · v1.8.0
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.7.2"></script>
+<script src="tools.js?v=1.8.0"></script>
 <script>
 (function () {
 
@@ -293,7 +394,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.7.2" defer></script>
+<script src="nav.js?v=1.8.0" defer></script>
 
 </body>
 </html>

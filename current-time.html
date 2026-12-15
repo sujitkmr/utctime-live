@@ -5,7 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <title>Current Time Now | Exact Local Time Clock – UTC Time Live</title>
+    <title>Current Time Now – Exact Local Time Clock | UTC Time Live</title>
 
     <meta
         name="description"
@@ -24,45 +24,103 @@
     <meta name="theme-color" content="#020617">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="UTC Time Live">
-    <meta property="og:title" content="Current Time Now | Exact Local Time Clock – UTC Time Live">
+    <meta property="og:title" content="Current Time Now – Exact Local Time Clock | UTC Time Live">
     <meta property="og:description" content="Exact current local time now with seconds, today&#x27;s date, your time zone, UTC offset, Unix timestamp, day of year and week number.">
     <meta property="og:url" content="https://utctime.live/current-time.html">
     <meta property="og:image" content="https://utctime.live/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Current Time Now | Exact Local Time Clock – UTC Time Live">
+    <meta name="twitter:title" content="Current Time Now – Exact Local Time Clock | UTC Time Live">
     <meta name="twitter:description" content="Exact current local time now with seconds, today&#x27;s date, your time zone, UTC offset, Unix timestamp, day of year and week number.">
     <meta name="twitter:image" content="https://utctime.live/og-image.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Current Time Now",
-  "url": "https://utctime.live/current-time.html",
-  "description": "Exact current local time now with seconds, today's date, your time zone, UTC offset, Unix timestamp, day of year and week number.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "UTC Time Live",
-    "url": "https://utctime.live/"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Current Time Now",
+      "url": "https://utctime.live/current-time.html",
+      "description": "Exact current local time now with seconds, today's date, your time zone, UTC offset, Unix timestamp, day of year and week number.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "UTC Time Live",
+        "url": "https://utctime.live/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://utctime.live/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Current Time",
+          "item": "https://utctime.live/current-time.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What time is it right now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The big clock at the top of this page is the current time in your time zone, updated every second. The UTC box shows the same moment in Coordinated Universal Time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a Unix timestamp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the number of seconds since 1 January 1970 at 00:00 UTC. Programmers use it because it is the same everywhere in the world and does not depend on time zones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the ISO week number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISO 8601 weeks start on Monday, and week 1 is the week that contains the year's first Thursday. Many businesses in Europe and Asia plan by these week numbers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my time differ from another site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every clock site reads your device clock. If two sites differ, one of them is probably cached or your device clock changed between visits. Refresh the page to be sure."
+          }
+        }
+      ]
+    }
+  ]
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.7.2" defer></script>
+    <script src="analytics.js?v=1.8.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.7.2">
+        href="style.css?v=1.8.0">
 
 </head>
 
@@ -156,6 +214,45 @@
             </p>
         </section>
 
+
+        <section class="tool-card faq page-guide">
+
+            <h2>About the current time clock</h2>
+
+            <p>This page shows the exact current time where you are, read from your device and updated every second. Next to it you get the same moment in UTC, your offset from UTC, the Unix timestamp, the day of the year, the ISO week number and the full ISO 8601 date and time, which is handy for logs, code and booking forms.</p>
+            <p>Most phones and computers keep their clocks in sync with internet time servers, so the time here is usually accurate to well under a second. If your device clock is set by hand, the page shows that clock, so check it against the UTC clock on the <a href="index.html">home page</a> if something looks off.</p>
+
+            <h3>How to use it</h3>
+
+            <ol>
+                <li>Open the page: your local time and date appear straight away, with your time zone name below them.</li>
+                <li>Switch between <strong>24 Hour</strong> and <strong>12 Hour (AM/PM)</strong>. Your choice is remembered on every page.</li>
+                <li>Copy the UTC time, Unix timestamp or ISO 8601 value from the boxes below the clock when you need them.</li>
+            </ol>
+
+            <h3>Common questions</h3>
+
+            <details>
+                <summary>What time is it right now?</summary>
+                <p>The big clock at the top of this page is the current time in your time zone, updated every second. The UTC box shows the same moment in Coordinated Universal Time.</p>
+            </details>
+            <details>
+                <summary>What is a Unix timestamp?</summary>
+                <p>It is the number of seconds since 1 January 1970 at 00:00 UTC. Programmers use it because it is the same everywhere in the world and does not depend on time zones.</p>
+            </details>
+            <details>
+                <summary>What is the ISO week number?</summary>
+                <p>ISO 8601 weeks start on Monday, and week 1 is the week that contains the year's first Thursday. Many businesses in Europe and Asia plan by these week numbers.</p>
+            </details>
+            <details>
+                <summary>Why does my time differ from another site?</summary>
+                <p>Every clock site reads your device clock. If two sites differ, one of them is probably cached or your device clock changed between visits. Refresh the page to be sure.</p>
+            </details>
+
+            <p class="related">Related: <a href="time-zone.html">What is my time zone?</a> · <a href="time-zones.html">Time zone converter</a> · <a href="utc-to-ist.html">UTC to IST</a></p>
+
+        </section>
+
     </div>
 
 </main>
@@ -171,18 +268,22 @@
         <a href="countdown.html">Countdown</a>
         <a href="timer.html">Timer</a>
         <a href="calendar.html">Calendar</a>
+        <a href="utc-to-ist.html">UTC to IST</a>
+        <a href="ist-to-utc.html">IST to UTC</a>
+        <a href="utc-to-est.html">UTC to EST</a>
+        <a href="gmt-vs-utc.html">GMT vs UTC</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="faq.html">FAQ</a>
         <a href="how-to-use.html">How to Use UTC Time Live</a>
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.7.2
+        © 2026 UTC Time Live · v1.8.0
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.7.2"></script>
+<script src="tools.js?v=1.8.0"></script>
 <script>
 (function () {
 
@@ -218,7 +319,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.7.2" defer></script>
+<script src="nav.js?v=1.8.0" defer></script>
 
 </body>
 </html>

@@ -5,7 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <title>Calendar 2026 – Monthly Calendar with Week Numbers | UTC Time Live</title>
+    <title>Calendar with Week Numbers – Any Month | UTC Time Live</title>
 
     <meta
         name="description"
@@ -24,45 +24,95 @@
     <meta name="theme-color" content="#020617">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="UTC Time Live">
-    <meta property="og:title" content="Calendar 2026 – Monthly Calendar with Week Numbers | UTC Time Live">
+    <meta property="og:title" content="Calendar with Week Numbers – Any Month | UTC Time Live">
     <meta property="og:description" content="Interactive monthly calendar with ISO week numbers, today&#x27;s date highlighted, day of year and days between dates. Browse any month and year.">
     <meta property="og:url" content="https://utctime.live/calendar.html">
     <meta property="og:image" content="https://utctime.live/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Calendar 2026 – Monthly Calendar with Week Numbers | UTC Time Live">
+    <meta name="twitter:title" content="Calendar with Week Numbers – Any Month | UTC Time Live">
     <meta name="twitter:description" content="Interactive monthly calendar with ISO week numbers, today&#x27;s date highlighted, day of year and days between dates. Browse any month and year.">
     <meta name="twitter:image" content="https://utctime.live/og-image.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Calendar 2026",
-  "url": "https://utctime.live/calendar.html",
-  "description": "Interactive monthly calendar with ISO week numbers, today's date highlighted, day of year and days between dates. Browse any month and year.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "UTC Time Live",
-    "url": "https://utctime.live/"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calendar with Week Numbers",
+      "url": "https://utctime.live/calendar.html",
+      "description": "Interactive monthly calendar with ISO week numbers, today's date highlighted, day of year and days between dates. Browse any month and year.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "UTC Time Live",
+        "url": "https://utctime.live/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://utctime.live/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calendar",
+          "item": "https://utctime.live/calendar.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What week number is it today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Today's ISO week number is shown when you select today in the calendar. ISO weeks start on Monday, and week 1 contains the first Thursday of the year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many days are left in the year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select today and look at \"Days left in year\". It counts the days remaining after the selected date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I see a calendar for next year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Type any year from 1 to 9999 in the year box, or use the arrows to move forward month by month."
+          }
+        }
+      ]
+    }
+  ]
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.7.2" defer></script>
+    <script src="analytics.js?v=1.8.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.7.2">
+        href="style.css?v=1.8.0">
 
 </head>
 
@@ -164,6 +214,41 @@
 
         </section>
 
+
+        <section class="tool-card faq page-guide">
+
+            <h2>About the calendar</h2>
+
+            <p>This calendar shows any month of any year with ISO week numbers, today highlighted and your choice of Monday or Sunday as the first day of the week. Select a day to see its day of the year, ISO week, quarter, how many days it is from today and how many days are left in the year.</p>
+            <p>It is useful for planning sprints and holidays, checking which week number a date falls in, or counting days between today and a deadline. From any day you can jump to what happened on that date in history or start a countdown to it.</p>
+
+            <h3>How to use it</h3>
+
+            <ol>
+                <li>Use the arrows or the month and year boxes to move through the calendar.</li>
+                <li>Choose whether weeks start on Monday or Sunday. Your choice is remembered.</li>
+                <li>Tap a day to see its details, then open This day in history or Count down to this day.</li>
+            </ol>
+
+            <h3>Common questions</h3>
+
+            <details>
+                <summary>What week number is it today?</summary>
+                <p>Today's ISO week number is shown when you select today in the calendar. ISO weeks start on Monday, and week 1 contains the first Thursday of the year.</p>
+            </details>
+            <details>
+                <summary>How many days are left in the year?</summary>
+                <p>Select today and look at "Days left in year". It counts the days remaining after the selected date.</p>
+            </details>
+            <details>
+                <summary>Can I see a calendar for next year?</summary>
+                <p>Yes. Type any year from 1 to 9999 in the year box, or use the arrows to move forward month by month.</p>
+            </details>
+
+            <p class="related">Related: <a href="countdown.html">Countdown to a date</a> · <a href="this-day-in-history.html">This day in history</a> · <a href="work-hours.html">Work hours tracker</a></p>
+
+        </section>
+
     </div>
 
 </main>
@@ -179,18 +264,22 @@
         <a href="countdown.html">Countdown</a>
         <a href="timer.html">Timer</a>
         <a href="calendar.html" aria-current="page">Calendar</a>
+        <a href="utc-to-ist.html">UTC to IST</a>
+        <a href="ist-to-utc.html">IST to UTC</a>
+        <a href="utc-to-est.html">UTC to EST</a>
+        <a href="gmt-vs-utc.html">GMT vs UTC</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="faq.html">FAQ</a>
         <a href="how-to-use.html">How to Use UTC Time Live</a>
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.7.2
+        © 2026 UTC Time Live · v1.8.0
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.7.2"></script>
+<script src="tools.js?v=1.8.0"></script>
 <script>
 (function () {
 
@@ -352,7 +441,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.7.2" defer></script>
+<script src="nav.js?v=1.8.0" defer></script>
 
 </body>
 </html>

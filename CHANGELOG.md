@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.8.0 (2026-12-15)
+
+- SEO: every tool page now has a short guide, how-to steps and 3 to 4 common questions under the tool, so Google has real text to read. The home page has a longer "What is UTC time?" section with 5 questions.
+- New pages for popular searches: **UTC to IST**, **IST to UTC**, **UTC to EST** (live clocks, converter for any date and a full hour-by-hour table) and **GMT vs UTC**. Linked from the footer, home page and related pages.
+- Shorter page titles (all under 60 characters) so Google shows them in full. Calendar title no longer has a fixed year.
+- Structured data now includes FAQ questions and breadcrumbs on every page.
+- Timer page has one main heading (Stopwatch title looks the same). Shorter Work Hours description. Sitemap lists all 16 pages with fresh dates.
+
 ## v1.7.2 (2026-12-15)
 
 - Work Hours Tracker: removed the **Start now** button. It only picked a counting mode, so it looked like it did nothing. The green **Track my work hours** button starts tracking from now.
