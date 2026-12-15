@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.2 (2026-12-15)
+
+- Work Hours Tracker: tapping **Start now** now starts tracking straight away. Before, it only picked the counting mode, so on phones it looked like the button did nothing.
+- "How it works" text updated to match.
+
 ## v1.7.1 (2026-12-15)
 
 - Google Analytics is now switched on with the site's Google tag (GTM-TPLN4K45), so visitor numbers start showing in Google Analytics.

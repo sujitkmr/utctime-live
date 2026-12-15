@@ -57,12 +57,12 @@
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.7.1" defer></script>
+    <script src="analytics.js?v=1.7.2" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.7.1">
+        href="style.css?v=1.7.2">
 
 </head>
 
@@ -216,8 +216,8 @@
                 asks you to start again. Keyboard: press <strong>Space</strong> to start, pause or resume.
             </p>
             <p>
-                There are two ways to count. <strong>Start now</strong> counts from the moment you press
-                start. <strong>From my login time</strong> counts from the office login time you enter, for
+                There are two ways to count. <strong>Start now</strong> starts tracking straight away and
+                counts from that moment. <strong>From my login time</strong> counts from the office login time you enter, for
                 example 9:30 AM, even if you open the page later. Your choice and login time are remembered.
             </p>
         </section>
@@ -243,12 +243,12 @@
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.7.1
+        © 2026 UTC Time Live · v1.7.2
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.7.1"></script>
+<script src="tools.js?v=1.7.2"></script>
 <script>
 (function () {
 
@@ -365,7 +365,10 @@
 
     el("whMode").addEventListener("click", e => {
         const b = e.target.closest("button[data-mode]");
-        if (b && !state) setCountMode(b.dataset.mode);
+        if (!b || state) return;
+        setCountMode(b.dataset.mode);
+        /* "Start now" reads as an action, so it starts tracking straight away */
+        if (b.dataset.mode === "now") start();
     });
 
     /* Today's date at the "HH:MM" the user typed, or null when empty or not in login mode */
@@ -635,7 +638,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.7.1" defer></script>
+<script src="nav.js?v=1.7.2" defer></script>
 
 </body>
 
