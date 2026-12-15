@@ -1,6 +1,10 @@
 # Changelog
 
-## v1.6.1 (2026-12-14)
+## v1.6.2 (2026-12-15)
+
+- Work Hours Tracker: the Reset button is now a soft rose outline instead of plain grey, and turns solid red on "Tap again to reset".
+
+## v1.6.1 (2026-12-14) · stable
 
 - Work Hours is now second in the header menu, right after Home, on desktop and in the phone ☰ menu.
 - Work Hours Tracker is now the first link in the footer.
@@ -14,7 +18,7 @@
 - New favicon and app icon (a clock), plus a 1200×630 share image.
 - `scripts/layout.py` now generates these tags, the sitemap and robots.txt, and `--check` flags any page without a canonical link.
 
-## v1.5.1 (2026-12-14) · stable
+## v1.5.1 (2026-12-14)
 
 - Work Hours Tracker: the Track my work hours button is now a professional emerald green, with matching hover, pressed and keyboard-focus states. White text on it meets WCAG AA contrast.
 
