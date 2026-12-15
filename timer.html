@@ -5,7 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <title>Online Timer and Stopwatch – Free Countdown Timer with Alarm | UTC Time Live</title>
+    <title>Online Timer &amp; Stopwatch with Alarm | UTC Time Live</title>
 
     <meta
         name="description"
@@ -24,45 +24,103 @@
     <meta name="theme-color" content="#020617">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="UTC Time Live">
-    <meta property="og:title" content="Online Timer and Stopwatch – Free Countdown Timer with Alarm | UTC Time Live">
+    <meta property="og:title" content="Online Timer &amp; Stopwatch with Alarm | UTC Time Live">
     <meta property="og:description" content="Free online timer with alarm sound and a stopwatch with laps. Set hours, minutes and seconds or use quick presets. Works in your browser, no sign-up.">
     <meta property="og:url" content="https://utctime.live/timer.html">
     <meta property="og:image" content="https://utctime.live/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Online Timer and Stopwatch – Free Countdown Timer with Alarm | UTC Time Live">
+    <meta name="twitter:title" content="Online Timer &amp; Stopwatch with Alarm | UTC Time Live">
     <meta name="twitter:description" content="Free online timer with alarm sound and a stopwatch with laps. Set hours, minutes and seconds or use quick presets. Works in your browser, no sign-up.">
     <meta name="twitter:image" content="https://utctime.live/og-image.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Online Timer and Stopwatch",
-  "url": "https://utctime.live/timer.html",
-  "description": "Free online timer with alarm sound and a stopwatch with laps. Set hours, minutes and seconds or use quick presets. Works in your browser, no sign-up.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "UTC Time Live",
-    "url": "https://utctime.live/"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Online Timer & Stopwatch with Alarm",
+      "url": "https://utctime.live/timer.html",
+      "description": "Free online timer with alarm sound and a stopwatch with laps. Set hours, minutes and seconds or use quick presets. Works in your browser, no sign-up.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "UTC Time Live",
+        "url": "https://utctime.live/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://utctime.live/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Timer",
+          "item": "https://utctime.live/timer.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I set a timer for 5 minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter 5 in the minutes box (or choose the 5 minute preset) and press start. An alarm plays when the time is up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the timer keep running in a background tab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It keeps accurate time in the background. Some browsers may delay the alarm sound by a moment when the tab is not visible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a stopwatch with laps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Switch to the stopwatch, press start, and use lap to record split times."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this as a Pomodoro timer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Set 25 minutes for a focus session, then a 5 minute timer for a break."
+          }
+        }
+      ]
+    }
+  ]
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.7.2" defer></script>
+    <script src="analytics.js?v=1.8.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.7.2">
+        href="style.css?v=1.8.0">
 
 </head>
 
@@ -151,7 +209,7 @@
             <!-- STOPWATCH -->
             <div id="watchPanel" hidden>
 
-                <h1 class="center">Stopwatch</h1>
+                <h2 class="center panel-title">Stopwatch</h2>
 
                 <div class="big-clock accent" id="wDisplay">00:00.00</div>
 
@@ -177,6 +235,45 @@
             </p>
         </section>
 
+
+        <section class="tool-card faq page-guide">
+
+            <h2>About the online timer and stopwatch</h2>
+
+            <p>This free online timer counts down from any time you set and plays an alarm when it reaches zero. Switch to the stopwatch to measure time up with laps. Both run in your browser with no sign-up and no app to install.</p>
+            <p>The timer is based on the real clock rather than counting ticks, so it stays accurate if you switch tabs or your computer is busy. It works well for cooking, workouts, study sessions, presentations and the Pomodoro technique.</p>
+
+            <h3>How to use it</h3>
+
+            <ol>
+                <li>Enter hours, minutes and seconds, or pick a preset.</li>
+                <li>Press start. The time left also appears in the browser tab title.</li>
+                <li>When the alarm sounds, press stop or reset. Use the stopwatch tab to time laps.</li>
+            </ol>
+
+            <h3>Common questions</h3>
+
+            <details>
+                <summary>How do I set a timer for 5 minutes?</summary>
+                <p>Enter 5 in the minutes box (or choose the 5 minute preset) and press start. An alarm plays when the time is up.</p>
+            </details>
+            <details>
+                <summary>Does the timer keep running in a background tab?</summary>
+                <p>Yes. It keeps accurate time in the background. Some browsers may delay the alarm sound by a moment when the tab is not visible.</p>
+            </details>
+            <details>
+                <summary>Is there a stopwatch with laps?</summary>
+                <p>Yes. Switch to the stopwatch, press start, and use lap to record split times.</p>
+            </details>
+            <details>
+                <summary>Can I use this as a Pomodoro timer?</summary>
+                <p>Yes. Set 25 minutes for a focus session, then a 5 minute timer for a break.</p>
+            </details>
+
+            <p class="related">Related: <a href="countdown.html">Countdown to a date</a> · <a href="work-hours.html">Work hours tracker</a> · <a href="current-time.html">Current time</a></p>
+
+        </section>
+
     </div>
 
 </main>
@@ -192,18 +289,22 @@
         <a href="countdown.html">Countdown</a>
         <a href="timer.html" aria-current="page">Timer</a>
         <a href="calendar.html">Calendar</a>
+        <a href="utc-to-ist.html">UTC to IST</a>
+        <a href="ist-to-utc.html">IST to UTC</a>
+        <a href="utc-to-est.html">UTC to EST</a>
+        <a href="gmt-vs-utc.html">GMT vs UTC</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="faq.html">FAQ</a>
         <a href="how-to-use.html">How to Use UTC Time Live</a>
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.7.2
+        © 2026 UTC Time Live · v1.8.0
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.7.2"></script>
+<script src="tools.js?v=1.8.0"></script>
 <script>
 (function () {
 
@@ -313,7 +414,7 @@
         el("tStart").textContent = "Start";
         el("tPause").disabled = true;
         el("tInputs").style.opacity = 1;
-        document.title = "Online Timer and Stopwatch – UTC Time Live";
+        document.title = "Online Timer & Stopwatch with Alarm | UTC Time Live";
         renderTimer();
     }
 
@@ -412,7 +513,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.7.2" defer></script>
+<script src="nav.js?v=1.8.0" defer></script>
 
 </body>
 </html>
