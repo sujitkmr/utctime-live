@@ -1909,3 +1909,45 @@ footer {
     outline: 3px solid rgba(16,185,129,0.55);
     outline-offset: 2px;
 }
+
+/* ---------- WORK HOURS: RESET BUTTON + DESKTOP ALERT (v1.7.0) ---------- */
+
+.btn.wh-reset {
+    background: rgba(244,63,94,0.10);
+    border-color: rgba(251,113,133,0.55);
+    color: #fecdd3;
+}
+
+.btn.wh-reset:hover {
+    background: rgba(244,63,94,0.20);
+    border-color: #fb7185;
+    color: #ffffff;
+}
+
+.btn.wh-reset:focus-visible {
+    outline: 3px solid rgba(251,113,133,0.55);
+    outline-offset: 2px;
+}
+
+.btn.wh-reset.wh-danger {
+    background: #be123c;
+    border-color: #fb7185;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(225,29,72,0.35);
+}
+
+.wh-notify {
+    margin: 14px auto 0;
+    text-align: center;
+}
+
+.tool-card p.wh-notify-note {
+    font-size: 13px;
+    margin: 8px 0 0;
+    text-align: center;
+}
+
+.tool-card p.wh-notify-note:empty {
+    display: none;
+}
+

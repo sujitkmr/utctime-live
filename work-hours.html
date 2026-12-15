@@ -60,7 +60,7 @@
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.6.1">
+        href="style.css?v=1.7.0">
 
 </head>
 
@@ -170,7 +170,12 @@
                 <button class="btn primary wh-go" id="whStart" type="button">▶ Track my work hours</button>
                 <button class="btn" id="whPause" type="button" hidden>❚❚ Pause</button>
                 <button class="btn primary" id="whResume" type="button" hidden>▶ Resume</button>
-                <button class="btn" id="whReset" type="button" hidden>↺ Reset</button>
+                <button class="btn wh-reset" id="whReset" type="button" hidden>↺ Reset</button>
+            </div>
+
+            <div class="wh-notify" id="whNotifyBox" hidden>
+                <button class="btn chip" id="whNotify" type="button">🔔 Alert me when I reach my target</button>
+                <p class="wh-notify-note" id="whNotifyNote"></p>
             </div>
 
             <div class="stat-grid wh-stats" id="whStats" hidden>
@@ -218,6 +223,12 @@
                 start. <strong>From my login time</strong> counts from the office login time you enter, for
                 example 9:30 AM, even if you open the page later. Your choice and login time are remembered.
             </p>
+            <p>
+                <strong>Desktop alert:</strong> allow notifications when the page asks, and you'll get an
+                alert the moment you reach your target, even if you're on another tab or the browser is
+                minimised. Click the alert to jump back to the tracker. The browser has to be open for
+                this: a closed browser can't show alerts.
+            </p>
         </section>
 
     </div>
@@ -241,12 +252,12 @@
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.6.1
+        © 2026 UTC Time Live · v1.7.0
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.6.1"></script>
+<script src="tools.js?v=1.7.0"></script>
 <script>
 (function () {
 
@@ -411,6 +422,7 @@
             el("whMilestone").hidden = true;
         }
         save();
+        scheduleDue();
         render();
     }
 
@@ -444,7 +456,9 @@
         };
         el("whNewDay").hidden = true;
         UTL.beep(0); /* unlock audio on a user gesture */
+        askNotify();
         save();
+        scheduleDue();
         render();
     }
 
@@ -460,12 +474,14 @@
         state.pausedTotal += Date.now() - state.pausedAt;
         state.pausedAt = null;
         save();
+        scheduleDue();
         render();
     }
 
     function reset() {
         if (state && !confirmReset()) return;
         state = null;
+        flashUntilSeen = false;
         el("whMilestone").hidden = true;
         save();
         render();
@@ -496,7 +512,71 @@
         el("whMsText").textContent = CHEERS[Math.floor(Math.random() * CHEERS.length)]
             + " You completed " + human(state.targetMs) + " of work.";
         el("whMilestone").hidden = false;
-        if (live) UTL.beep(3);
+        /* Background tabs may only wake once a minute, so allow a late alert */
+        const recent = now - state.finishedAt < 10 * 60000;
+        if (live || recent) UTL.beep(3);
+        if (recent && (document.hidden || !document.hasFocus())) {
+            flashUntilSeen = true;
+            notifyTarget();
+        }
+    }
+
+    /* Flash the tab title until they come back, so it's noticed even without notifications */
+    let flashUntilSeen = false;
+    function stopFlash() { if (flashUntilSeen) { flashUntilSeen = false; render(); } }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && document.hasFocus()) stopFlash(); });
+    window.addEventListener("focus", stopFlash);
+    setInterval(() => {
+        if (!flashUntilSeen || !state) return;
+        document.title = Math.floor(Date.now() / 1000) % 2 ? "🎉 Target reached!" : "⏰ Work Hours";
+    }, 1000);
+
+    /* ---------- DESKTOP ALERT (v1.7.0) ---------- */
+
+    const canNotify = "Notification" in window;
+
+    function notifyTarget() {
+        if (!canNotify || Notification.permission !== "granted") return;
+        if (!document.hidden && document.hasFocus()) return; /* they're already looking */
+        try {
+            const n = new Notification("🎉 Work target reached", {
+                body: "You completed " + human(state.targetMs) + " of work today. Click to open the tracker.",
+                icon: "favicon-48.png",
+                tag: "utl-work-hours", /* one alert even with several tabs open */
+                requireInteraction: true
+            });
+            n.onclick = () => { window.focus(); n.close(); };
+        } catch (e) { /* e.g. phones that only allow alerts from installed apps */ }
+    }
+
+    function askNotify() {
+        if (!canNotify || Notification.permission !== "default") return;
+        try {
+            const p = Notification.requestPermission(() => syncNotifyUI());
+            if (p && p.then) p.then(syncNotifyUI, syncNotifyUI);
+        } catch (e) {}
+    }
+
+    function syncNotifyUI() {
+        const perm = canNotify ? Notification.permission : "unsupported";
+        el("whNotifyBox").hidden = !state || state.celebrated || perm === "unsupported";
+        el("whNotify").hidden = perm !== "default";
+        el("whNotifyNote").textContent = perm === "granted"
+            ? "🔔 Desktop alert is on. You'll be notified when you reach your target, even on another tab."
+            : perm === "denied"
+            ? "Desktop alerts are blocked for this site. Allow notifications in your browser settings to get one."
+            : "";
+    }
+
+    el("whNotify").addEventListener("click", askNotify);
+
+    /* Wake up right when the target is due, so the alert isn't late */
+    let dueTimer = null;
+    function scheduleDue() {
+        clearTimeout(dueTimer);
+        if (!state || state.celebrated || state.pausedAt) return;
+        const left = state.targetMs - workedMs(Date.now());
+        dueTimer = setTimeout(render, Math.max(0, left) + 50);
     }
 
     el("whStart").addEventListener("click", start);
@@ -527,6 +607,7 @@
         if (e.key !== KEY) return;
         state = load();
         if (!state) { el("whMilestone").hidden = true; }
+        scheduleDue();
         render();
     });
 
@@ -561,6 +642,7 @@
         const now = Date.now();
         checkNewDay();
         syncLoginUI();
+        syncNotifyUI();
 
         if (!state) {
             const target = readTarget() * 60000;
@@ -607,7 +689,7 @@
             ? timeOf(state.finishedAt)
             : timeOf(state.startedAt + state.targetMs + pausedMs(now)) + (paused ? " (on hold)" : "");
 
-        document.title = (paused ? "⏸ " : "") + (over ? "+" : "") + hms + " – Work Hours";
+        if (!flashUntilSeen) document.title = (paused ? "⏸ " : "") + (over ? "+" : "") + hms + " – Work Hours";
     }
 
     /* ---------- INIT ---------- */
@@ -629,11 +711,12 @@
     setInterval(() => { if (document.hidden) render(); }, 1000);
 
     render();
+    scheduleDue();
     loop();
 
 })();
 </script>
-<script src="nav.js?v=1.6.1" defer></script>
+<script src="nav.js?v=1.7.0" defer></script>
 
 </body>
 

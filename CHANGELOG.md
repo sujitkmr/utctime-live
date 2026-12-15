@@ -1,6 +1,13 @@
 # Changelog
 
-## v1.6.1 (2026-12-14)
+## v1.7.0 (2026-12-15)
+
+- Work Hours Tracker: desktop alert when you reach your target while on another tab or with the browser minimised. Click it to jump back to the tracker. The page asks for permission when you press start (or use the 🔔 button).
+- A short beep and a flashing tab title ("🎉 Target reached!") also mark the moment, so you notice it even if alerts are blocked. The title stops flashing when you come back.
+- Reset button is now a soft rose outline instead of plain grey, and turns solid red on "Tap again to reset".
+- Note: alerts need the browser to be open. A closed browser can't show them.
+
+## v1.6.1 (2026-12-14) · stable
 
 - Work Hours is now second in the header menu, right after Home, on desktop and in the phone ☰ menu.
 - Work Hours Tracker is now the first link in the footer.
@@ -14,7 +21,7 @@
 - New favicon and app icon (a clock), plus a 1200×630 share image.
 - `scripts/layout.py` now generates these tags, the sitemap and robots.txt, and `--check` flags any page without a canonical link.
 
-## v1.5.1 (2026-12-14) · stable
+## v1.5.1 (2026-12-14)
 
 - Work Hours Tracker: the Track my work hours button is now a professional emerald green, with matching hover, pressed and keyboard-focus states. White text on it meets WCAG AA contrast.
 
