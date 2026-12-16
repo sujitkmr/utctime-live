@@ -1983,3 +1983,14 @@ footer {
     color: #ffffff;
     box-shadow: 0 8px 20px rgba(225,29,72,0.35);
 }
+
+/* v1.8.2: reserve space for the clock text lines so the page does not jump when the time loads (CLS) */
+#utcTimeText, #utcDateText, #istTimeText, #istDateText {
+    min-height: 1.9em;
+}
+
+@media (max-width: 480px) {
+    #utcDateText, #istDateText {
+        min-height: 3.8em;
+    }
+}
