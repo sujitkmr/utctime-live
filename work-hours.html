@@ -115,12 +115,12 @@
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.8.2" defer></script>
+    <script src="analytics.js?v=1.8.3" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.8.2">
+        href="style.css?v=1.8.3">
 
 </head>
 
@@ -276,7 +276,8 @@
                 By default the tracker counts from the moment you press <strong>Track my work hours</strong>.
                 Turn on <strong>From my login time</strong> to count from the office login time you enter, for
                 example 9:30 AM, even if you open the page later. Tap it again to turn it off. Your choice and
-                login time are remembered.
+                login time are remembered until you press <strong>Reset</strong>, which clears everything the
+                tracker saved and gives you a fresh start.
             </p>
         </section>
 
@@ -334,12 +335,12 @@
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.8.2
+        © 2026 UTC Time Live · v1.8.3
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.8.2"></script>
+<script src="tools.js?v=1.8.3"></script>
 <script>
 (function () {
 
@@ -558,12 +559,34 @@
         render();
     }
 
+    /* Reset = a fresh start: forget everything the tracker saved (session, target,
+       login time, counting mode) and put the page back to its defaults */
+    function clearSaved() {
+        try {
+            Object.keys(localStorage)
+                .filter(k => k === KEY || k.startsWith(KEY + "."))
+                .forEach(k => localStorage.removeItem(k));
+        } catch (e) {}
+    }
+
+    function freshStart() {
+        state = null;
+        mode = "now";
+        loginWarn = "";
+        armedUntil = 0;
+        el("whLogin").value = "";
+        writeTarget(540);
+        el("whMilestone").hidden = true;
+        el("whNewDay").hidden = true;
+        el("whReset").textContent = "↺ Reset";
+        el("whReset").classList.remove("wh-danger");
+        render();
+    }
+
     function reset() {
         if (state && !confirmReset()) return;
-        state = null;
-        el("whMilestone").hidden = true;
-        save();
-        render();
+        clearSaved();
+        freshStart();
     }
 
     /* Two-step reset (no browser dialog): first press arms it */
@@ -621,7 +644,11 @@
     window.addEventListener("storage", e => {
         if (e.key !== KEY) return;
         state = load();
-        if (!state) { el("whMilestone").hidden = true; }
+        if (!state) {
+            /* Reset in another tab clears everything, so start fresh here too */
+            if (localStorage.getItem(TARGET_KEY) === null) return freshStart();
+            el("whMilestone").hidden = true;
+        }
         render();
     });
 
@@ -731,7 +758,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.8.2" defer></script>
+<script src="nav.js?v=1.8.3" defer></script>
 
 </body>
 

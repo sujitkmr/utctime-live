@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.3 (2026-12-16)
+
+- Work Hours: **Reset** now gives a full fresh start. It clears everything the tracker saved in your browser (the running session, your target, your office login time and the "From my login time" switch) and puts the page back to its defaults (9 h target, counting from when you press start).
+- Other open Work Hours tabs also start fresh when you reset in one tab.
+
 ## v1.8.2 (2026-12-16)
 
 - Home page no longer jumps a little while the clocks load. Space for the time and date lines is now kept from the start (Google counts this page jump, called layout shift, in its page experience score).
