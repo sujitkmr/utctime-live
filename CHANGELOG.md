@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.1 (2026-12-16)
+
+- Added Google Search Console verification file (`googled7b01f298d68b93d.html`) so Google can confirm we own utctime.live. Keep this file; removing it un-verifies the site.
+- Not linked anywhere and not in the sitemap.
+
 ## v1.8.0 (2026-12-15)
 
 - SEO: every tool page now has a short guide, how-to steps and 3 to 4 common questions under the tool, so Google has real text to read. The home page has a longer "What is UTC time?" section with 5 questions.

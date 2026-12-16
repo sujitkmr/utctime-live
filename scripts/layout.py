@@ -19,7 +19,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.8.0"
+VERSION = "1.8.1"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -266,7 +266,8 @@ def render(name, text):
 def main():
     check = "--check" in sys.argv
     bad = []
-    pages = sorted(ROOT.glob("*.html"))
+    # google*.html = Search Console verification file: leave it untouched.
+    pages = sorted(p for p in ROOT.glob("*.html") if not p.name.startswith("google"))
     order = ["index.html"] + [p.name for p in pages if p.name != "index.html"]
     for fname, content in (("sitemap.xml", sitemap(order)), ("robots.txt", ROBOTS)):
         path = ROOT / fname
