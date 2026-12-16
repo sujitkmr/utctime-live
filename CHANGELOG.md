@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.2 (2026-12-16)
+
+- Home page no longer jumps a little while the clocks load. Space for the time and date lines is now kept from the start (Google counts this page jump, called layout shift, in its page experience score).
+- Google Lighthouse check on the home page: layout shift went from 0.117 (needs improvement) to 0, and the mobile performance score from 96 to 100.
+
 ## v1.8.1 (2026-12-16)
 
 - Added Google Search Console verification file (`googled7b01f298d68b93d.html`) so Google can confirm we own utctime.live. Keep this file; removing it un-verifies the site.
