@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.14.0 (2026-12-17)
+
+- **New Epoch Converter page** at `utctime.live/epoch-converter.html`, linked in the header (with a **New** badge) and the footer.
+- **Live Unix epoch time** in seconds and milliseconds, each with a Copy button.
+- **Three converters in tabs**: Epoch → Date (seconds, milliseconds, microseconds or nanoseconds, detected automatically; shows UTC, your time, relative time, ISO 8601 and RFC 2822), Date → Epoch (with a time zone picker) and Text → Epoch (ISO 8601, RFC 2822, 17/12/2026, "December 31, 2026 11:59 pm", "tomorrow", "3 days ago" and more).
+- **Start and end of a year, month or day** in epoch seconds and milliseconds, in any time zone, with previous/next arrows.
+- **Seconds to years, months, days, hours and minutes**, with common presets.
+- **Guide for Google**: what Unix time is, how to tell the unit from the digits, the year 2038 problem, code to get the epoch in 10 languages, and 5 FAQs (added to the page's structured data).
+- **Home page**: a new "Unix Epoch Time Now" card below the world clocks with the live number, a Copy button, a quick timestamp converter and a link to the full page.
+
 ## v1.13.0 (2026-12-17)
 
 - **Tap any of the 24 city clocks** on the home page and the page reloads with that city in the big clock next to UTC (for example "Tokyo Time Now, UTC +9:00"), with its flag and country.
