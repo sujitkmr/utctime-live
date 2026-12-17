@@ -6,7 +6,7 @@
 - Cities are ordered east to west, so you can read the day moving around the world. Section renamed "World Clock: 24 Major Cities".
 - Layout: 6 per row on desktop, 4 on tablets, 2 on phones. The 12/24 hour switch applies to all of them, and daylight saving is handled automatically.
 
-## v1.11.1 (2026-12-17)
+## v1.11.1 (2026-12-17) · stable
 
 - **Full site check**: all 575 pages validated (HTML, links and anchors, sitemap, SEO tags, JavaScript errors, phone and desktop layout). Everything passed except the two items below.
 - **Fixed Google snippets on 62 Auckland and Sydney city pages.** The search description said, for example, "India is 6 hours 30 minutes behind Auckland most of the year", but New Zealand is on daylight saving for most of the year, so it's actually 7 hours 30 minutes. The page text itself was already right.
