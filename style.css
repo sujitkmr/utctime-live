@@ -432,27 +432,27 @@ h2.title {
 
 /* ---------- CARD GLOW ---------- */
 
-.world-card:nth-child(1) {
+.world-card:nth-child(6n+1) {
     box-shadow: 0 0 20px rgba(236,72,153,0.12);
 }
 
-.world-card:nth-child(2) {
+.world-card:nth-child(6n+2) {
     box-shadow: 0 0 20px rgba(245,158,11,0.12);
 }
 
-.world-card:nth-child(3) {
+.world-card:nth-child(6n+3) {
     box-shadow: 0 0 20px rgba(139,92,246,0.12);
 }
 
-.world-card:nth-child(4) {
+.world-card:nth-child(6n+4) {
     box-shadow: 0 0 20px rgba(56,189,248,0.12);
 }
 
-.world-card:nth-child(5) {
+.world-card:nth-child(6n+5) {
     box-shadow: 0 0 20px rgba(16,185,129,0.12);
 }
 
-.world-card:nth-child(6) {
+.world-card:nth-child(6n+6) {
     box-shadow: 0 0 20px rgba(239,68,68,0.12);
 }
 
@@ -502,27 +502,27 @@ h2.title {
 
 /* ---------- COUNTRY CODE COLORS ---------- */
 
-.world-card:nth-child(1) .world-top p {
+.world-card:nth-child(6n+1) .world-top p {
     color: #ec4899;
 }
 
-.world-card:nth-child(2) .world-top p {
+.world-card:nth-child(6n+2) .world-top p {
     color: #f59e0b;
 }
 
-.world-card:nth-child(3) .world-top p {
+.world-card:nth-child(6n+3) .world-top p {
     color: #8b5cf6;
 }
 
-.world-card:nth-child(4) .world-top p {
+.world-card:nth-child(6n+4) .world-top p {
     color: #38bdf8;
 }
 
-.world-card:nth-child(5) .world-top p {
+.world-card:nth-child(6n+5) .world-top p {
     color: #10b981;
 }
 
-.world-card:nth-child(6) .world-top p {
+.world-card:nth-child(6n+6) .world-top p {
     color: #ef4444;
 }
 
@@ -689,6 +689,13 @@ footer {
 }
 
 /* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1199px) and (min-width: 901px) {
+
+    .world-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
 
 @media (max-width: 900px) {
 
