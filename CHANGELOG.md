@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.15.1 (2026-12-17)
+
+- **Shorter header**: removed **How to Use** and **This Day in History** from the top menu on every page. Both pages are still linked in the footer.
+
 ## v1.15.0 (2026-12-17)
 
 - **New Meeting Planner** at `utctime.live/meeting-planner.html`: pick 2 to 5 cities and a date, and every hour is coloured green (everyone in office hours), amber (everyone awake) or grey (night somewhere). It names the best time, lets you tap a row to pick a time, and has **Copy times** and **Copy share link** buttons. Your own city is added first.

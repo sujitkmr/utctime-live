@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.15.0"
+VERSION = "1.15.1"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -49,11 +49,9 @@ HEADER_LINKS = [
     ("current-time.html", "Current Time"),
     ("time-zone.html", "My Time Zone"),
     ("time-zones.html", "Time Zones"),
-    ("this-day-in-history.html", "This Day in History"),
     ("countdown.html", "Countdown"),
     ("timer.html", "Timer"),
     ("calendar.html", "Calendar"),
-    ("how-to-use.html", "How to Use"),
 ]
 
 FOOTER_LINKS = [
