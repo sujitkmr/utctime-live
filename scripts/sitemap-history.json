@@ -614,5 +614,13 @@
    "sitemap.html"
   ],
   "removed": []
+ },
+ {
+  "version": "1.14.0",
+  "date": "2026-12-17",
+  "added": [
+   "epoch-converter.html"
+  ],
+  "removed": []
  }
 ]

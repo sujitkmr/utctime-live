@@ -95,16 +95,16 @@
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.13.0" defer></script>
+    <script src="analytics.js?v=1.14.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.13.0">
+        href="style.css?v=1.14.0">
 
     <!-- Google AdSense (IDs are set in ads.js) -->
     <script
-        src="ads.js?v=1.13.0"
+        src="ads.js?v=1.14.0"
         defer
     ></script>
 
@@ -128,6 +128,7 @@
         <a href="index.html" aria-current="page">Home</a>
         <a href="work-hours.html">Work Hours</a>
         <a href="city-times.html" class="nav-new">City to City <span class="new-badge">New</span></a>
+        <a href="epoch-converter.html" class="nav-new">Epoch <span class="new-badge">New</span></a>
         <a href="current-time.html">Current Time</a>
         <a href="time-zone.html">My Time Zone</a>
         <a href="time-zones.html">Time Zones</a>
@@ -726,6 +727,36 @@
     </section>
 
     <!-- =========================
+         UNIX EPOCH (links to the Epoch Converter page)
+    ========================= -->
+
+    <section class="home-epoch" aria-labelledby="homeEpochTitle">
+
+        <div class="home-epoch-card">
+
+            <div>
+                <h2 id="homeEpochTitle">Unix Epoch Time Now</h2>
+                <p>Seconds since 1 January 1970, 00:00 UTC.</p>
+                <div class="home-epoch-live">
+                    <span class="ep-live" id="homeEpoch">0000000000</span>
+                    <button class="btn ep-copy" type="button" id="homeEpochCopy" aria-label="Copy the current epoch time">Copy</button>
+                </div>
+            </div>
+
+            <div class="home-epoch-form">
+                <div class="field">
+                    <label for="homeEpochInput">Convert a timestamp to a date</label>
+                    <input id="homeEpochInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Paste a Unix timestamp, e.g. 1797487112">
+                </div>
+                <div class="home-epoch-out" id="homeEpochOut" aria-live="polite">Seconds or milliseconds both work.</div>
+                <a class="home-epoch-link" href="epoch-converter.html">Open the full Epoch Converter →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
          AD SLOT 2 (between world clocks and info)
     ========================= -->
 
@@ -842,6 +873,7 @@
         <a href="utc-to-est.html">UTC to EST</a>
         <a href="gmt-vs-utc.html">GMT vs UTC</a>
         <a href="city-times.html">City to City Time</a>
+        <a href="epoch-converter.html">Epoch Converter</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="faq.html">FAQ</a>
         <a href="how-to-use.html">How to Use UTC Time Live</a>
@@ -853,17 +885,17 @@
     </div>
 
     <div class="footer-version">
-        <a href="sitemap.html#changes" title="Site version: see what changed">v1.13.0</a>
+        <a href="sitemap.html#changes" title="Site version: see what changed">v1.14.0</a>
     </div>
 
 </footer>
 
 <script
-    src="script.js?v=1.13.0"
+    src="script.js?v=1.14.0"
     defer
 ></script>
 
-<script src="nav.js?v=1.13.0" defer></script>
+<script src="nav.js?v=1.14.0" defer></script>
 
 </body>
 </html>

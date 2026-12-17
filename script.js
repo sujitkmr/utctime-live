@@ -445,3 +445,79 @@ updateTime();
 /* ---------- UPDATE EVERY SECOND ---------- */
 
 setInterval(updateTime, 1000);
+/* ---------- UNIX EPOCH CARD (full tools on epoch-converter.html) ---------- */
+
+(function () {
+
+    const live = document.getElementById("homeEpoch");
+    if (!live) return;
+
+    const input = document.getElementById("homeEpochInput");
+    const out = document.getElementById("homeEpochOut");
+    const copy = document.getElementById("homeEpochCopy");
+
+    function tick() {
+        live.textContent = Math.floor(Date.now() / 1000);
+    }
+
+    tick();
+    setInterval(tick, 250);
+
+    copy.addEventListener("click", () => {
+        const text = live.textContent;
+        const done = () => {
+            copy.textContent = "Copied ✓";
+            copy.classList.add("copied");
+            setTimeout(() => {
+                copy.textContent = "Copy";
+                copy.classList.remove("copied");
+            }, 1500);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done, () => {});
+        }
+    });
+
+    function fmt(d, tz) {
+        return d.toLocaleString("en-GB", {
+            timeZone: tz,
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+        });
+    }
+
+    input.addEventListener("input", () => {
+        const raw = input.value.trim().replace(/[,\s]/g, "");
+        if (!raw) {
+            out.textContent = "Seconds or milliseconds both work.";
+            return;
+        }
+        if (!/^-?\d+$/.test(raw)) {
+            out.textContent = "Enter a whole number, like 1797487112.";
+            return;
+        }
+        const digits = raw.replace("-", "").length;
+        const isMs = digits >= 12;
+        const ms = isMs ? Number(raw) : Number(raw) * 1000;
+        const d = new Date(ms);
+        if (isNaN(d.getTime()) || digits > 14) {
+            out.innerHTML = 'That looks like micro- or nanoseconds. <a href="epoch-converter.html?ts=' +
+                encodeURIComponent(raw) + '">Convert it on the full page</a>.';
+            return;
+        }
+        let local = "";
+        try {
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            if (tz && tz !== "UTC" && tz !== "Etc/UTC") local = "<br>Your time: <strong>" + fmt(d, tz) + "</strong>";
+        } catch (e) { /* no Intl time zones */ }
+        out.innerHTML = "UTC: <strong>" + fmt(d, "UTC") + "</strong>" + local +
+            '<br><span class="muted">Read as ' + (isMs ? "milliseconds" : "seconds") + "</span>";
+    });
+
+})();
