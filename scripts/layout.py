@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.14.1"
+VERSION = "1.15.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -36,13 +36,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REDIRECTS = {"epoch-converter.html": "unix-timestamp.html"}
 
 # Header links that get a highlighted "New" badge (sp, v1.10.0)
-NEW_LINKS = {"city-times.html", "unix-timestamp.html"}
+NEW_LINKS = {"city-times.html", "unix-timestamp.html", "meeting-planner.html", "world-time-converter.html"}
 
 # Header links (Privacy Policy and FAQ are footer-only by request)
 HEADER_LINKS = [
     ("index.html", "Home"),
     ("work-hours.html", "Work Hours"),
     ("city-times.html", "City to City"),
+    ("meeting-planner.html", "Meeting Planner"),
+    ("world-time-converter.html", "Time Converter"),
     ("unix-timestamp.html", "Unix Time"),
     ("current-time.html", "Current Time"),
     ("time-zone.html", "My Time Zone"),
@@ -68,6 +70,8 @@ FOOTER_LINKS = [
     ("utc-to-est.html", "UTC to EST"),
     ("gmt-vs-utc.html", "GMT vs UTC"),
     ("city-times.html", "City to City Time"),
+    ("meeting-planner.html", "Meeting Planner"),
+    ("world-time-converter.html", "World Time Converter"),
     ("unix-timestamp.html", "Unix Timestamp Converter"),
     ("privacy.html", "Privacy Policy"),
     ("faq.html", "FAQ"),
@@ -75,7 +79,7 @@ FOOTER_LINKS = [
     ("sitemap.html", "Site Map"),
 ]
 
-ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js"]
+ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js", "cities.js", "meeting.js", "worldconv.js"]
 
 
 def links(items, current, badges=False):
@@ -160,6 +164,8 @@ def page_faqs(text):
 def short_name(name, title):
     if name == "unix-timestamp.html":  # header says just "Unix Time" to save space
         return "Unix Timestamp Converter"
+    if name == "world-time-converter.html":
+        return "World Time Converter"
     for href, label in HEADER_LINKS + FOOTER_LINKS:
         if href == name:
             return label

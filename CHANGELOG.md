@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.15.0 (2026-12-17)
+
+- **New Meeting Planner** at `utctime.live/meeting-planner.html`: pick 2 to 5 cities and a date, and every hour is coloured green (everyone in office hours), amber (everyone awake) or grey (night somewhere). It names the best time, lets you tap a row to pick a time, and has **Copy times** and **Copy share link** buttons. Your own city is added first.
+- **New World Time Converter** at `utctime.live/world-time-converter.html`: enter one date and time in any city and see the same moment in 16 cities (add or remove any of 60+), with "next day" / "day before" notes and night-time dimmed. Has a share link.
+- **12 more cities** on the city-to-city pages: Manila, Jakarta, Kuala Lumpur, Beijing, Sri Lanka, Nairobi, Lagos, Cairo, Istanbul, Berlin, Vancouver and Melbourne. That adds **660 new pages** (1,228 pair pages in total). Vancouver uses British Columbia's new permanent time (UTC-7 all year from March 2026).
+- Both new pages are in the **header with a New badge** and in the footer, with full SEO (title, description, structured data, FAQs) and in the sitemap (1,249 pages).
+- Every city-to-city page and the City to City page now link to the Meeting Planner and World Time Converter.
+
 ## v1.14.1 (2026-12-17)
 
 - **Renamed the new timestamp page so it isn't confused with another website's brand**: it's now the **Unix Timestamp Converter** at `utctime.live/unix-timestamp.html`. The word "epoch" no longer appears in any heading, tab, button, link or the home page card. It stays only in the search description, structured data and the guide at the bottom of the page, which help Google.

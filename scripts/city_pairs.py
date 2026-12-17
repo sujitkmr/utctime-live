@@ -45,6 +45,19 @@ CITIES = [
     ("nepal", "Nepal", "Asia/Kathmandu"),
     ("auckland", "Auckland", "Pacific/Auckland"),
     ("riyadh", "Riyadh", "Asia/Riyadh"),
+    # v1.15.0: 12 more cities
+    ("manila", "Manila", "Asia/Manila"),
+    ("jakarta", "Jakarta", "Asia/Jakarta"),
+    ("kuala-lumpur", "Kuala Lumpur", "Asia/Kuala_Lumpur"),
+    ("beijing", "Beijing", "Asia/Shanghai"),
+    ("sri-lanka", "Sri Lanka", "Asia/Colombo"),
+    ("nairobi", "Nairobi", "Africa/Nairobi"),
+    ("lagos", "Lagos", "Africa/Lagos"),
+    ("cairo", "Cairo", "Africa/Cairo"),
+    ("istanbul", "Istanbul", "Europe/Istanbul"),
+    ("berlin", "Berlin", "Europe/Berlin"),
+    ("vancouver", "Vancouver", "America/Vancouver"),
+    ("melbourne", "Melbourne", "Australia/Melbourne"),
 ]
 
 # Time zone abbreviation pages people search for: (slug, from name, zone, label, to name, zone, label)
@@ -359,7 +372,7 @@ def page(slug, fn, fz, fs, tn, tz, ts, related=""):
 
 {faq_html}
 
-            <p class="related">Related: {related}<a href="city-times.html">All city times</a> · <a href="time-zones.html">Time zone converter</a> · <a href="work-hours.html">Work hours tracker</a> · <a href="index.html">UTC time now</a></p>
+            <p class="related">Related: {related}<a href="city-times.html">All city times</a> · <a href="meeting-planner.html">Meeting planner</a> · <a href="world-time-converter.html">World time converter</a> · <a href="time-zones.html">Time zone converter</a> · <a href="work-hours.html">Work hours tracker</a> · <a href="index.html">UTC time now</a></p>
 
         </section>
 
@@ -443,6 +456,8 @@ def hub(pairs):
             <h1 class="center">City to City Time</h1>
 
             <p class="lead center">Pick two places to see live clocks, the time difference, a converter and the best time to meet.</p>
+
+            <p class="center">Comparing more than two cities? Use the <a href="meeting-planner.html">Meeting Planner</a> or the <a href="world-time-converter.html">World Time Converter</a>.</p>
 
         </section>
 
