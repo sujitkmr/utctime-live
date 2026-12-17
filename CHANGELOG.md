@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.14.1 (2026-12-17)
+
+- **Renamed the new timestamp page so it isn't confused with another website's brand**: it's now the **Unix Timestamp Converter** at `utctime.live/unix-timestamp.html`. The word "epoch" no longer appears in any heading, tab, button, link or the home page card. It stays only in the search description, structured data and the guide at the bottom of the page, which help Google.
+- Header link is now **Unix Time** (still with the New badge). The footer link is now "Unix Timestamp Converter", and the home page card is now "Unix Time Now" with the button "Open the Unix Timestamp Converter". Tabs are Timestamp → Date, Date → Timestamp and Text → Timestamp.
+- The old address `epoch-converter.html` still works: it forwards to the new page (including `?ts=` links) and is kept out of Google's index.
+
 ## v1.14.0 (2026-12-17)
 
 - **New Epoch Converter page** at `utctime.live/epoch-converter.html`, linked in the header (with a **New** badge) and the footer.
