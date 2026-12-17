@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.15.2 (2026-12-17)
+
+- **Simpler Meeting Planner**, rebuilt from a first-time visitor's view. Two steps: **1. Who is in the meeting?** (your city is already added, pick more from one list, tap × to remove) and **2. Best time to meet**.
+- The answer now sits right under the cities as a big, clear card: the time in each city, with "at work", "outside work hours" or "night" under it, and one **Copy for invite** button.
+- Removed the extra controls: Today button, Add button, ↑ reorder buttons, 24/12 hour switch, Fit column and the separate share button (the copied text already includes the link). Times are shown as AM/PM.
+- The full 24-hour table is now under **Other times**, with a simple key (At work, Awake, Asleep). Tap a row to make it the chosen time.
+
 ## v1.15.1 (2026-12-17)
 
 - **Shorter header**: removed **How to Use** and **This Day in History** from the top menu on every page. Both pages are still linked in the footer.

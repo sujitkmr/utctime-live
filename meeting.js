@@ -1,8 +1,8 @@
 /* =========================
-   MEETING PLANNER (meeting-planner.html, v1.15.0)
-   Pick 2 to 5 cities and a date. Each row is one hour in the first city;
-   cells show the time in every city, coloured by office hours.
-   Cities and date can be shared with ?cities=india,london,new-york&date=2026-12-18
+   MEETING PLANNER (meeting-planner.html)
+   v1.15.2: simpler layout. Add cities -> one clear best time in every city.
+   Rows in "Other times" are hours in the first city; tap one to choose it.
+   Share: ?cities=india,london,new-york&date=2026-12-18
 ========================= */
 
 (function () {
@@ -13,20 +13,16 @@
 
     const MAX = 5, KEY = "utl.meeting.cities";
     const pad = n => String(n).padStart(2, "0");
-    let format = UTL.getFormat();
     let chosen = [];
-    let picked = null; // selected row (hour in first city)
+    let picked = null; // hour (in first city) the visitor tapped
 
-    const work = h => h >= 9 && h + 1 <= 18;
-    const awake = h => h >= 7 && h + 1 <= 22;
-
-    function fmt(h, m) {
-        if (format === "12") return ((h % 12) || 12) + ":" + pad(m) + " " + (h < 12 ? "AM" : "PM");
-        return pad(h) + ":" + pad(m);
-    }
+    const work = t => t >= 9 && t + 1 <= 18;
+    const awake = t => t >= 7 && t + 1 <= 22;
+    const t12 = (h, m) => ((h % 12) || 12) + ":" + pad(m) + " " + (h < 12 ? "AM" : "PM");
+    const short = c => c.name.replace(/ \(.*\)$/, "");
 
     function niceDate(ymd) {
-        return new Date(ymd + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        return new Date(ymd + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
     }
 
     /* ---------- starting cities ---------- */
@@ -47,7 +43,7 @@
         if (fromUrl.length) return fromUrl.slice(0, MAX);
         try {
             const saved = JSON.parse(localStorage.getItem(KEY) || "[]").map(s => UTL_CITIES.get(s)).filter(Boolean);
-            if (saved.length >= 2) return saved.slice(0, MAX);
+            if (saved.length) return saved.slice(0, MAX);
         } catch (e) { /* storage blocked */ }
         return defaults();
     }
@@ -56,151 +52,125 @@
         try { localStorage.setItem(KEY, JSON.stringify(chosen.map(c => c.slug))); } catch (e) { /* ignore */ }
     }
 
-    function shareUrl() {
-        const base = location.origin && location.origin !== "null" ? location.origin + location.pathname : "https://utctime.live/meeting-planner.html";
-        return base + "?cities=" + chosen.map(c => c.slug).join(",") + "&date=" + dateValue();
-    }
-
     function dateValue() {
         const v = el("mpDate").value;
         return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : UTL_CITIES.parts(new Date(), chosen[0].zone).ymd;
     }
 
-    /* ---------- chips ---------- */
+    function shareUrl() {
+        const base = location.origin && location.origin !== "null" ? location.origin + location.pathname : "https://utctime.live/meeting-planner.html";
+        return base + "?cities=" + chosen.map(c => c.slug).join(",") + "&date=" + dateValue();
+    }
+
+    /* ---------- the 24 hours ---------- */
+
+    function rows(ymd) {
+        const [y, mo, d] = ymd.split("-").map(Number);
+        const out = [];
+        for (let h = 0; h < 24; h++) {
+            const date = UTL.zonedToDate(y, mo, d, h, 0, chosen[0].zone);
+            const cells = chosen.map(c => {
+                const p = UTL_CITIES.parts(date, c.zone);
+                const t = p.h + p.m / 60;
+                return { c, p, cls: work(t) ? "good" : (awake(t) ? "ok" : "bad") };
+            });
+            const nWork = cells.filter(x => x.cls === "good").length;
+            const nAwake = cells.filter(x => x.cls !== "bad").length;
+            const all = nWork === cells.length ? "good" : (nAwake === cells.length ? "ok" : "bad");
+            out.push({ h, date, cells, all, nWork, nAwake });
+        }
+        return out;
+    }
+
+    /* The single best hour: everyone awake first, then most people at work, then earliest */
+    function bestRow(data) {
+        return data.slice().sort((a, b) => (b.nAwake - a.nAwake) || (b.nWork - a.nWork) || (a.h - b.h))[0];
+    }
+
+    function dayWord(p, ymd) {
+        if (p.ymd === ymd) return "";
+        return p.ymd > ymd ? "next day" : "day before";
+    }
+
+    /* ---------- render ---------- */
 
     function renderChips() {
         const box = el("mpChips");
         box.innerHTML = "";
         chosen.forEach((c, i) => {
-            const chip = document.createElement("span");
-            chip.className = "mp-chip" + (i === 0 ? " mp-base" : "");
-            chip.innerHTML = "<span>" + UTL.escapeHtml(c.name) + (i === 0 ? " <small>(rows)</small>" : "") + "</span>";
-            if (i > 0) {
-                const up = document.createElement("button");
-                up.type = "button";
-                up.className = "mp-chip-btn";
-                up.title = "Use " + c.name + " for the rows";
-                up.setAttribute("aria-label", "Use " + c.name + " for the rows");
-                up.textContent = "↑";
-                up.addEventListener("click", () => { chosen.unshift(chosen.splice(i, 1)[0]); picked = null; update(); });
-                chip.appendChild(up);
-            }
-            if (chosen.length > 2) {
+            const li = document.createElement("li");
+            li.className = "mp-chip";
+            li.innerHTML = "<span>" + UTL.escapeHtml(short(c)) + "</span>";
+            if (chosen.length > 1) {
                 const x = document.createElement("button");
                 x.type = "button";
                 x.className = "mp-chip-btn";
                 x.setAttribute("aria-label", "Remove " + c.name);
                 x.textContent = "×";
                 x.addEventListener("click", () => { chosen.splice(i, 1); picked = null; update(); });
-                chip.appendChild(x);
+                li.appendChild(x);
             }
-            box.appendChild(chip);
+            box.appendChild(li);
         });
-        el("mpAdd").disabled = chosen.length >= MAX;
-        el("mpAddNote").textContent = chosen.length >= MAX ? "Up to 5 cities. Remove one to add another." : "Add up to 5 cities.";
-    }
-
-    /* ---------- table ---------- */
-
-    function rows(ymd) {
-        const [y, mo, d] = ymd.split("-").map(Number);
-        const base = chosen[0].zone;
-        const out = [];
-        for (let h = 0; h < 24; h++) {
-            const date = UTL.zonedToDate(y, mo, d, h, 0, base);
-            const cells = chosen.map(c => {
-                const p = UTL_CITIES.parts(date, c.zone);
-                const t = p.h + p.m / 60;
-                return { c, p, cls: work(t) ? "good" : (awake(t) ? "ok" : "bad") };
-            });
-            const all = cells.every(x => x.cls === "good") ? "good" : (cells.every(x => x.cls !== "bad") ? "ok" : "bad");
-            out.push({ h, date, cells, all });
-        }
-        return out;
-    }
-
-    function dayNote(p, ymd) {
-        if (p.ymd === ymd) return "";
-        return p.ymd > ymd ? "+1 day" : "−1 day";
-    }
-
-    function spanText(list, ymd) {
-        const a = list[0], b = list[list.length - 1];
-        const end = new Date(b.date.getTime() + 3600000);
-        return chosen.map(c => {
-            const s = UTL_CITIES.parts(a.date, c.zone), e = UTL_CITIES.parts(end, c.zone);
-            const n = dayNote(s, ymd);
-            return fmt(s.h, s.m) + " to " + fmt(e.h, e.m) + " " + c.name + (n ? " (" + n + ")" : "");
-        }).join(", ");
-    }
-
-    function runs(list, want) {
-        const out = [];
-        let cur = [];
-        list.forEach(r => {
-            if (want(r)) cur.push(r);
-            else if (cur.length) { out.push(cur); cur = []; }
-        });
-        if (cur.length) out.push(cur);
-        return out.sort((x, y) => y.length - x.length);
+        const sel = el("mpCity");
+        sel.disabled = chosen.length >= MAX;
+        sel.options[0].textContent = chosen.length >= MAX ? "5 cities is the limit" : "+ Choose a city…";
     }
 
     function render() {
         const ymd = dateValue();
         const data = rows(ymd);
+        const row = data.find(r => r.h === picked) || bestRow(data);
+        const isPicked = row.h === picked;
 
-        const head = "<thead><tr><th scope=\"col\">Fit</th>" + chosen.map(c =>
-            "<th scope=\"col\">" + UTL.escapeHtml(c.name.replace(/ \(.*\)$/, "")) + "<small>" + UTL.escapeHtml(UTL.zoneName(c.zone, "short", data[12].date)) + "</small></th>").join("") + "</tr></thead>";
-        const label = { good: "Best", ok: "OK", bad: "Night" };
-        const body = data.map(r => {
-            const tds = r.cells.map(x => {
-                const n = dayNote(x.p, ymd);
-                return "<td class=\"mp-" + x.cls + "\">" + fmt(x.p.h, x.p.m) + (n ? "<small>" + n + "</small>" : "") + "</td>";
-            }).join("");
-            return "<tr class=\"mp-row mp-row-" + r.all + (picked === r.h ? " mp-sel" : "") + "\" data-h=\"" + r.h + "\" tabindex=\"0\">" +
-                "<th scope=\"row\" class=\"mp-fit mp-" + r.all + "\">" + label[r.all] + "</th>" + tds + "</tr>";
-        }).join("");
-        table.innerHTML = head + "<tbody>" + body + "</tbody>";
-
-        const good = runs(data, r => r.all === "good");
-        const ok = runs(data, r => r.all !== "bad");
-        let best;
-        if (good.length) {
-            best = "Best time on " + niceDate(ymd) + ": " + spanText(good[0], ymd) + ". Everyone is in office hours (9 AM to 6 PM).";
-        } else if (ok.length) {
-            best = "Office hours don't overlap on " + niceDate(ymd) + ". The best compromise is " + spanText(ok[0], ymd) + ", when everyone is awake.";
+        // answer box
+        const status = el("mpStatus");
+        el("mpAnswer").className = "mp-answer mp-answer-" + (chosen.length < 2 ? "ok" : row.all);
+        if (chosen.length < 2) {
+            status.textContent = "Add at least one more city to find a time.";
+        } else if (isPicked) {
+            status.textContent = row.all === "good" ? "Your chosen time. Everyone is at work then."
+                : row.all === "ok" ? "Your chosen time. Everyone is awake, but not everyone is at work."
+                : "Your chosen time. It is night for someone.";
+        } else if (row.all === "good") {
+            status.textContent = "✓ Everyone is at work at this time on " + niceDate(ymd) + ".";
+        } else if (row.all === "ok") {
+            status.textContent = "Work hours don't overlap for everyone on " + niceDate(ymd) + ". This is the best option, when everyone is awake:";
         } else {
-            best = "There is no hour on " + niceDate(ymd) + " when everyone is awake. Pick the row with the fewest grey cells.";
+            status.textContent = "There is no time when everyone is awake on " + niceDate(ymd) + ". This option keeps the most people awake:";
         }
-        el("mpBest").textContent = best;
-        el("mpDateNote").textContent = "Rows are hours in " + chosen[0].name + " on " + niceDate(ymd) + ". Tap a row to pick that time.";
-        renderPicked(data, ymd);
-    }
+        el("mpTimes").innerHTML = row.cells.map(x => {
+            const dw = dayWord(x.p, ymd);
+            const note = x.cls === "good" ? "at work" : (x.cls === "ok" ? "outside work hours" : "night");
+            return "<li class=\"mp-" + x.cls + "\"><span>" + UTL.escapeHtml(short(x.c)) + "</span><b>" + t12(x.p.h, x.p.m) + "</b>" +
+                "<small>" + x.p.wd + (dw ? ", " + dw : "") + " · " + note + "</small></li>";
+        }).join("");
+        el("mpTimes").dataset.text = row.cells.map(x => {
+            const dw = dayWord(x.p, ymd);
+            return short(x.c) + ": " + t12(x.p.h, x.p.m) + " " + x.p.wd + (dw ? " (" + dw + ")" : "");
+        }).join("\n");
+        el("mpCopy").hidden = chosen.length < 2;
 
-    function renderPicked(data, ymd) {
-        const box = el("mpPicked");
-        const r = data.find(x => x.h === picked);
-        if (!r) { box.hidden = true; return; }
-        const lines = r.cells.map(x => {
-            const n = dayNote(x.p, ymd);
-            return x.c.name + ": " + fmt(x.p.h, x.p.m) + ", " + x.p.wd + (n ? " (" + n + ")" : "");
-        });
-        el("mpPickedList").innerHTML = lines.map(l => "<li>" + UTL.escapeHtml(l) + "</li>").join("");
-        box.hidden = false;
-        box.dataset.text = "Meeting time\n" + lines.join("\n") + "\n" + shareUrl();
+        // all hours table
+        table.innerHTML = "<thead><tr>" + chosen.map(c => "<th scope=\"col\">" + UTL.escapeHtml(short(c)) + "</th>").join("") + "</tr></thead><tbody>" +
+            data.map(r => "<tr class=\"mp-row-" + r.all + (r.h === row.h ? " mp-sel" : "") + "\" data-h=\"" + r.h + "\" tabindex=\"0\">" +
+                r.cells.map(x => {
+                    const dw = dayWord(x.p, ymd);
+                    return "<td class=\"mp-" + x.cls + "\">" + t12(x.p.h, x.p.m) + (dw ? "<small>" + (dw === "next day" ? "+1 day" : "−1 day") + "</small>" : "") + "</td>";
+                }).join("") + "</tr>").join("") + "</tbody>";
+        el("mpDateNote").textContent = "All 24 hours on " + niceDate(ymd) + ". Each row is the same moment in every city. Tap a row to choose it.";
     }
 
     function update() {
         renderChips();
         save();
         render();
-        const q = "?cities=" + chosen.map(c => c.slug).join(",") + (el("mpDate").value ? "&date=" + el("mpDate").value : "");
+        const q = "?cities=" + chosen.map(c => c.slug).join(",") + "&date=" + dateValue();
         try { history.replaceState(null, "", location.pathname + q); } catch (e) { /* file:// */ }
-        // link to the city-to-city page when exactly two cities with a page are picked
         const rel = el("mpPair");
         if (chosen.length === 2 && chosen[0].pair && chosen[1].pair && chosen[0].zone !== chosen[1].zone) {
             rel.innerHTML = "More on these two: <a href=\"" + chosen[0].slug + "-to-" + chosen[1].slug + ".html\">" +
-                UTL.escapeHtml(chosen[0].name) + " to " + UTL.escapeHtml(chosen[1].name) + " time</a>";
+                UTL.escapeHtml(short(chosen[0])) + " to " + UTL.escapeHtml(short(chosen[1])) + " time</a>";
             rel.hidden = false;
         } else {
             rel.hidden = true;
@@ -209,49 +179,58 @@
 
     /* ---------- events ---------- */
 
-    UTL_CITIES.fillSelect(el("mpCity"), "tokyo");
+    const sel = el("mpCity");
+    UTL_CITIES.fillSelect(sel, "");
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "+ Choose a city…";
+    sel.prepend(first);
+    sel.value = "";
 
-    el("mpAdd").addEventListener("click", () => {
-        const c = UTL_CITIES.get(el("mpCity").value);
-        if (!c || chosen.length >= MAX) return;
-        if (chosen.some(x => x.slug === c.slug)) { el("mpAddNote").textContent = c.name + " is already in the list."; return; }
+    sel.addEventListener("change", () => {
+        const c = UTL_CITIES.get(sel.value);
+        sel.value = "";
+        if (!c || chosen.length >= MAX || chosen.some(x => x.slug === c.slug)) return;
         chosen.push(c);
+        picked = null;
         update();
     });
 
     el("mpDate").addEventListener("input", () => { picked = null; update(); });
-    el("mpToday").addEventListener("click", () => { el("mpDate").value = UTL_CITIES.parts(new Date(), chosen[0].zone).ymd; picked = null; update(); });
 
-    table.addEventListener("click", e => {
-        const tr = e.target.closest("tr[data-h]");
-        if (!tr) return;
+    function choose(tr) {
         picked = +tr.dataset.h;
         render();
+        el("mpAnswer").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    table.addEventListener("click", e => {
+        const tr = e.target.closest("tr[data-h]");
+        if (tr) choose(tr);
     });
     table.addEventListener("keydown", e => {
         if (e.key !== "Enter" && e.key !== " ") return;
         const tr = e.target.closest("tr[data-h]");
         if (!tr) return;
         e.preventDefault();
-        picked = +tr.dataset.h;
-        render();
-        const again = table.querySelector("tr[data-h=\"" + picked + "\"]");
-        if (again) again.focus();
+        choose(tr);
     });
 
-    function copy(text, btn) {
-        const done = () => { const t = btn.textContent; btn.textContent = "Copied"; setTimeout(() => { btn.textContent = t; }, 1500); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => {});
-    }
-    el("mpCopy").addEventListener("click", e => copy(el("mpPicked").dataset.text || "", e.currentTarget));
-    el("mpShare").addEventListener("click", e => copy(shareUrl(), e.currentTarget));
+    el("mpCopy").addEventListener("click", e => {
+        const btn = e.currentTarget;
+        const text = "Meeting time\n" + (el("mpTimes").dataset.text || "") + "\n" + shareUrl();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = "Copied ✓";
+                setTimeout(() => { btn.textContent = "Copy for invite"; }, 1500);
+            }, () => {});
+        }
+    });
 
     /* ---------- start ---------- */
 
     chosen = load();
     const qd = new URLSearchParams(location.search).get("date");
     el("mpDate").value = qd && /^\d{4}-\d{2}-\d{2}$/.test(qd) ? qd : UTL_CITIES.parts(new Date(), chosen[0].zone).ymd;
-    UTL.bindFormatToggle(el("btn24"), el("btn12"), f => { format = f; if (chosen.length) render(); });
     update();
 
 })();

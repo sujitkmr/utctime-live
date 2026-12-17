@@ -106,7 +106,7 @@
           "name": "Can I share the meeting time with my team?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Press Copy share link and send it. The link opens the planner with the same cities and date. Copy times gives a plain list such as \"India: 18:30, London: 13:00, New York: 08:00\" to paste into an invite or chat."
+            "text": "Yes. Press Copy for invite. It copies the time in every city, such as \"India: 6:30 PM, London: 1:00 PM, New York: 8:00 AM\", plus a link that opens this planner with the same cities and date."
           }
         },
         {
@@ -123,12 +123,12 @@
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.15.1" defer></script>
+    <script src="analytics.js?v=1.15.2" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.15.1">
+        href="style.css?v=1.15.2">
 
 </head>
 
@@ -171,61 +171,52 @@
 
             <h1 class="center">Meeting Planner</h1>
 
-            <p class="lead center">Find the best meeting time for people in up to 5 cities. Green rows are inside office hours for everyone.</p>
+            <p class="lead center">Add the cities of everyone in the meeting. We'll find a time that works for all of you.</p>
 
-            <div class="form-row">
-                <div class="field">
-                    <label for="mpDate">Meeting date</label>
-                    <input type="date" id="mpDate">
-                </div>
-                <button class="btn" id="mpToday" type="button">Today</button>
-            </div>
+            <h2 class="mp-step">1. Who is in the meeting?</h2>
 
-            <div class="form-row">
+            <ul class="mp-chips" id="mpChips"></ul>
+
+            <div class="form-row mp-controls">
                 <div class="field">
                     <label for="mpCity">Add a city</label>
                     <select id="mpCity"></select>
                 </div>
-                <button class="btn primary" id="mpAdd" type="button">+ Add city</button>
+                <div class="field mp-date-field">
+                    <label for="mpDate">Date</label>
+                    <input type="date" id="mpDate">
+                </div>
             </div>
 
-            <p class="muted mp-note" id="mpAddNote">Add up to 5 cities.</p>
+            <h2 class="mp-step">2. Best time to meet</h2>
 
-            <div class="mp-chips" id="mpChips" role="group" aria-label="Chosen cities"></div>
-
-            <div class="toggle">
-                <button id="btn24" class="active" type="button">24 Hour</button>
-                <button id="btn12" type="button">12 Hour (AM/PM)</button>
+            <div class="mp-answer" id="mpAnswer" aria-live="polite">
+                <p class="mp-status" id="mpStatus">Office hours in India, London and New York don't fully overlap.</p>
+                <ul class="mp-times" id="mpTimes">
+                    <li><span>India</span><b>6:30 PM</b></li>
+                    <li><span>London</span><b>1:00 PM</b></li>
+                    <li><span>New York</span><b>8:00 AM</b></li>
+                </ul>
+                <button class="btn primary" id="mpCopy" type="button">Copy for invite</button>
             </div>
+
+            <p class="related" id="mpPair" hidden></p>
 
         </section>
 
         <section class="tool-card">
 
-            <h2>Best time to meet</h2>
+            <h2>Other times</h2>
 
-            <p class="meet-best" id="mpBest" aria-live="polite">Office hours in India, London and New York don't fully overlap. A common choice in winter is 6:30 PM in India, which is 1 PM in London and 8 AM in New York.</p>
+            <p class="muted" id="mpDateNote">Each row is the same moment in every city. Tap a row to choose it.</p>
 
-            <p class="muted" id="mpDateNote">Rows are hours in the first city. Tap a row to pick that time.</p>
-
-            <p class="mp-legend"><span class="mp-key mp-good">Best</span> everyone in office hours (9 AM to 6 PM) <span class="mp-key mp-ok">OK</span> everyone awake (7 AM to 10 PM) <span class="mp-key mp-bad">Night</span> someone is asleep</p>
-
-            <div class="mp-picked" id="mpPicked" hidden>
-                <h3>Your meeting time</h3>
-                <ul id="mpPickedList"></ul>
-                <div class="btn-row">
-                    <button class="btn" id="mpCopy" type="button">Copy times</button>
-                    <button class="btn" id="mpShare" type="button">Copy share link</button>
-                </div>
-            </div>
+            <p class="mp-legend"><span class="mp-dot mp-good"></span>At work (9 AM to 6 PM) <span class="mp-dot mp-ok"></span>Awake <span class="mp-dot mp-bad"></span>Asleep</p>
 
             <div class="table-wrap mp-wrap">
                 <table class="data-table mp-table" id="mpTable">
                     <tbody><tr><td>Loading the planner…</td></tr></tbody>
                 </table>
             </div>
-
-            <p class="related" id="mpPair" hidden></p>
 
         </section>
 
@@ -239,9 +230,9 @@
             <h3>How to use it</h3>
 
             <ol>
-                <li>Choose the meeting date, or press <strong>Today</strong>.</li>
-                <li>Add the cities where people will join. Your own city is added first. Tap <strong>↑</strong> on a city to use its hours for the rows, or <strong>×</strong> to remove it.</li>
-                <li>Read the best time at the top, or tap any row to pick it. <strong>Copy times</strong> gives you a ready-to-paste list for an invite, and <strong>Copy share link</strong> opens the same planner for your colleagues.</li>
+                <li>Your own city is added for you. Use <strong>Add a city</strong> for everyone else (up to 5), and tap <strong>×</strong> to remove one.</li>
+                <li>Change the <strong>Date</strong> if the meeting isn't today.</li>
+                <li>Read the best time in each city under <strong>Best time to meet</strong>, and press <strong>Copy for invite</strong> to paste it into a calendar invite or chat. To choose a different hour, tap a row under <strong>Other times</strong>.</li>
             </ol>
 
             <h3>Common questions</h3>
@@ -260,7 +251,7 @@
             </details>
             <details>
                 <summary>Can I share the meeting time with my team?</summary>
-                <p>Yes. Press Copy share link and send it. The link opens the planner with the same cities and date. Copy times gives a plain list such as "India: 18:30, London: 13:00, New York: 08:00" to paste into an invite or chat.</p>
+                <p>Yes. Press Copy for invite. It copies the time in every city, such as "India: 6:30 PM, London: 1:00 PM, New York: 8:00 AM", plus a link that opens this planner with the same cities and date.</p>
             </details>
             <details>
                 <summary>What counts as office hours?</summary>
@@ -305,18 +296,18 @@
     </div>
 
     <div class="footer-version">
-        <a href="sitemap.html#changes" title="Site version: see what changed">v1.15.1</a>
+        <a href="sitemap.html#changes" title="Site version: see what changed">v1.15.2</a>
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.15.1"></script>
+<script src="tools.js?v=1.15.2"></script>
 
-<script src="cities.js?v=1.15.1"></script>
+<script src="cities.js?v=1.15.2"></script>
 
-<script src="meeting.js?v=1.15.1"></script>
+<script src="meeting.js?v=1.15.2"></script>
 
-<script src="nav.js?v=1.15.1" defer></script>
+<script src="nav.js?v=1.15.2" defer></script>
 
 </body>
 </html>
