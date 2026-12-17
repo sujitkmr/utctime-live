@@ -87,7 +87,57 @@ function utcOffsetText(date, tz) {
     return `UTC ${sign}${Math.floor(abs / 60)}:${String(abs % 60).padStart(2, "0")}`;
 }
 
+/* Tapped a city clock: home page opens with ?city=tokyo and the big
+   second clock shows that city next to UTC. */
+function chosenCityZone() {
+
+    let slug = "";
+
+    try {
+        slug = new URLSearchParams(window.location.search).get("city") || "";
+    } catch (e) {
+        return null;
+    }
+
+    if (!slug) return null;
+
+    const card =
+        document.querySelector('.world-card[data-city="' + slug.replace(/[^a-z-]/g, "") + '"]');
+
+    if (!card) return null;
+
+    const tz = card.querySelector("[data-tz]").getAttribute("data-tz");
+    const city = card.querySelector("h3").textContent.trim();
+    const country = card.querySelector(".world-top p").textContent.trim();
+    const flag = card.querySelector(".world-flag").textContent.trim();
+
+    card.classList.add("is-selected");
+    card.setAttribute("aria-current", "true");
+
+    document.getElementById("localIcon").textContent = flag;
+    document.getElementById("localTitle").textContent = `${city} Time Now`;
+    document.getElementById("localSubtitle").textContent = country;
+    document.getElementById("localLabel").textContent = `${city}:`;
+    document.getElementById("localOffset").textContent = utcOffsetText(new Date(), tz);
+    document.getElementById("localBack").hidden = false;
+    document.getElementById("localBack").href = window.location.pathname;
+
+    document.title = `${city} Time Now vs UTC | UTC Time Live`;
+
+    return {
+        tz: tz,
+        short: `${city}`,
+        lastOffset: null,
+        fixedLabel: true
+    };
+}
+
 function detectLocalZone() {
+
+    const chosen = chosenCityZone();
+
+    if (chosen) return chosen;
+
 
     const ist = {
         tz: "Asia/Kolkata",

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.13.0 (2026-12-17)
+
+- **Tap any of the 24 city clocks** on the home page and the page reloads with that city in the big clock next to UTC (for example "Tokyo Time Now, UTC +9:00"), with its flag and country.
+- The tapped city is highlighted in the world clock list, and the browser tab title changes to "Tokyo Time Now vs UTC".
+- A **Back to my local time** button under the big clock returns to your own time zone.
+- Each city has its own link (for example `utctime.live/?city=tokyo`), so it can be shared or bookmarked. Google still treats the plain home page as the main page.
+
 ## v1.12.0 (2026-12-17)
 
 - **Home page world clock now has 24 cities** (was 6). New: Auckland, Sydney, Seoul, Hong Kong, Singapore, Bangkok, Dhaka, Kathmandu, New Delhi, Karachi, Dubai, Moscow, Riyadh, Johannesburg, São Paulo, Toronto, Chicago and Mexico City, plus the original Tokyo, Beijing, Paris, London, New York and Los Angeles.

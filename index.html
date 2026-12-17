@@ -95,16 +95,16 @@
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.12.0" defer></script>
+    <script src="analytics.js?v=1.13.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.12.0">
+        href="style.css?v=1.13.0">
 
     <!-- Google AdSense (IDs are set in ads.js) -->
     <script
-        src="ads.js?v=1.12.0"
+        src="ads.js?v=1.13.0"
         defer
     ></script>
 
@@ -236,6 +236,8 @@
                     <span id="localOffset">UTC +5:30</span>
                 </div>
 
+                <a id="localBack" class="local-back" href="./" hidden>← Back to my local time</a>
+
             </div>
 
         </div>
@@ -283,9 +285,11 @@
             World Clock: 24 Major Cities
         </h2>
 
+        <p class="world-hint">Tap a city to see it next to UTC at the top.</p>
+
         <div class="world-grid">
 
-            <div class="world-card">
+            <a class="world-card" href="?city=auckland" data-city="auckland" title="Show Auckland time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇳🇿</span>
 
@@ -301,9 +305,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=sydney" data-city="sydney" title="Show Sydney time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇦🇺</span>
 
@@ -319,9 +323,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=tokyo" data-city="tokyo" title="Show Tokyo time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇯🇵</span>
 
@@ -337,9 +341,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=seoul" data-city="seoul" title="Show Seoul time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇰🇷</span>
 
@@ -355,9 +359,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=beijing" data-city="beijing" title="Show Beijing time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇨🇳</span>
 
@@ -373,9 +377,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=hong-kong" data-city="hong-kong" title="Show Hong Kong time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇭🇰</span>
 
@@ -391,9 +395,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=singapore" data-city="singapore" title="Show Singapore time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇸🇬</span>
 
@@ -409,9 +413,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=bangkok" data-city="bangkok" title="Show Bangkok time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇹🇭</span>
 
@@ -427,9 +431,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=dhaka" data-city="dhaka" title="Show Dhaka time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇧🇩</span>
 
@@ -445,9 +449,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=kathmandu" data-city="kathmandu" title="Show Kathmandu time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇳🇵</span>
 
@@ -463,9 +467,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=new-delhi" data-city="new-delhi" title="Show New Delhi time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇮🇳</span>
 
@@ -481,9 +485,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=karachi" data-city="karachi" title="Show Karachi time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇵🇰</span>
 
@@ -499,9 +503,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=dubai" data-city="dubai" title="Show Dubai time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇦🇪</span>
 
@@ -517,9 +521,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=moscow" data-city="moscow" title="Show Moscow time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇷🇺</span>
 
@@ -535,9 +539,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=riyadh" data-city="riyadh" title="Show Riyadh time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇸🇦</span>
 
@@ -553,9 +557,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=johannesburg" data-city="johannesburg" title="Show Johannesburg time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇿🇦</span>
 
@@ -571,9 +575,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=paris" data-city="paris" title="Show Paris time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇫🇷</span>
 
@@ -589,9 +593,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=london" data-city="london" title="Show London time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇬🇧</span>
 
@@ -607,9 +611,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=sao-paulo" data-city="sao-paulo" title="Show São Paulo time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇧🇷</span>
 
@@ -625,9 +629,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=new-york" data-city="new-york" title="Show New York time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇺🇸</span>
 
@@ -643,9 +647,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=toronto" data-city="toronto" title="Show Toronto time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇨🇦</span>
 
@@ -661,9 +665,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=chicago" data-city="chicago" title="Show Chicago time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇺🇸</span>
 
@@ -679,9 +683,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=mexico-city" data-city="mexico-city" title="Show Mexico City time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇲🇽</span>
 
@@ -697,9 +701,9 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
-            <div class="world-card">
+            <a class="world-card" href="?city=los-angeles" data-city="los-angeles" title="Show Los Angeles time next to UTC">
                 <div class="world-top">
                     <span class="world-flag">🇺🇸</span>
 
@@ -715,7 +719,7 @@
                 >
                     00:00:00
                 </div>
-            </div>
+            </a>
 
         </div>
 
@@ -849,17 +853,17 @@
     </div>
 
     <div class="footer-version">
-        <a href="sitemap.html#changes" title="Site version: see what changed">v1.12.0</a>
+        <a href="sitemap.html#changes" title="Site version: see what changed">v1.13.0</a>
     </div>
 
 </footer>
 
 <script
-    src="script.js?v=1.12.0"
+    src="script.js?v=1.13.0"
     defer
 ></script>
 
-<script src="nav.js?v=1.12.0" defer></script>
+<script src="nav.js?v=1.13.0" defer></script>
 
 </body>
 </html>
