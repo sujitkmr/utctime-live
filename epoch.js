@@ -1,5 +1,5 @@
 /* =========================
-   EPOCH CONVERTER (epoch-converter.html)
+   UNIX TIMESTAMP CONVERTER (unix-timestamp.html)
    Everything runs in the browser. Uses UTL from tools.js.
 ========================= */
 

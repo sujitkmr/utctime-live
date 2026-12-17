@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.14.0"
+VERSION = "1.14.1"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -32,15 +32,18 @@ NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+# Old addresses kept as small redirect pages (not in the sitemap, no header/footer)
+REDIRECTS = {"epoch-converter.html": "unix-timestamp.html"}
+
 # Header links that get a highlighted "New" badge (sp, v1.10.0)
-NEW_LINKS = {"city-times.html", "epoch-converter.html"}
+NEW_LINKS = {"city-times.html", "unix-timestamp.html"}
 
 # Header links (Privacy Policy and FAQ are footer-only by request)
 HEADER_LINKS = [
     ("index.html", "Home"),
     ("work-hours.html", "Work Hours"),
     ("city-times.html", "City to City"),
-    ("epoch-converter.html", "Epoch"),
+    ("unix-timestamp.html", "Unix Time"),
     ("current-time.html", "Current Time"),
     ("time-zone.html", "My Time Zone"),
     ("time-zones.html", "Time Zones"),
@@ -65,7 +68,7 @@ FOOTER_LINKS = [
     ("utc-to-est.html", "UTC to EST"),
     ("gmt-vs-utc.html", "GMT vs UTC"),
     ("city-times.html", "City to City Time"),
-    ("epoch-converter.html", "Epoch Converter"),
+    ("unix-timestamp.html", "Unix Timestamp Converter"),
     ("privacy.html", "Privacy Policy"),
     ("faq.html", "FAQ"),
     ("how-to-use.html", "How to Use UTC Time Live"),
@@ -155,8 +158,8 @@ def page_faqs(text):
 
 
 def short_name(name, title):
-    if name == "epoch-converter.html":  # header says just "Epoch" to save space
-        return "Epoch Converter"
+    if name == "unix-timestamp.html":  # header says just "Unix Time" to save space
+        return "Unix Timestamp Converter"
     for href, label in HEADER_LINKS + FOOTER_LINKS:
         if href == name:
             return label
@@ -494,7 +497,7 @@ def main():
     check = "--check" in sys.argv
     bad = []
     # google*.html = Search Console verification file: leave it untouched.
-    pages = sorted(p for p in ROOT.glob("*.html") if not p.name.startswith("google"))
+    pages = sorted(p for p in ROOT.glob("*.html") if not p.name.startswith("google") and p.name not in REDIRECTS)
     if not any(p.name == "sitemap.html" for p in pages):
         pages = sorted(pages + [ROOT / "sitemap.html"])
     order = ["index.html"] + [p.name for p in pages if p.name != "index.html"]

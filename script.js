@@ -445,7 +445,7 @@ updateTime();
 /* ---------- UPDATE EVERY SECOND ---------- */
 
 setInterval(updateTime, 1000);
-/* ---------- UNIX EPOCH CARD (full tools on epoch-converter.html) ---------- */
+/* ---------- UNIX EPOCH CARD (full tools on unix-timestamp.html) ---------- */
 
 (function () {
 
@@ -507,7 +507,7 @@ setInterval(updateTime, 1000);
         const ms = isMs ? Number(raw) : Number(raw) * 1000;
         const d = new Date(ms);
         if (isNaN(d.getTime()) || digits > 14) {
-            out.innerHTML = 'That looks like micro- or nanoseconds. <a href="epoch-converter.html?ts=' +
+            out.innerHTML = 'That looks like micro- or nanoseconds. <a href="unix-timestamp.html?ts=' +
                 encodeURIComponent(raw) + '">Convert it on the full page</a>.';
             return;
         }
