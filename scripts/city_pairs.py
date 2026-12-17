@@ -147,8 +147,12 @@ def meeting_window(fz, tz, day):
 def page(slug, fn, fz, fs, tn, tz, ts, related=""):
     title_words = f"{fs} to {ts}" if fs != fn else f"{fn} to {tn}"
     g_now = gap(fz, tz, TODAY)
-    main_gap = max(periods(fz, tz), key=lambda p: (p[1] - p[0]).days)[2]
     spans = periods(fz, tz)
+    # the gap that covers the most days in total (DST can be split across New Year)
+    days_by_gap = {}
+    for a, b, g in spans:
+        days_by_gap[g] = days_by_gap.get(g, 0) + (b - a).days + 1
+    main_gap = max(days_by_gap, key=days_by_gap.get)
     gaps = sorted({p[2] for p in spans})
     meet = meeting_window(fz, tz, TODAY)
 
@@ -311,7 +315,7 @@ def page(slug, fn, fz, fs, tn, tz, ts, related=""):
 
             <p class="muted">Each block is one hour in {E(fn)}. Green: both places are in office hours (9 AM to 6 PM). Amber: one place is outside office hours but awake (7 AM to 10 PM). Grey: night in one place.</p>
 
-            <div class="meet-grid" id="meetGrid" aria-label="Meeting planner"></div>
+            <div class="meet-grid" id="meetGrid" role="group" aria-label="Meeting planner"></div>
 
             <p class="meet-best" id="meetBest">{E(meet_text)}.</p>
 

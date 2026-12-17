@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.11.1 (2026-12-17)
+
+- **Full site check**: all 575 pages validated (HTML, links and anchors, sitemap, SEO tags, JavaScript errors, phone and desktop layout). Everything passed except the two items below.
+- **Fixed Google snippets on 62 Auckland and Sydney city pages.** The search description said, for example, "India is 6 hours 30 minutes behind Auckland most of the year", but New Zealand is on daylight saving for most of the year, so it's actually 7 hours 30 minutes. The page text itself was already right.
+- Meeting planner grid now has the right accessibility role (fixes an HTML validation warning on all 556 city pages).
+
 ## v1.11.0 (2026-12-17)
 
 - **Home page shows your own time next to UTC.** The second clock used to always show IST. Now it follows the visitor's time zone: someone in Nepal sees "Nepal Time Now" with UTC +5:45, someone in New York sees Eastern Time, and so on.
