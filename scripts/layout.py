@@ -10,30 +10,36 @@ changing them, adding a page, or bumping the version:
 
 Only the <header>, <footer> blocks, the <!-- seo --> block in <head> (which
 also loads analytics.js) and
-?v= asset versions are touched. It also writes sitemap.xml and robots.txt.
+?v= asset versions are touched. It also writes sitemap.xml, robots.txt and the
+readable sitemap.html (page changes are logged in scripts/sitemap-history.json).
 """
 
+import datetime
 import html
 import json
 import pathlib
 import re
 import sys
 
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
 LASTMOD = "2026-12-17"  # sitemap date, bump with real content changes
 
 # Pages that are not tools (no WebApplication structured data)
-NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "city-times.html"}
+NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "city-times.html", "sitemap.html"}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# Header links that get a highlighted "New" badge (sp, v1.10.0)
+NEW_LINKS = {"city-times.html"}
 
 # Header links (Privacy Policy and FAQ are footer-only by request)
 HEADER_LINKS = [
     ("index.html", "Home"),
     ("work-hours.html", "Work Hours"),
+    ("city-times.html", "City to City"),
     ("current-time.html", "Current Time"),
     ("time-zone.html", "My Time Zone"),
     ("time-zones.html", "Time Zones"),
@@ -61,18 +67,25 @@ FOOTER_LINKS = [
     ("privacy.html", "Privacy Policy"),
     ("faq.html", "FAQ"),
     ("how-to-use.html", "How to Use UTC Time Live"),
+    ("sitemap.html", "Site Map"),
 ]
 
 ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js"]
 
 
-def links(items, current):
-    return "\n".join(
-        f'        <a href="{href}"'
-        + (' aria-current="page"' if href == current else "")
-        + f">{label}</a>"
-        for href, label in items
-    )
+def links(items, current, badges=False):
+    out = []
+    for href, label in items:
+        new = badges and href in NEW_LINKS
+        out.append(
+            f'        <a href="{href}"'
+            + (' class="nav-new"' if new else "")
+            + (' aria-current="page"' if href == current else "")
+            + ">"
+            + (f'{label} <span class="new-badge">New</span>' if new else label)
+            + "</a>"
+        )
+    return "\n".join(out)
 
 
 def header(current):
@@ -89,7 +102,7 @@ def header(current):
     >☰</button>
 
     <nav id="siteNav" class="site-nav" aria-label="Main">
-{links(HEADER_LINKS, current)}
+{links(HEADER_LINKS, current, badges=True)}
     </nav>
 
 </header>"""
@@ -103,7 +116,11 @@ def footer(current):
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v{VERSION}
+        © 2026 UTC Time Live
+    </div>
+
+    <div class="footer-version">
+        <a href="sitemap.html#changes" title="Site version: see what changed">v{VERSION}</a>
     </div>
 
 </footer>"""
@@ -248,6 +265,211 @@ def sitemap(names):
     )
 
 
+HISTORY = ROOT / "scripts" / "sitemap-history.json"
+
+
+def update_history(names, check):
+    """Record pages added/removed since the last run under the current VERSION.
+
+    Returns (history, changed). sitemap.html shows this list."""
+    raw = HISTORY.read_text(encoding="utf-8") if HISTORY.exists() else "[]"
+    hist = json.loads(raw)
+    known = set()
+    for entry in hist:
+        known |= set(entry["added"])
+        known -= set(entry["removed"])
+    now = set(names)
+    added, removed = sorted(now - known), sorted(known - now)
+    if added or removed:
+        entry = next((e for e in hist if e["version"] == VERSION), None)
+        if entry is None:
+            entry = {"version": VERSION, "date": datetime.date.today().isoformat(), "added": [], "removed": []}
+            hist.append(entry)
+        for f in added:
+            if f in entry["removed"]:
+                entry["removed"].remove(f)
+            else:
+                entry["added"].append(f)
+        for f in removed:
+            if f in entry["added"]:
+                entry["added"].remove(f)
+            else:
+                entry["removed"].append(f)
+        entry["added"].sort()
+        entry["removed"].sort()
+    new_raw = json.dumps(hist, indent=1) + "\n"
+    return hist, new_raw != raw.replace("\r\n", "\n")
+
+
+def page_label(name, titles):
+    if name == "index.html":
+        return "Home (UTC Time Now)"
+    return short_name(name, titles.get(name, name))
+
+
+def nice_date(iso):
+    if not iso:
+        return "first release"
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%b %Y')}"
+
+
+def link_list(names, titles):
+    return "\n".join(
+        f'                <li><a href="{n}">{html.escape(page_label(n, titles))}</a></li>' for n in names
+    )
+
+
+def page_group(name):
+    if name in ("faq.html", "how-to-use.html", "privacy.html", "sitemap.html"):
+        return "info"
+    m = re.match(r"^([a-z]+(?:-[a-z]+)*)-to-([a-z]+(?:-[a-z]+)*)\.html$", name)
+    if name == "gmt-vs-utc.html" or (m and len(m.group(1)) <= 4 and len(m.group(2)) <= 4 and "-" not in m.group(1) + m.group(2)):
+        return "zones"
+    if m or name == "city-times.html":
+        return "cities"
+    return "main"
+
+
+def sitemap_page(names, titles, hist):
+    """Body of sitemap.html: a readable list of every page plus what changed."""
+    count = len(names)
+    groups = {"main": [], "zones": [], "cities": [], "info": []}
+    for n in names:
+        groups[page_group(n)].append(n)
+    main_order = ["index.html"] + [h for h, _ in HEADER_LINKS if h in groups["main"] and h != "index.html"]
+    groups["main"] = main_order + [n for n in groups["main"] if n not in main_order]
+    pairs = [n for n in groups["cities"] if n != "city-times.html"]
+    by_city = {}
+    for n in pairs:
+        frm = page_label(n, titles).split(" to ")[0]
+        by_city.setdefault(frm, []).append(n)
+    city_blocks = "\n".join(
+        f"""            <details class="map-group">
+                <summary>From {html.escape(c)} ({len(ns)})</summary>
+                <ul class="pair-list">
+{link_list(ns, titles)}
+                </ul>
+            </details>"""
+        for c, ns in by_city.items()
+    )
+    changes = []
+    for e in reversed(hist):
+        bits = []
+        if e["added"]:
+            n = len(e["added"])
+            lst = f"""<ul class="pair-list">
+{link_list(e["added"], titles)}
+                </ul>"""
+            if n > 12:
+                bits.append(f"""<details class="map-group">
+                <summary>{n} pages added</summary>
+                {lst}
+            </details>""")
+            else:
+                bits.append(f"""<p class="map-note">{n} page{'s' if n != 1 else ''} added</p>
+                {lst}""")
+        if e["removed"]:
+            gone = ", ".join(html.escape(f) for f in e["removed"])
+            bits.append(f'<p class="map-note">Removed: {gone}</p>')
+        changes.append(f"""            <div class="map-change">
+                <h3>v{e["version"]} <span>· {nice_date(e["date"])}</span></h3>
+                {chr(10).join(bits)}
+            </div>""")
+    changes = "\n".join(changes)
+    last = hist[-1] if hist else {"version": VERSION, "date": LASTMOD}
+    return f"""<main class="tool-page">
+
+    <div class="tool-wrap">
+
+        <section class="tool-card">
+
+            <h1 class="center">Site Map</h1>
+
+            <p class="lead center">Every page on UTC Time Live, and which pages each version added or removed.</p>
+
+            <p class="center map-stats">{count} pages · site version v{VERSION} · last page change v{last["version"]} ({nice_date(last["date"])}) · <a href="sitemap.xml">sitemap.xml</a></p>
+
+        </section>
+
+        <section class="tool-card" id="changes">
+
+            <h2>Sitemap changes</h2>
+
+{changes}
+
+        </section>
+
+        <section class="tool-card" id="pages">
+
+            <h2>Main tools ({len(groups["main"])})</h2>
+            <ul class="pair-list">
+{link_list(groups["main"], titles)}
+            </ul>
+
+            <h2>Time zone converters ({len(groups["zones"])})</h2>
+            <ul class="pair-list">
+{link_list(groups["zones"], titles)}
+            </ul>
+
+            <h2>City to city time ({len(pairs)})</h2>
+            <p class="map-note">All pairs on one page: <a href="city-times.html">City to City Time</a>. Tap a city to see its pages.</p>
+{city_blocks}
+
+            <h2>Help and info ({len(groups["info"])})</h2>
+            <ul class="pair-list">
+{link_list(groups["info"], titles)}
+            </ul>
+
+        </section>
+
+    </div>
+
+</main>"""
+
+
+SITEMAP_SHELL = """<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Site Map – All Pages and Changes | UTC Time Live</title>
+
+    <meta
+        name="description"
+        content="Every page on UTC Time Live in one list: time tools, time zone converters and city-to-city time pages, with the pages each version added.">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="canonical" href="https://utctime.live/sitemap.html">
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<header></header>
+
+{main}
+
+<footer></footer>
+
+<script src="tools.js"></script>
+
+<script src="nav.js" defer></script>
+
+</body>
+</html>
+"""
+
+
 ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
 
 
@@ -269,7 +491,31 @@ def main():
     bad = []
     # google*.html = Search Console verification file: leave it untouched.
     pages = sorted(p for p in ROOT.glob("*.html") if not p.name.startswith("google"))
+    if not any(p.name == "sitemap.html" for p in pages):
+        pages = sorted(pages + [ROOT / "sitemap.html"])
     order = ["index.html"] + [p.name for p in pages if p.name != "index.html"]
+    # sitemap.html: readable page list + change history (built here, not by hand)
+    hist, hist_changed = update_history(order, check)
+    if hist_changed:
+        if check:
+            bad.append("scripts/sitemap-history.json: out of sync")
+        else:
+            HISTORY.write_text(json.dumps(hist, indent=1) + "\n", encoding="utf-8")
+            print("updated scripts/sitemap-history.json")
+    titles = {}
+    for p in pages:
+        if p.exists():
+            titles[p.name] = head_value(r"<title>(.*?)</title>", p.read_text(encoding="utf-8"))
+    titles["sitemap.html"] = "Site Map"
+    smap = render("sitemap.html", SITEMAP_SHELL.format(main=sitemap_page(order, titles, hist)))
+    smap_path = ROOT / "sitemap.html"
+    want = smap.replace("\n", "\r\n").encode("utf-8")
+    if not smap_path.exists() or smap_path.read_bytes() != want:
+        if check:
+            bad.append("sitemap.html: out of sync")
+        else:
+            smap_path.write_bytes(want)
+            print("updated sitemap.html")
     for fname, content in (("sitemap.xml", sitemap(order)), ("robots.txt", ROBOTS)):
         path = ROOT / fname
         want = content.replace("\n", "\r\n").encode("utf-8")
@@ -280,6 +526,8 @@ def main():
                 path.write_bytes(want)
                 print(f"updated {fname}")
     for path in pages:
+        if path.name == "sitemap.html":
+            continue
         raw = path.read_bytes().decode("utf-8")
         text = raw.replace("\r\n", "\n")
         if "<header>" not in text or "<footer>" not in text:

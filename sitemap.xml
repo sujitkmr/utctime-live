@@ -2496,6 +2496,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://utctime.live/sitemap.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/sydney-to-auckland.html</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>

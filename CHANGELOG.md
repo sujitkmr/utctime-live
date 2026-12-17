@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.10.0 (2026-12-17)
+
+- **Version in the footer**: every page now shows the site version on its own small line under the copyright (for example `v1.10.0`). Tap it to see what changed.
+- **New Site Map page** at `utctime.live/sitemap.html`: every page in one readable list (main tools, time zone converters, city to city by city, help and info), plus **Sitemap changes**, which shows the pages each version added or removed. Linked in the footer as "Site Map".
+- The Site Map page updates itself: `scripts/layout.py` records added/removed pages in `scripts/sitemap-history.json` under the current version every time it runs.
+- **City to City** is now in the header on every page (3rd, after Work Hours), highlighted with a yellow **New** badge. To drop the badge later, empty `NEW_LINKS` in `scripts/layout.py`.
+
 ## v1.9.0 (2026-12-17)
 
 - **556 new city-to-city time pages** for 24 major cities (London, New York, Los Angeles, Chicago, Toronto, India, Dubai, Singapore, Tokyo, Sydney, Paris, Hong Kong and more), in both directions, plus 12 popular time zone pairs (IST to PST, IST to EST, EST to IST, IST to GMT, EST to PST and others).
