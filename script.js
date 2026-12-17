@@ -222,30 +222,39 @@ function formatClock(
 
 /* ---------- WORLD CLOCK ---------- */
 
-function updateWorldClock(
-    id,
-    timezone
-) {
+/* 24 city clocks: every element with data-tz="Area/City" */
 
-    const now = new Date();
+const worldClockEls =
+    Array.prototype.slice.call(
+        document.querySelectorAll("[data-tz]")
+    );
 
-    const formatter =
-        new Intl.DateTimeFormat(
-            "en-US",
-            {
-                timeZone: timezone,
+const worldFormatters = {};
 
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
+function updateWorldClocks(now) {
 
-                hour12: format === "12"
-            }
-        );
+    worldClockEls.forEach(function (el) {
 
-    document.getElementById(id)
-        .textContent =
-            formatter.format(now);
+        const tz = el.getAttribute("data-tz");
+
+        const key = tz + "|" + format;
+
+        if (!worldFormatters[key]) {
+            worldFormatters[key] =
+                new Intl.DateTimeFormat(
+                    "en-US",
+                    {
+                        timeZone: tz,
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                        hourCycle: format === "12" ? "h12" : "h23"
+                    }
+                );
+        }
+
+        el.textContent = worldFormatters[key].format(now);
+    });
 }
 
 /* ---------- UPDATE TIME ---------- */
@@ -347,35 +356,7 @@ function updateTime() {
        WORLD CLOCKS
     ========================= */
 
-    updateWorldClock(
-        "tokyoClock",
-        "Asia/Tokyo"
-    );
-
-    updateWorldClock(
-        "beijingClock",
-        "Asia/Shanghai"
-    );
-
-    updateWorldClock(
-        "parisClock",
-        "Europe/Paris"
-    );
-
-    updateWorldClock(
-        "londonClock",
-        "Europe/London"
-    );
-
-    updateWorldClock(
-        "newyorkClock",
-        "America/New_York"
-    );
-
-    updateWorldClock(
-        "losangelesClock",
-        "America/Los_Angeles"
-    );
+    updateWorldClocks(now);
 }
 
 /* ---------- TOGGLE FORMAT ---------- */
