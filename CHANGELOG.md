@@ -1,6 +1,14 @@
 # Changelog
 
-## v1.15.2 (2026-12-17)
+## v1.16.0 (2026-12-17)
+
+- **Light and dark theme switch** in the header on every page. Tap **☀ Light** to switch to a bright theme, or **☾ Dark** to go back. Dark stays the default, and the choice is remembered on every page and on the next visit (no dark flash on page load).
+- Every page and tool is readable in the light theme: clocks, converters, tables, the Meeting Planner, Work Hours, calendar, Unix timestamp tools and all 1,228 city pages. The light colours are built automatically from the dark ones by `scripts/theme.py`, so future pages get both themes.
+- **Shorter header** with only the main links: Home, Work Hours, City to City, Meeting Planner, Time Converter and Unix Time. Current Time, My Time Zone, Time Zones, Countdown, Timer and Calendar are now in the footer only.
+- Removed all **New** badges from the header.
+- v1.15.2 is marked as the stable version.
+
+## v1.15.2 (2026-12-17) · stable
 
 - **Simpler Meeting Planner**, rebuilt from a first-time visitor's view. Two steps: **1. Who is in the meeting?** (your city is already added, pick more from one list, tap × to remove) and **2. Best time to meet**.
 - The answer now sits right under the cities as a big, clear card: the time in each city, with "at work", "outside work hours" or "night" under it, and one **Copy for invite** button.
