@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.4 (2026-12-17)
+
+- **Time Zones** page is much faster: the clock table no longer rebuilds hundreds of date formatters every second. Google's Lighthouse speed score went from 65 to about 85-89, and blocking time from 20 seconds to under 1 second.
+- **Calendar, Current Time, What Is My Time Zone and Countdown** no longer jump while loading. Space for the calendar grid and the live text is kept from the start. Layout shift is now 0 on these pages (was up to 0.216) and their speed score is 100.
+
 ## v1.8.3 (2026-12-16)
 
 - Work Hours: **Reset** now gives a full fresh start. It clears everything the tracker saved in your browser (the running session, your target, your office login time and the "From my login time" switch) and puts the page back to its defaults (9 h target, counting from when you press start).

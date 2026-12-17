@@ -84,11 +84,25 @@ const UTL = (function () {
         }
     }
 
+    /* Creating an Intl.DateTimeFormat is slow, so each one is made once and reused */
+
+    const dtfCache = new Map();
+
+    function dtf(opts) {
+        const key = JSON.stringify(opts);
+        let f = dtfCache.get(key);
+        if (!f) {
+            f = new Intl.DateTimeFormat("en-US", opts);
+            dtfCache.set(key, f);
+        }
+        return f;
+    }
+
     /* Offset of a time zone from UTC, in minutes, at a given instant */
 
     function offsetMinutes(timeZone, date = new Date()) {
 
-        const parts = new Intl.DateTimeFormat("en-US", {
+        const parts = dtf({
             timeZone,
             hourCycle: "h23",
             year: "numeric",
@@ -137,7 +151,7 @@ const UTL = (function () {
     }
 
     function timeString(date, timeZone, format, withSeconds = true) {
-        return new Intl.DateTimeFormat("en-US", {
+        return dtf({
             timeZone,
             hour: "2-digit",
             minute: "2-digit",
@@ -148,7 +162,7 @@ const UTL = (function () {
     }
 
     function dateString(date, timeZone) {
-        return new Intl.DateTimeFormat("en-US", {
+        return dtf({
             timeZone,
             weekday: "long",
             year: "numeric",
@@ -159,7 +173,7 @@ const UTL = (function () {
 
     function zoneName(timeZone, style = "long", date = new Date()) {
         try {
-            const part = new Intl.DateTimeFormat("en-US", {
+            const part = dtf({
                 timeZone,
                 timeZoneName: style
             }).formatToParts(date).find(p => p.type === "timeZoneName");
@@ -250,7 +264,7 @@ const UTL = (function () {
 
     return {
         pad, getFormat, bindFormatToggle, userTimeZone, offsetMinutes,
-        formatOffset, zonedToDate, timeString, dateString, zoneName,
+        formatOffset, zonedToDate, timeString, dateString, zoneName, dtf,
         allTimeZones, isoWeek, dayOfYear, isLeap, beep, escapeHtml
     };
 

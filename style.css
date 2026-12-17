@@ -1994,3 +1994,27 @@ footer {
         min-height: 3.8em;
     }
 }
+
+/* v1.8.4: keep room for text that the page script fills in, so tool pages do not jump while loading (CLS) */
+.stat-value:empty::before,
+.big-date:empty::before,
+p.center:empty::before,
+p.lead:empty::before {
+    content: "\00a0";
+}
+
+.cal-grid {
+    min-height: 414px;
+}
+
+@media (max-width: 700px) {
+    .cal-grid {
+        min-height: 318px;
+    }
+}
+
+@media (max-width: 480px) {
+    #tzTime {
+        min-height: 54px;
+    }
+}

@@ -19,7 +19,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.8.3"
+VERSION = "1.8.4"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
