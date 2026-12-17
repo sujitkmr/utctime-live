@@ -19,11 +19,63 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 YEAR = 2027
 TODAY = dt.date(2026, 12, 17)  # date the static fallback text is written for
 
-# slug, from name, from zone, from short label, to name, to zone, to short label
-PAIRS = [
-    ("london-to-new-york", "London", "Europe/London", "London", "New York", "America/New_York", "New York"),
-    ("ist-to-pst", "India", "Asia/Kolkata", "IST", "California", "America/Los_Angeles", "PST"),
+# Top cities for business and travel searches: (slug, name, zone).
+CITIES = [
+    ("london", "London", "Europe/London"),
+    ("new-york", "New York", "America/New_York"),
+    ("los-angeles", "Los Angeles", "America/Los_Angeles"),
+    ("chicago", "Chicago", "America/Chicago"),
+    ("denver", "Denver", "America/Denver"),
+    ("toronto", "Toronto", "America/Toronto"),
+    ("india", "India", "Asia/Kolkata"),
+    ("dubai", "Dubai", "Asia/Dubai"),
+    ("singapore", "Singapore", "Asia/Singapore"),
+    ("tokyo", "Tokyo", "Asia/Tokyo"),
+    ("sydney", "Sydney", "Australia/Sydney"),
+    ("paris", "Paris", "Europe/Paris"),
+    ("hong-kong", "Hong Kong", "Asia/Hong_Kong"),
+    ("moscow", "Moscow", "Europe/Moscow"),
+    ("johannesburg", "Johannesburg", "Africa/Johannesburg"),
+    ("sao-paulo", "Sao Paulo", "America/Sao_Paulo"),
+    ("mexico-city", "Mexico City", "America/Mexico_City"),
+    ("seoul", "Seoul", "Asia/Seoul"),
+    ("bangkok", "Bangkok", "Asia/Bangkok"),
+    ("pakistan", "Pakistan", "Asia/Karachi"),
+    ("bangladesh", "Bangladesh", "Asia/Dhaka"),
+    ("nepal", "Nepal", "Asia/Kathmandu"),
+    ("auckland", "Auckland", "Pacific/Auckland"),
+    ("riyadh", "Riyadh", "Asia/Riyadh"),
 ]
+
+# Time zone abbreviation pages people search for: (slug, from name, zone, label, to name, zone, label)
+ABBREV_PAIRS = [
+    ("ist-to-pst", "India", "Asia/Kolkata", "IST", "California", "America/Los_Angeles", "PST"),
+    ("pst-to-ist", "California", "America/Los_Angeles", "PST", "India", "Asia/Kolkata", "IST"),
+    ("ist-to-est", "India", "Asia/Kolkata", "IST", "New York", "America/New_York", "EST"),
+    ("est-to-ist", "New York", "America/New_York", "EST", "India", "Asia/Kolkata", "IST"),
+    ("ist-to-cst", "India", "Asia/Kolkata", "IST", "Chicago", "America/Chicago", "CST"),
+    ("cst-to-ist", "Chicago", "America/Chicago", "CST", "India", "Asia/Kolkata", "IST"),
+    ("ist-to-gmt", "India", "Asia/Kolkata", "IST", "London", "Europe/London", "GMT"),
+    ("gmt-to-ist", "London", "Europe/London", "GMT", "India", "Asia/Kolkata", "IST"),
+    ("est-to-pst", "New York", "America/New_York", "EST", "California", "America/Los_Angeles", "PST"),
+    ("pst-to-est", "California", "America/Los_Angeles", "PST", "New York", "America/New_York", "EST"),
+    ("ist-to-aest", "India", "Asia/Kolkata", "IST", "Sydney", "Australia/Sydney", "AEST"),
+    ("aest-to-ist", "Sydney", "Australia/Sydney", "AEST", "India", "Asia/Kolkata", "IST"),
+]
+
+
+def all_pairs():
+    """City pairs (both directions), skipping places that always share the same time."""
+    out = []
+    for fslug, fn, fz in CITIES:
+        for tslug, tn, tz in CITIES:
+            if fslug == tslug:
+                continue
+            if all(g == 0 for *_, g in periods(fz, tz)):
+                continue
+            out.append((f"{fslug}-to-{tslug}", fn, fz, fn, tn, tz, tn))
+    return out + ABBREV_PAIRS
+
 
 E = lambda s: html.escape(s, quote=True)
 
@@ -42,7 +94,8 @@ def gap_words(mins, to_name, from_name):
     if mins == 0:
         return f"{to_name} and {from_name} have the same time"
     h, m = divmod(abs(mins), 60)
-    amount = f"{h} hour{'s' if h != 1 else ''}" + (f" {m} minutes" if m else "")
+    amount = (f"{h} hour{'s' if h != 1 else ''}" if h else "") + (f" {m} minutes" if m else "")
+    amount = amount.strip()
     return f"{to_name} is {amount} {'ahead of' if mins > 0 else 'behind'} {from_name}"
 
 
@@ -77,6 +130,10 @@ def to_local(fz, tz, day, h):
     return t
 
 
+def day_note_for(t):
+    return "" if t.date() == TODAY else (" (next day)" if t.date() > TODAY else " (day before)")
+
+
 def meeting_window(fz, tz, day):
     """Whole hours (in `from` time) where both cities are within 9 AM - 6 PM."""
     hours = []
@@ -87,7 +144,7 @@ def meeting_window(fz, tz, day):
     return hours
 
 
-def page(slug, fn, fz, fs, tn, tz, ts):
+def page(slug, fn, fz, fs, tn, tz, ts, related=""):
     title_words = f"{fs} to {ts}" if fs != fn else f"{fn} to {tn}"
     g_now = gap(fz, tz, TODAY)
     main_gap = max(periods(fz, tz), key=lambda p: (p[1] - p[0]).days)[2]
@@ -95,24 +152,26 @@ def page(slug, fn, fz, fs, tn, tz, ts):
     gaps = sorted({p[2] for p in spans})
     meet = meeting_window(fz, tz, TODAY)
 
+    has_dst = lambda z: len({offset(z, dt.date(YEAR, m, 15)) for m in range(1, 13)}) > 1
+    n_dst = has_dst(fz) + has_dst(tz)
     if len(gaps) == 1:
-        change = (f"The difference stays the same all year, because neither place changes "
-                  f"its clocks for daylight saving time.")
+        change = ("The difference stays the same all year, because "
+                  + ("neither place changes its clocks for daylight saving time." if n_dst == 0 else
+                     "both places change their clocks for daylight saving time on the same dates."))
     else:
         odd = [p for p in spans if p[2] != main_gap]
-    if len(gaps) > 1 and any((b - a).days > 60 for a, b, _ in odd):
-        parts = [f"{short_gap(g)} from {fmt_day(a)} to {fmt_day(b)}" for a, b, g in spans]
-        change = (f"Only one of the two places changes its clocks for daylight saving time, so the "
-                  f"gap changes during the year. In {YEAR} {tn} is behind by "
-                  + ", ".join(parts[:-1]) + f" and {parts[-1]}." if main_gap < 0 else
-                  f"Only one of the two places changes its clocks for daylight saving time, so the "
-                  f"gap changes during the year. In {YEAR} {tn} is ahead by "
-                  + ", ".join(parts[:-1]) + f" and {parts[-1]}.")
-    elif len(gaps) > 1:
-        bits = " and ".join(f"{fmt_day(a)} to {fmt_day(b)}" for a, b, _ in odd)
-        change = (f"Most of the year {gap_words(main_gap, tn, fn)}. Because the two places change "
-                  f"their clocks for daylight saving time on different dates, the gap is "
-                  f"{short_gap(odd[0][2])} for a few weeks in {YEAR}: {bits}.")
+        why = ("Only one of the two places changes its clocks for daylight saving time"
+               if n_dst == 1 else
+               "Both places change their clocks for daylight saving time, but on different dates")
+        if any((b - a).days > 60 for a, b, _ in odd):
+            parts = [f"{short_gap(g)} from {fmt_day(a)} to {fmt_day(b)}" for a, b, g in spans]
+            change = (f"{why}, so the gap changes during the year. In {YEAR} {tn} is "
+                      f"{'behind' if main_gap < 0 else 'ahead'} by " + ", ".join(parts[:-1])
+                      + f" and {parts[-1]}.")
+        else:
+            bits = " and ".join(f"{fmt_day(a)} to {fmt_day(b)}" for a, b, _ in odd)
+            change = (f"Most of the year {gap_words(main_gap, tn, fn)}. {why}, so the gap is "
+                      f"{short_gap(odd[0][2])} for a few weeks in {YEAR}: {bits}.")
 
     if meet:
         a, b = meet[0], meet[-1]
@@ -123,24 +182,36 @@ def page(slug, fn, fz, fs, tn, tz, ts):
         meet_answer = (f"The best time is {meet_text}. Both places are inside normal office hours "
                        f"(9 AM to 6 PM) then.")
     else:
-        # no shared office hours: suggest early/late edge
-        t9 = to_local(fz, tz, TODAY, 9)
-        t20 = to_local(fz, tz, TODAY, 20)
-        meet_text = (f"early morning in {fn} or evening in {fn}, for example 8:00 PM {fs} = "
-                     f"{hour12(t20.hour, t20.minute)} {ts}, or 9:00 AM {fs} = {hour12(t9.hour, t9.minute)} {ts} "
-                     f"the day before")
-        meet_answer = (f"Office hours in {fn} and {tn} do not overlap. Most teams meet {meet_text}. "
-                       f"The meeting planner on this page shows every option in green and amber.")
-
+        # no shared office hours: hours when both places are awake (7 AM - 10 PM)
+        awake = []
+        for h in range(24):
+            t = to_local(fz, tz, TODAY, h)
+            th = t.hour + t.minute / 60
+            if 7 <= h <= 21 and 7 <= th and th + 1 <= 22:
+                awake.append((h, t))
+        if awake:
+            picks = [awake[0]] + ([awake[-1]] if awake[-1] is not awake[0] else [])
+            ex = " or ".join(f"{hour12(h)} {fs} = {hour12(t.hour, t.minute)} {ts}{day_note_for(t)}" for h, t in picks)
+            meet_text = f"Office hours don't overlap. The easiest times are {ex}"
+        else:
+            meet_text = "Office hours don't overlap, so one side has to join very early or late"
+        meet_answer = (f"{meet_text}. The meeting planner on this page shows every hour: amber blocks "
+                       f"are times when both places are awake.")
     t9 = to_local(fz, tz, TODAY, 9)
-    day_note = lambda t: "" if t.date() == TODAY else (" (next day)" if t.date() > TODAY else " (day before)")
+    day_note = day_note_for  # noqa
+    _unused = lambda t: "" if t.date() == TODAY else (" (next day)" if t.date() > TODAY else " (day before)")
     rows = []
     for h in range(24):
         t = to_local(fz, tz, TODAY, h)
         rows.append(f"                        <tr><td>{h:02d}:00</td><td>{t:%H:%M}{day_note(t)}</td></tr>")
 
     title = f"{title_words} Time – Converter & Meeting Planner"
-    desc = (f"{gap_words(g_now, tn, fn)} right now. Live {fs} and {ts} clocks, a converter for any "
+    if len(title) > 60:
+        title = f"{title_words} Time Converter & Planner"
+    if len(title) > 60:
+        title = f"{title_words} Time Converter"
+    usual = gap_words(main_gap, tn, fn) + ("" if len(gaps) == 1 else " most of the year")
+    desc = (f"{usual}. Live {fs} and {ts} clocks, a converter for any "
             f"date, the best meeting times and a full hour-by-hour table.")
     faqs = [
         (f"What is the time difference between {fn} and {tn}?",
@@ -242,7 +313,7 @@ def page(slug, fn, fz, fs, tn, tz, ts):
 
             <div class="meet-grid" id="meetGrid" aria-label="Meeting planner"></div>
 
-            <p class="meet-best" id="meetBest">{E(meet_text[0].upper() + meet_text[1:])}.</p>
+            <p class="meet-best" id="meetBest">{E(meet_text)}.</p>
 
         </section>
 
@@ -284,7 +355,7 @@ def page(slug, fn, fz, fs, tn, tz, ts):
 
 {faq_html}
 
-            <p class="related">Related: <a href="time-zones.html">Time zone converter</a> · <a href="work-hours.html">Work hours tracker</a> · <a href="index.html">UTC time now</a></p>
+            <p class="related">Related: {related}<a href="city-times.html">All city times</a> · <a href="time-zones.html">Time zone converter</a> · <a href="work-hours.html">Work hours tracker</a> · <a href="index.html">UTC time now</a></p>
 
         </section>
 
@@ -307,11 +378,103 @@ def page(slug, fn, fz, fs, tn, tz, ts):
 """
 
 
+def related_links(slug, pairs):
+    """Reverse pair plus a few other pairs from the same starting place."""
+    me = next(x for x in pairs if x[0] == slug)
+    rev = next((x for x in pairs if x[1] == me[4] and x[4] == me[1] and x[3] == me[6]), None)
+    same = [x for x in pairs if x[1] == me[1] and x[3] == me[3] and x[0] != slug][:5]
+    picks = ([rev] if rev else []) + [x for x in same if x is not rev]
+    return "".join(f'<a href="{x[0]}.html">{E(x[3])} to {E(x[6])}</a> · ' for x in picks)
+
+
+def hub(pairs):
+    groups = {}
+    for x in pairs:
+        if x[3] == x[1]:  # city pairs, grouped by starting city
+            groups.setdefault(x[1], []).append(x)
+    blocks = []
+    for name, xs in groups.items():
+        links = "\n".join(f'                <li><a href="{x[0]}.html">{E(x[1])} to {E(x[4])}</a></li>' for x in xs)
+        blocks.append(f"""            <h2>From {E(name)}</h2>
+            <ul class="pair-list">
+{links}
+            </ul>""")
+    abbrev = "\n".join(f'                <li><a href="{x[0]}.html">{E(x[3])} to {E(x[6])}</a></li>' for x in pairs if x[3] != x[1])
+    n = len(pairs)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>City to City Time – {n} Time Differences | UTC Time Live</title>
+
+    <meta
+        name="description"
+        content="Time difference and best meeting times between {len(CITIES)} major cities: London, New York, India, Dubai, Singapore, Tokyo, Sydney and more. {n} live city-to-city pages.">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="canonical" href="https://utctime.live/city-times.html">
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<header></header>
+
+<main class="tool-page">
+
+    <div class="tool-wrap">
+
+        <section class="tool-card">
+
+            <h1 class="center">City to City Time</h1>
+
+            <p class="lead center">Pick two places to see live clocks, the time difference, a converter and the best time to meet.</p>
+
+        </section>
+
+        <section class="tool-card">
+
+            <h2>Popular time zone pairs</h2>
+            <ul class="pair-list">
+{abbrev}
+            </ul>
+
+{chr(10).join(blocks)}
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer></footer>
+
+<script src="tools.js"></script>
+
+<script src="nav.js" defer></script>
+
+</body>
+</html>
+"""
+
+
 def main():
-    for p in PAIRS:
-        text = page(*p).replace("\n", "\r\n")
-        (ROOT / f"{p[0]}.html").write_bytes(text.encode())
-        print("wrote", p[0] + ".html")
+    pairs = all_pairs()
+    for x in pairs:
+        text = page(*x, related=related_links(x[0], pairs)).replace("\n", "\r\n")
+        (ROOT / f"{x[0]}.html").write_bytes(text.encode())
+    (ROOT / "city-times.html").write_bytes(hub(pairs).replace("\n", "\r\n").encode())
+    print(f"wrote {len(pairs)} pair pages + city-times.html")
 
 
 if __name__ == "__main__":

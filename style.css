@@ -2079,3 +2079,22 @@ p.lead:empty::before {
     color: #ffffff;
     margin: 8px 0 0;
 }
+
+.pair-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 22px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 6px 16px;
+}
+
+.pair-list a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.pair-list a:hover {
+    color: var(--utc-color);
+    text-decoration: underline;
+}

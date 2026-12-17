@@ -26,7 +26,7 @@ SITE_NAME = "UTC Time Live"
 LASTMOD = "2026-12-17"  # sitemap date, bump with real content changes
 
 # Pages that are not tools (no WebApplication structured data)
-NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html"}
+NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "city-times.html"}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -57,6 +57,7 @@ FOOTER_LINKS = [
     ("ist-to-utc.html", "IST to UTC"),
     ("utc-to-est.html", "UTC to EST"),
     ("gmt-vs-utc.html", "GMT vs UTC"),
+    ("city-times.html", "City to City Time"),
     ("privacy.html", "Privacy Policy"),
     ("faq.html", "FAQ"),
     ("how-to-use.html", "How to Use UTC Time Live"),

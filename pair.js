@@ -28,7 +28,7 @@
     function gapWords(mins) {
         if (mins === 0) return toName + " and " + fromName + " have the same time.";
         const h = Math.floor(Math.abs(mins) / 60), m = Math.abs(mins) % 60;
-        const amount = h + " hour" + (h === 1 ? "" : "s") + (m ? " " + m + " minutes" : "");
+        const amount = ((h ? h + " hour" + (h === 1 ? "" : "s") : "") + (m ? " " + m + " minutes" : "")).trim();
         return toName + " is " + amount + (mins > 0 ? " ahead of " : " behind ") + fromName + ".";
     }
 
