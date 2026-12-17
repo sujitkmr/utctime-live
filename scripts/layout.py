@@ -19,11 +19,11 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.8.4"
+VERSION = "1.9.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
-LASTMOD = "2026-12-15"  # sitemap date, bump with real content changes
+LASTMOD = "2026-12-17"  # sitemap date, bump with real content changes
 
 # Pages that are not tools (no WebApplication structured data)
 NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html"}
@@ -62,7 +62,7 @@ FOOTER_LINKS = [
     ("how-to-use.html", "How to Use UTC Time Live"),
 ]
 
-ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "analytics.js"]
+ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js"]
 
 
 def links(items, current):

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.9.0 (2026-12-17) - preview
+
+- New **city-to-city time pages**, starting with 2 samples: **London to New York** and **IST to PST** (India to California).
+- Each page has live clocks for both places, a converter for any date, a **Best time to meet** planner (green = both in office hours, amber = both awake, grey = night) and an hour-by-hour table.
+- Daylight saving is handled for any date: the gap, planner and table update when you change the date (for example London to New York is 4 hours for a few weeks in March and Oct/Nov).
+- Pages come from a generator (`scripts/city_pairs.py`), so adding the next 500 city pairs is one line each.
+
 ## v1.8.4 (2026-12-17)
 
 - **Time Zones** page is much faster: the clock table no longer rebuilds hundreds of date formatters every second. Google's Lighthouse speed score went from 65 to about 85-89, and blocking time from 20 seconds to under 1 second.
