@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.9.0 (2026-12-17)
+
+- **556 new city-to-city time pages** for 24 major cities (London, New York, Los Angeles, Chicago, Toronto, India, Dubai, Singapore, Tokyo, Sydney, Paris, Hong Kong and more), in both directions, plus 12 popular time zone pairs (IST to PST, IST to EST, EST to IST, IST to GMT, EST to PST and others).
+- Each page has live clocks for both places, a converter for any date, a **Best time to meet** planner (green = both in office hours, amber = both awake, grey = night) and an hour-by-hour table.
+- Daylight saving is handled for any date, and each page explains in plain words when the gap changes in 2027.
+- New **City to City Time** page (`city-times.html`) lists every pair; linked in the footer. Each pair page links to its reverse and to 5 related pairs.
+- Sitemap now lists 573 pages. Pages come from `scripts/city_pairs.py`, so more cities are one line each.
+
 ## v1.8.4 (2026-12-17)
 
 - **Time Zones** page is much faster: the clock table no longer rebuilds hundreds of date formatters every second. Google's Lighthouse speed score went from 65 to about 85-89, and blocking time from 20 seconds to under 1 second.

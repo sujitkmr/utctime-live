@@ -2018,3 +2018,83 @@ p.lead:empty::before {
         min-height: 54px;
     }
 }
+
+/* =========================
+   MEETING PLANNER (city-to-city pages)
+========================= */
+
+.meet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 6px;
+    margin: 14px 0 10px;
+    min-height: 220px;
+}
+
+.meet-cell,
+.meet-key {
+    border-radius: 8px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.35;
+    display: flex;
+    flex-direction: column;
+}
+
+.meet-cell b,
+.meet-key b {
+    font-size: 13px;
+}
+
+.meet-cell span,
+.meet-key span {
+    opacity: 0.85;
+}
+
+.meet-key {
+    background: transparent;
+    border: 1px dashed var(--border-color);
+    color: var(--text-secondary);
+}
+
+.meet-cell.good {
+    background: rgba(16,185,129,0.28);
+    border: 1px solid rgba(16,185,129,0.6);
+}
+
+.meet-cell.ok {
+    background: rgba(245,158,11,0.18);
+    border: 1px solid rgba(245,158,11,0.45);
+}
+
+.meet-cell.bad {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    color: #94a3b8;
+}
+
+.meet-best {
+    font-weight: 700;
+    color: #ffffff;
+    margin: 8px 0 0;
+}
+
+.pair-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 22px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 6px 16px;
+}
+
+.pair-list a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.pair-list a:hover {
+    color: var(--utc-color);
+    text-decoration: underline;
+}
