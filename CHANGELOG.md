@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.11.0 (2026-12-17)
+
+- **Home page shows your own time next to UTC.** The second clock used to always show IST. Now it follows the visitor's time zone: someone in Nepal sees "Nepal Time Now" with UTC +5:45, someone in New York sees Eastern Time, and so on.
+- Visitors in India (and anyone whose time zone can't be read) still see IST, exactly as before.
+- Search engines still see the IST card, so the page text Google indexes doesn't change.
+
 ## v1.10.0 (2026-12-17)
 
 - **Version in the footer**: every page now shows the site version on its own small line under the copyright (for example `v1.10.0`). Tap it to see what changed.
