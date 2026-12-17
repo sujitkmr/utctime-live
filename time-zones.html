@@ -115,12 +115,12 @@
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.8.3" defer></script>
+    <script src="analytics.js?v=1.8.4" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.8.3">
+        href="style.css?v=1.8.4">
 
 </head>
 
@@ -306,12 +306,12 @@
     </nav>
 
     <div class="footer-meta">
-        © 2026 UTC Time Live · v1.8.3
+        © 2026 UTC Time Live · v1.8.4
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.8.3"></script>
+<script src="tools.js?v=1.8.4"></script>
 <script>
 (function () {
 
@@ -394,7 +394,7 @@
             r.off = UTL.offsetMinutes(r.zone, now);
             r.offText = UTL.formatOffset(r.off);
             r.tr.cells[1].textContent = UTL.timeString(now, r.zone, format);
-            r.tr.cells[2].textContent = new Intl.DateTimeFormat("en-US", {
+            r.tr.cells[2].textContent = UTL.dtf({
                 timeZone: r.zone, weekday: "short", month: "short", day: "numeric"
             }).format(now);
             r.tr.cells[3].textContent = r.offText;
@@ -438,7 +438,7 @@
 
 })();
 </script>
-<script src="nav.js?v=1.8.3" defer></script>
+<script src="nav.js?v=1.8.4" defer></script>
 
 </body>
 </html>
