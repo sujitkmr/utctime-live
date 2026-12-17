@@ -2884,3 +2884,249 @@ p.lead:empty::before {
     .home-epoch-card { padding: 22px 18px; }
     .home-epoch { margin-top: 40px; }
 }
+
+/* =========================
+   v1.15.0: MEETING PLANNER + WORLD TIME CONVERTER
+========================= */
+
+.mp-note {
+    margin: -6px 0 10px;
+    font-size: 13px;
+}
+
+.mp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 8px;
+}
+
+.mp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 6px 6px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mp-chip.mp-base {
+    border-color: #3b82f6;
+    background: rgba(59,130,246,0.16);
+    padding-right: 12px;
+}
+
+.mp-chip small {
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.mp-chip-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mp-chip-btn:hover,
+.mp-chip-btn:focus-visible {
+    background: rgba(59,130,246,0.45);
+    outline: none;
+}
+
+.mp-legend {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 2;
+}
+
+.mp-key {
+    display: inline-block;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 4px 0 8px;
+}
+
+.mp-key:first-child {
+    margin-left: 0;
+}
+
+.mp-good { background: rgba(16,185,129,0.28); }
+.mp-ok { background: rgba(245,158,11,0.18); }
+.mp-bad { background: rgba(255,255,255,0.04); color: #94a3b8; }
+
+.mp-table th small,
+.mp-table td small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.mp-table th,
+.mp-table td {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.mp-table tbody tr {
+    cursor: pointer;
+}
+
+.mp-table tbody tr:hover td,
+.mp-table tbody tr:focus-visible td {
+    outline: 1px solid rgba(59,130,246,0.6);
+    outline-offset: -1px;
+}
+
+.mp-table tbody tr:focus-visible {
+    outline: none;
+}
+
+.mp-table tr.mp-sel th,
+.mp-table tr.mp-sel td {
+    box-shadow: inset 0 2px 0 #3b82f6, inset 0 -2px 0 #3b82f6;
+}
+
+.mp-fit {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mp-picked {
+    background: rgba(59,130,246,0.12);
+    border: 1px solid rgba(59,130,246,0.5);
+    border-radius: 14px;
+    padding: 14px 18px 4px;
+    margin: 12px 0;
+}
+
+.mp-picked h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.mp-picked ul {
+    margin: 0;
+    padding-left: 18px;
+    line-height: 1.7;
+}
+
+.mp-picked .btn-row {
+    justify-content: flex-start;
+}
+
+.wc-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 12px 0 18px;
+}
+
+.wc-card {
+    position: relative;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+
+.wc-card.wc-same {
+    border-color: #3b82f6;
+    background: rgba(59,130,246,0.12);
+}
+
+.wc-card.wc-night {
+    opacity: 0.6;
+}
+
+.wc-name {
+    font-weight: 700;
+    padding-right: 26px;
+}
+
+.wc-name small {
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.wc-time {
+    font-size: 26px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin: 6px 0 2px;
+}
+
+.wc-meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.wc-meta b {
+    color: #fde68a;
+    font-weight: 600;
+}
+
+.wc-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.wc-x:hover,
+.wc-x:focus-visible {
+    background: rgba(239,68,68,0.5);
+    outline: none;
+}
+
+@media (max-width: 600px) {
+    .wc-list { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .wc-card { padding: 12px; }
+    .wc-time { font-size: 21px; }
+    .mp-table th,
+    .mp-table td { padding: 8px 6px; font-size: 13px; }
+}
+
+.table-wrap.mp-wrap {
+    max-height: none;
+}
+
+.mp-table tbody th {
+    position: static;
+    background: transparent;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.mp-table tbody th.mp-good { background: rgba(16,185,129,0.28); color: #ffffff; }
+.mp-table tbody th.mp-ok { background: rgba(245,158,11,0.18); color: #ffffff; }
+.mp-table tbody th.mp-bad { color: #94a3b8; }
+
+@media (max-width: 600px) {
+    .mp-table { width: 100%; table-layout: fixed; }
+    .mp-table th,
+    .mp-table td { padding: 7px 2px; font-size: 12.5px; white-space: normal; letter-spacing: 0; }
+    .mp-table thead th { font-size: 10.5px; line-height: 1.25; }
+    .mp-table th.mp-fit,
+    .mp-table thead th:first-child { width: 44px; font-size: 10.5px; }
+}
