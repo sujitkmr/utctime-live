@@ -3907,13 +3907,6 @@ header .site-nav { order: 4; margin-left: 10px; }
     gap: 16px;
 }
 
-.wtc-logo {
-    width: 58px;
-    height: 58px;
-    flex: none;
-    color: #38bdf8;
-}
-
 .wtc-title h1 {
     margin: 0;
     text-align: left;
@@ -4296,7 +4289,6 @@ header .site-nav { order: 4; margin-left: 10px; }
 
 @media (max-width: 600px) {
     .wtc-title h1 { font-size: 26px; }
-    .wtc-logo { width: 44px; height: 44px; }
 }
 
 @media (max-width: 600px) {
@@ -5359,9 +5351,6 @@ html[data-theme="light"] .wtc-strip-bar i {
 }
 html[data-theme="light"] .wtc-strip-all .wtc-strip-bar i {
     background: #38bdf8;
-}
-html[data-theme="light"] .wtc-logo {
-    color: #0369a1;
 }
 html[data-theme="light"] .wtc-title h1 span {
     color: #0369a1;
