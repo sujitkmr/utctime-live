@@ -21,11 +21,11 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.16.0"
+VERSION = "1.17.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
-LASTMOD = "2026-12-17"  # sitemap date, bump with real content changes
+LASTMOD = "2026-12-21"  # sitemap date, bump with real content changes
 
 # Pages that are not tools (no WebApplication structured data)
 NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "city-times.html", "sitemap.html"}
@@ -36,15 +36,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REDIRECTS = {"epoch-converter.html": "unix-timestamp.html"}
 
 # Header links that get a highlighted "New" badge (sp, v1.10.0)
-NEW_LINKS = set()  # sp (v1.16.0): no New badges in the header
+NEW_LINKS = {"world-time-converter.html"}  # sp (v1.17.0): World Time Converter gets a NEW badge
 
 # Header links (Privacy Policy and FAQ are footer-only by request)
 HEADER_LINKS = [
     ("index.html", "Home"),
+    ("world-time-converter.html", "World Time Converter"),  # sp (v1.17.0): 2nd, after Home
     ("work-hours.html", "Work Hours"),
     ("city-times.html", "City to City"),
     ("meeting-planner.html", "Meeting Planner"),
-    ("world-time-converter.html", "Time Converter"),
     ("unix-timestamp.html", "Unix Time"),
 ]
 

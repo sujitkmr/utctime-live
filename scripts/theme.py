@@ -22,7 +22,7 @@ TEXT = {
     "#fde68a": "#92400e", "#fbbf24": "#b45309", "#fecdd3": "#be123c", "#fca5a5": "#dc2626",
     "#7f5b5b": "#f87171", "#34d399": "#047857", "#fb7185": "#e11d48", "#38bdf8": "#0369a1",
     "#ec4899": "#be185d", "#8b5cf6": "#6d28d9", "#10b981": "#047857", "#ef4444": "#b91c1c",
-    "#f59e0b": "#b45309",
+    "#f59e0b": "#b45309", "#67e8f9": "#0e7490",
 }
 # any property
 ANY = {"#0b1224": "#e2e8f0", "#020617": "#f1f5f9"}
@@ -136,7 +136,7 @@ MANUAL = f"""
     color-scheme: light;
 }}
 {L} .site-nav a.nav-new {{
-    color: #92400e;
+    color: #0e7490;
 }}
 /* blue / green / red filled controls keep white text */
 {L} .toggle button.active,

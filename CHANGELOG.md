@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.17.0 (2026-12-21)
+
+- **New World Time Converter**, now 2nd in the header (right after Home) with a cyan **NEW** badge on every page. Same dark/light theme as the rest of the site.
+- **Your preferred location** is shown first with a ★. It can't be removed by accident, only replaced with **Change**. It starts as your own city.
+- **Up to 5 cities.** **+ Add City** opens a search list (city, country, time zone like "IST" or "Asia/Dubai", or offset like "+5:30") with flags, about 7 rows at a time and a scrollbar through all 158 cities. Duplicates and a 6th city are blocked. Tap ☆ to keep favourites at the top.
+- **City cards** show local time, date, time zone, UTC offset, the difference from your city and "+1 day" / "−1 day" when the date changes.
+- **24-hour slider**, date picker, **12 h / 24 h** switch and **Reset to Now**. A note appears on days when clocks change for daylight saving.
+- **Meeting Planner** on the same page: pick meeting length and working hours, see the shared working hours, the best 3 times (tap one to see it on the cards), a working-hours bar per city and **Copy best time**.
+- Your preferred city, cities, favourites, 12/24 hour choice and meeting settings are saved in this browser and restored next time.
+- 98 more cities in the shared city list (the separate Meeting Planner page gets them too).
+- Added automated tests (`npm test`): 13 unit tests for time zone maths and 14 browser tests.
+
 ## v1.16.0 (2026-12-17)
 
 - **Light and dark theme switch** in the header on every page. Tap **☀ Light** to switch to a bright theme, or **☾ Dark** to go back. Dark stays the default, and the choice is remembered on every page and on the next visit (no dark flash on page load).
