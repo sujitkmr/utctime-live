@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.18.1"
+VERSION = "1.18.2"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -94,17 +94,14 @@ def links(items, current, badges=False):
 
 
 def logo():
-    """The one site logo used in the header of every page.
-
-    utctime-live-logo.png is the "utctime.live" text from sp's logo (no globe
-    graphic, per sp) with the red dot between "utctime" and "live" taken out; .logo-dot draws that dot on top so it alone can blink.
-    """
+    """The one site logo used in the header of every page: the text
+    "utctime.live" built in HTML/CSS (no image, per sp). Only the red dot
+    (.logo-dot) blinks."""
     return (
         '<a class="logo" href="index.html" aria-label="utctime.live home">'
-        '<span class="site-logo">'
-        f'<img src="utctime-live-logo.png?v={VERSION}" alt="utctime.live" width="637" height="96" decoding="async">'
+        '<span class="site-logo">utctime'
         '<span class="logo-dot" aria-hidden="true"></span>'
-        "</span></a>"
+        "live</span></a>"
     )
 
 
