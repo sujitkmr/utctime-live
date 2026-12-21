@@ -6,7 +6,17 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://utctime.live/about.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/aest-to-ist.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/age-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
@@ -1231,6 +1241,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://utctime.live/date-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/date-difference.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/daylight-saving-time.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/denver-to-auckland.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
@@ -1932,6 +1957,11 @@
   </url>
   <url>
     <loc>https://utctime.live/india-to-vancouver.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/international-date-line.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
@@ -4151,6 +4181,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://utctime.live/new-year-countdown.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/new-york-to-auckland.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
@@ -4677,6 +4712,11 @@
   </url>
   <url>
     <loc>https://utctime.live/pst-to-ist.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/public-holidays.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
@@ -5686,12 +5726,32 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://utctime.live/terms.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/this-day-in-history.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://utctime.live/time-format-guide.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/time-zone.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/time-zones-by-city.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/time-zones-by-country.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
@@ -6236,12 +6296,32 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://utctime.live/weekday-finder.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/work-hours.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://utctime.live/working-days.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/world-time-converter.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/world-time-differences.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/year-calendar.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>

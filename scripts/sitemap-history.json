@@ -1313,5 +1313,28 @@
    "world-time-converter.html"
   ],
   "removed": []
+ },
+ {
+  "version": "1.19.0",
+  "date": "2026-12-21",
+  "added": [
+   "about.html",
+   "age-calculator.html",
+   "date-calculator.html",
+   "date-difference.html",
+   "daylight-saving-time.html",
+   "international-date-line.html",
+   "new-year-countdown.html",
+   "public-holidays.html",
+   "terms.html",
+   "time-format-guide.html",
+   "time-zones-by-city.html",
+   "time-zones-by-country.html",
+   "weekday-finder.html",
+   "working-days.html",
+   "world-time-differences.html",
+   "year-calendar.html"
+  ],
+  "removed": []
  }
 ]
