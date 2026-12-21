@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.17.1"
+VERSION = "1.18.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -93,10 +93,25 @@ def links(items, current, badges=False):
     return "\n".join(out)
 
 
+def logo():
+    """The one site logo used in the header of every page.
+
+    utctime-live-logo.png is sp's logo with the red dot between "utctime" and
+    "live" taken out; .logo-dot draws that dot on top so it alone can blink.
+    """
+    return (
+        '<a class="logo" href="index.html" aria-label="utctime.live home">'
+        '<span class="site-logo">'
+        f'<img src="utctime-live-logo.png?v={VERSION}" alt="utctime.live" width="467" height="112" decoding="async">'
+        '<span class="logo-dot" aria-hidden="true"></span>'
+        "</span></a>"
+    )
+
+
 def header(current):
     return f"""<header>
 
-    <a class="logo" href="index.html" aria-label="UTC Time home"><svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 12v13l8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-text">UTC Time</span></a>
+    {logo()}
 
     <button
         class="theme-toggle"
