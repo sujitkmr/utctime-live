@@ -1,6 +1,13 @@
 # Changelog
 
-## v1.18.0 (2026-12-21)
+## v1.18.1 (2026-12-21)
+
+- **Logo is now text only**: the globe, clock and orbit picture is removed, so the header shows just "utctime.live" in black, taken from the same logo.
+- The red dot between "utctime" and "live" still blinks (and stays still for visitors who turn on "reduce motion"). It still sits on a small white panel in the dark theme.
+- Same size on every page: 28 px tall on desktop and tablet, 24 px on phones. The logo file is smaller too (14 KB instead of 48 KB).
+- v1.18.0 is marked as the stable version.
+
+## v1.18.0 (2026-12-21) · stable
 
 - **New utctime.live logo in the header on every page** (globe clock with red orbit and "utctime.live" text), using sp's logo image as is. It replaces the small clock icon and "UTC Time" text from v1.17.1.
 - **Only the red dot between "utctime" and "live" blinks**, with a smooth fade in and out to show LIVE. The text, globe, clock and orbit stay still. No blinking for visitors who turn on "reduce motion" on their device.
