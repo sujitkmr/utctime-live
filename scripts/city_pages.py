@@ -430,7 +430,9 @@ def main():
             rel.append((country_file[c["cc"]], f"Time zones in {the(c['country'])}"))
         rel.append(("world-time-converter.html", "Compare with up to 5 cities"))
         rel.append((f"sunrise-sunset.html?city={c['slug']}" if c["ll"] else "sunrise-sunset.html", f"Sunrise and sunset in {place}"))
-        body.append(links_card(f"More about time in {place}", rel[:16]))
+        if c["ll"]:
+            rel.append((f"weather.html?city={c['slug']}", f"Weather in {place}"))
+        body.append(links_card(f"More about time in {place}", rel[:17]))
         faqs = [
             (f"What time zone is {place} in?", zone_sentence(place, c["zone"], f)),
             (f"Does {place} use daylight saving time?", change_sentence(place, f)),

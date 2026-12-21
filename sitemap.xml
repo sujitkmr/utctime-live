@@ -21,6 +21,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://utctime.live/anniversary-countdown.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/auckland-to-bangkok.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
@@ -866,6 +871,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://utctime.live/birthday-countdown.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://utctime.live/cairo-to-auckland.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
@@ -1617,6 +1627,16 @@
   </url>
   <url>
     <loc>https://utctime.live/est-to-pst.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/event-countdown.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/exam-countdown.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
@@ -3852,6 +3872,16 @@
   </url>
   <url>
     <loc>https://utctime.live/moscow-to-vancouver.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/my-events.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/my-world-clock.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
@@ -7487,6 +7517,16 @@
   </url>
   <url>
     <loc>https://utctime.live/vancouver-to-toronto.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/weather.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://utctime.live/wedding-countdown.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>

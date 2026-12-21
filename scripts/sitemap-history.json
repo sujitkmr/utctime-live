@@ -1582,5 +1582,20 @@
    "time-in-zurich.html"
   ],
   "removed": []
+ },
+ {
+  "version": "1.21.0",
+  "date": "2026-12-21",
+  "added": [
+   "anniversary-countdown.html",
+   "birthday-countdown.html",
+   "event-countdown.html",
+   "exam-countdown.html",
+   "my-events.html",
+   "my-world-clock.html",
+   "weather.html",
+   "wedding-countdown.html"
+  ],
+  "removed": []
  }
 ]

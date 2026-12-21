@@ -1,6 +1,16 @@
 # Changelog
 
-## v1.20.0 (2026-12-21)
+## v1.21.0 (2026-12-21)
+
+- **New Weather page:** current weather, temperature, wind, humidity, pressure and rain, the next 24 hours and the coming days, for 157 cities or your own location, in °C or °F and in the city's local time. Free forecasts from MET Norway (CC BY 4.0, credited on the page), fetched by your browser with no API key and kept on your device for at least 30 minutes.
+- **New Birthday, Anniversary, Wedding, Exam and Event countdowns.** Birthdays show the age they'll turn and anniversaries which one it is, and both roll on every year by themselves. Wedding, exam and event countdowns can use a time and time zone.
+- **Add to Google Calendar** on every countdown (yearly for birthdays and anniversaries), plus a **.ics download** for Apple Calendar and Outlook, and **Share countdown** links that open the same countdown on any device.
+- **New My Events page:** all your saved countdowns, soonest first, with live countdowns, calendar, share and delete buttons. Saved only in your browser (up to 50).
+- **New My World Clock:** search and add up to 12 cities, reorder or remove them, 12/24-hour time, saved on your device, with a share link.
+- The footer now has all 10 categories, including **Weather** and **Personal Tools**. City pages link to their weather. The Privacy Policy covers the weather requests and the new saved items.
+- v1.20.0 is marked as the stable version.
+
+## v1.20.0 (2026-12-21) · stable
 
 - **New Sunrise and Sunset page:** sunrise, sunset, day length (and the change from the day before), solar noon, golden hour, blue hour, and civil, nautical and astronomical twilight, plus the next 7 days. Pick any of 157 cities or tap "Use my location" (it stays on your device).
 - **New Moonrise, Moonset and Moon Phase page:** moonrise and moonset, today's phase and how much is lit, the next new moon, first quarter, full moon and last quarter, and a moon phase calendar for the month.
