@@ -102,11 +102,51 @@ header {
     gap: 8px;
 }
 
-.logo-icon {
-    width: 26px;
-    height: 26px;
-    flex: none;
-    color: #38bdf8;
+/* site logo (scripts/layout.py logo()): only the red dot blinks */
+.site-logo {
+    position: relative;
+    display: block;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: #ffffff;
+    line-height: 0;
+}
+
+.site-logo img {
+    display: block;
+    width: auto;
+    height: 40px;
+}
+
+.logo-dot {
+    position: absolute;
+    left: calc(10px + (100% - 20px) * 0.75988);
+    top: calc(4px + (100% - 8px) * 0.59510);
+    width: calc((100% - 20px) * 0.02775);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fa0101;
+    animation: logo-live 1.6s ease-in-out infinite;
+    will-change: opacity;
+}
+
+@keyframes logo-live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.15; }
+}
+
+@media (max-width: 768px) {
+    .site-logo { padding: 3px 8px; border-radius: 8px; }
+    .site-logo img { height: 32px; }
+    .logo-dot {
+        left: calc(8px + (100% - 16px) * 0.75988);
+        top: calc(3px + (100% - 6px) * 0.59510);
+        width: calc((100% - 16px) * 0.02775);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-dot { animation: none; opacity: 1; }
 }
 
 nav a {
@@ -4344,8 +4384,11 @@ html[data-theme="light"] header {
 html[data-theme="light"] .logo {
     color: #0f172a;
 }
-html[data-theme="light"] .logo-icon {
-    color: #0369a1;
+html[data-theme="light"] .site-logo {
+    background: #ffffff;
+}
+html[data-theme="light"] .logo-dot {
+    background: #fa0101;
 }
 html[data-theme="light"] nav a {
     color: var(--text-secondary);
@@ -5430,6 +5473,9 @@ html[data-theme="light"] .wtc-map-legend .wtc-pin-pref i {
 }
 
 /* ---- hand-tuned light theme ---- */
+html[data-theme="light"] .site-logo {
+    background: transparent;
+}
 html[data-theme="light"] {
     --bg-primary: #f1f5f9;
     --bg-secondary: #ffffff;

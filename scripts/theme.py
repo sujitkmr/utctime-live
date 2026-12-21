@@ -101,6 +101,9 @@ def walk(text):
 
 MANUAL = f"""
 /* ---- hand-tuned light theme ---- */
+{L} .site-logo {{
+    background: transparent;
+}}
 {L} {{
     --bg-primary: #f1f5f9;
     --bg-secondary: #ffffff;

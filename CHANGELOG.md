@@ -1,6 +1,14 @@
 # Changelog
 
-## v1.17.1 (2026-12-21)
+## v1.18.0 (2026-12-21)
+
+- **New utctime.live logo in the header on every page** (globe clock with red orbit and "utctime.live" text), using sp's logo image as is. It replaces the small clock icon and "UTC Time" text from v1.17.1.
+- **Only the red dot between "utctime" and "live" blinks**, with a smooth fade in and out to show LIVE. The text, globe, clock and orbit stay still. No blinking for visitors who turn on "reduce motion" on their device.
+- The logo is one shared piece (`logo()` in `scripts/layout.py`), the same size on every page: 40 px tall on desktop and tablet, 32 px on phones.
+- In the dark theme the logo sits on a small white rounded panel so the black text stays readable. In the light theme it sits straight on the header.
+- v1.17.1 is marked as the stable version.
+
+## v1.17.1 (2026-12-21) · stable
 
 - **Clock logo in the header on every page.** The clock icon from the World Time Converter title now sits just before the "UTC Time" logo on all pages (home, tools, city pages and the rest).
 - Cyan in the dark theme and deep blue in the light theme, same as the converter icon. Tapping it goes to the home page, like the logo text.
