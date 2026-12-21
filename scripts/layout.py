@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.20.0"
+VERSION = "1.21.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -30,7 +30,7 @@ LASTMOD = "2026-12-21"  # sitemap date, bump with real content changes
 # Pages that are not tools (no WebApplication structured data)
 NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "city-times.html", "sitemap.html",
              "about.html", "terms.html", "international-date-line.html", "time-format-guide.html",
-             "countries-and-cities.html"}
+             "countries-and-cities.html", "my-events.html"}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -50,8 +50,7 @@ HEADER_LINKS = [
     ("unix-timestamp.html", "Unix Time"),
 ]
 
-# Footer: every page grouped by category (sp, v1.19.0). Empty categories are
-# left out until their pages exist (Weather and Personal Tools: v1.21.0).
+# Footer: every page grouped by category (sp, v1.19.0; all 10 categories from v1.21.0).
 FOOTER_GROUPS = [
     ("World Clock", [
         ("index.html", "UTC Clock and World Clock"),
@@ -93,6 +92,22 @@ FOOTER_GROUPS = [
         ("sunrise-sunset.html#day-length", "Day Length"),
         ("moonrise-moonset.html", "Moonrise and Moon Phase"),
     ]),
+    ("Weather", [
+        ("weather.html", "Weather Forecast"),
+        ("weather.html?city=india", "Weather in India"),
+        ("weather.html?city=london", "Weather in London"),
+        ("weather.html?city=new-york", "Weather in New York"),
+        ("weather.html?city=dubai", "Weather in Dubai"),
+    ]),
+    ("Personal Tools", [
+        ("my-world-clock.html", "My World Clock"),
+        ("my-events.html", "My Events"),
+        ("birthday-countdown.html", "Birthday Countdown"),
+        ("anniversary-countdown.html", "Anniversary Countdown"),
+        ("wedding-countdown.html", "Wedding Countdown"),
+        ("exam-countdown.html", "Exam Countdown"),
+        ("event-countdown.html", "Event Countdown"),
+    ]),
     ("Time Information", [
         ("time-zones-by-country.html", "Time Zones by Country"),
         ("time-zones-by-city.html", "Time Zones by City"),
@@ -127,7 +142,7 @@ FOOTER_GROUPS = [
 
 FOOTER_LINKS = [link for _, group in FOOTER_GROUPS for link in group]
 
-ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js", "cities.js", "meeting.js", "worldconv.js", "datecalc.js", "astro.js", "sunmoon.js"]
+ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js", "cities.js", "meeting.js", "worldconv.js", "datecalc.js", "astro.js", "sunmoon.js", "events.js", "personal.js", "weather.js", "citypage.js"]
 
 
 # Runs before the page draws so a saved light theme never flashes dark (v1.16.0)
