@@ -181,26 +181,69 @@ test("12 and 24 hour formats", { skip: skip() }, async () => {
     await ctx.close();
 });
 
-test("meeting planner: overlap, best slot, partial answer and tapping a slot", { skip: skip() }, async () => {
+test("meeting planner: overlap, best slot, partial answer and tapping Best Overlap", { skip: skip() }, async () => {
     const { ctx, page } = await open();
     await page.click("#btn24");
     // all 5: New York is outside 9-6 at any time that suits Singapore
-    assert.match(await page.textContent("#wtcMeetResult"), /works for 4 of 5 cities/);
-    assert.match(await page.textContent("#wtcMeetResult"), /Outside working hours: New York/);
+    assert.match(await page.textContent("#wtcBest"), /Best Overlap:\s*14:30 – 15:30 IST\s*Works for 4 of 5 locations/);
+    assert.match(await page.textContent("#wtcMeetResult"), /Outside working hours at the best time: New York/);
     for (const s of ["new-york", "dubai", "singapore"]) await page.click(`#wtcCards [data-slug="${s}"] .wc-x`);
-    const text = await page.textContent("#wtcMeetResult");
-    assert.match(text, /Best overlap: 14:30 – 18:00 IST/);
-    assert.match(text, /Best: 15:45 – 16:45 IST/);
-    await page.click(".wtc-slot >> nth=0");
-    const c = await cards(page);
+    assert.match(await page.textContent("#wtcMeetResult"), /Everyone is at work: 14:30 – 18:00 IST/);
+    assert.match(await page.textContent("#wtcBest"), /15:45 – 16:45 IST.*Works for 2 of 2 locations/);
+    assert.ok(await page.$eval("#wtcBest", b => b.classList.contains("wtc-good")));
+    await page.click("#wtcBest");
+    let c = await cards(page);
     assert.deepEqual(c.map(x => x.time), ["15:45", "10:15"]);
+    // other suggestions open under "More times"
+    await page.click(".wtc-more summary");
+    await page.click(".wtc-slot >> nth=1");
+    c = await cards(page);
+    assert.notEqual(c[0].time, "15:45");
     // shorter working day, longer meeting
     await page.selectOption("#wtcDuration", "120");
-    await page.selectOption("#wtcWorkEnd", "17");
-    assert.match(await page.textContent("#wtcMeetResult"), /Best overlap: 14:30 – 17:00 IST/);
+    await page.selectOption("#wtcWork", "9-17");
+    assert.match(await page.textContent("#wtcMeetResult"), /Everyone is at work: 14:30 – 17:00 IST/);
     // working-hours bar for everyone covers 14:30-17:00 of India's day
     const bar = await page.$eval(".wtc-strip-all i", i => [parseFloat(i.style.left), parseFloat(i.style.width)]);
     assert.ok(Math.abs(bar[0] - 14.5 / 24 * 100) < 0.1 && Math.abs(bar[1] - 2.5 / 24 * 100) < 0.1);
+    await ctx.close();
+});
+
+test("top search bar: type a city, pick it, and it's added everywhere", { skip: skip() }, async () => {
+    const { ctx, page } = await open();
+    await page.click("#btn24");
+    await page.click('#wtcChips [data-slug="london"] .wc-x');
+    await page.fill("#wtcTopSearch", "tok");
+    assert.equal(await page.isVisible("#wtcPicker"), true);
+    assert.equal(await page.$eval("#wtcPicker", p => p.parentElement.id), "wtcTopSlot", "results open under the top bar");
+    assert.equal(await page.isVisible("#wtcSearch"), false, "no second search box");
+    assert.equal(await page.$eval("#wtcResults .wtc-opt-btn", b => b.dataset.slug), "tokyo");
+    await page.keyboard.press("Enter");
+    const chips = await page.$$eval("#wtcChips .wtc-chip", l => l.map(x => x.dataset.slug));
+    assert.deepEqual(chips, ["india", "new-york", "dubai", "singapore", "tokyo"]);
+    assert.equal((await cards(page))[4].time, "15:00");
+    assert.equal(await page.inputValue("#wtcTopSearch"), "");
+    assert.equal(await page.isHidden("#wtcPicker"), true);
+    // full now: the top search explains the limit
+    await page.fill("#wtcTopSearch", "paris");
+    assert.match(await page.textContent("#wtcPickNote"), /up to 5 cities/);
+    assert.ok(await page.$eval('#wtcResults [data-slug="paris"]', b => b.disabled));
+    // chips: preferred has a star, no remove button
+    assert.equal(await page.$('#wtcChips [data-slug="india"] .wc-x'), null);
+    assert.ok(await page.$('#wtcChips [data-slug="india"] .wtc-star'));
+    await ctx.close();
+});
+
+test("world map shows a dot and the local time for every chosen city", { skip: skip() }, async () => {
+    const { ctx, page } = await open();
+    await page.click("#btn12");
+    const pins = await page.$$eval("#wtcMap .wtc-pin", l => l.map(p => ({ slug: p.dataset.slug, text: p.textContent, left: parseFloat(p.style.left), top: parseFloat(p.style.top) })));
+    assert.deepEqual(pins.map(p => p.slug), ["india", "new-york", "london", "dubai", "singapore"]);
+    assert.equal(pins[0].text, "India11:30 AM");
+    assert.equal(pins[2].text, "London6:00 AM");
+    const ny = pins[1], sg = pins[4];
+    assert.ok(ny.left < 30 && sg.left > 75 && sg.top > ny.top, "New York west and north of Singapore");
+    assert.ok(await page.$eval("#wtcMap", m => getComputedStyle(m).backgroundImage.includes("world-map.svg")));
     await ctx.close();
 });
 

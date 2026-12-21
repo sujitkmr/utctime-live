@@ -171,27 +171,43 @@
 
         <section class="tool-card wtc-top">
 
-            <h1 class="center">World Time Converter</h1>
-
-            <p class="lead center">Compare the time in up to 5 cities and find the best time to meet.</p>
+            <div class="wtc-hero">
+                <div class="wtc-title">
+                    <svg class="wtc-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 12v13l8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div>
+                        <h1>World Time <span>Converter</span></h1>
+                        <p class="lead">Compare time across cities. Plan across time zones.</p>
+                    </div>
+                </div>
+                <div class="wtc-hero-tools">
+                    <label class="wtc-date-field" for="wtcDate"><span class="sr-only">Date</span><input type="date" id="wtcDate"></label>
+                    <div class="wtc-topsearch" id="wtcTopSlot">
+                        <svg class="wtc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                        <input class="search-input" id="wtcTopSearch" type="search" placeholder="Search for a city…" aria-label="Search for a city to add" autocomplete="off" aria-controls="wtcPicker">
+                    </div>
+                </div>
+            </div>
 
             <div class="wtc-setup">
 
                 <div class="wtc-pref" id="wtcPrefSlot">
-                    <p class="wtc-label"><span aria-hidden="true">★</span> Your preferred location</p>
+                    <p class="wtc-label"><span class="wtc-gold" aria-hidden="true">★</span> Your Preferred Location <span class="wtc-info" title="Times and the meeting planner are shown for this city first. It can't be removed, only changed." aria-label="About preferred location" role="img">ⓘ</span></p>
                     <div class="wtc-pref-row">
                         <span class="wtc-flag wtc-flag-lg" id="wtcPrefFlag" aria-hidden="true"></span>
                         <div class="wtc-pref-text">
                             <strong id="wtcPrefName">Loading…</strong>
                             <small id="wtcPrefZone"></small>
                         </div>
-                        <button class="btn" id="wtcChange" type="button" aria-expanded="false" aria-controls="wtcPicker">Change</button>
+                        <button class="btn wtc-change" id="wtcChange" type="button" aria-expanded="false" aria-controls="wtcPicker">Change</button>
                     </div>
                 </div>
 
-                <div class="wtc-add" id="wtcAddSlot">
-                    <p class="wtc-label">Your cities <span class="wtc-count" id="wtcCount">1 of 5</span></p>
-                    <button class="btn primary" id="wtcAddBtn" type="button" aria-expanded="false" aria-controls="wtcPicker">+ Add City</button>
+                <div class="wtc-select" id="wtcAddSlot">
+                    <div class="wtc-select-head">
+                        <p class="wtc-label"><span aria-hidden="true">👥</span> Select Cities (Up to 5) <span class="wtc-count" id="wtcCount">1 of 5</span></p>
+                        <button class="btn primary wtc-addbtn" id="wtcAddBtn" type="button" aria-expanded="false" aria-controls="wtcPicker">+ Add City ▾</button>
+                    </div>
+                    <ul class="wtc-chips" id="wtcChips" aria-label="Selected cities"></ul>
                 </div>
 
                 <div class="wtc-picker" id="wtcPicker" role="dialog" aria-labelledby="wtcPickTitle" hidden>
@@ -213,7 +229,6 @@
                 <div class="wtc-slider-top">
                     <p class="wtc-slider-label" id="wtcSliderLabel"></p>
                     <div class="wtc-controls">
-                        <label class="wtc-date-field"><span class="sr-only">Date</span><input type="date" id="wtcDate"></label>
                         <div class="toggle wtc-format">
                             <button id="btn12" type="button">12 h</button>
                             <button id="btn24" class="active" type="button">24 h</button>
@@ -230,58 +245,60 @@
 
         <section class="tool-card wtc-meet">
 
-            <h2>Meeting Planner</h2>
-
-            <p class="muted">Find the best time for everyone above, on the date you picked.</p>
-
-            <div class="form-row">
+            <div class="wtc-meet-row">
+                <div class="wtc-meet-title">
+                    <span class="wtc-meet-ico" aria-hidden="true">📅</span>
+                    <div>
+                        <h2>Meeting Planner</h2>
+                        <p class="muted">Find the best time for your international meeting.</p>
+                    </div>
+                </div>
                 <div class="field">
-                    <label for="wtcDuration">Meeting length</label>
+                    <label for="wtcDuration">Meeting Duration</label>
                     <select id="wtcDuration">
                         <option value="30">30 min</option>
                         <option value="45">45 min</option>
-                        <option value="60" selected>1 hour</option>
-                        <option value="90">1 hour 30 min</option>
-                        <option value="120">2 hours</option>
+                        <option value="60" selected>60 min</option>
+                        <option value="90">90 min</option>
+                        <option value="120">120 min</option>
                     </select>
                 </div>
                 <div class="field">
-                    <label for="wtcWorkStart">Working hours from</label>
-                    <select id="wtcWorkStart">
-                        <option value="6">6 AM</option>
-                        <option value="7">7 AM</option>
-                        <option value="8">8 AM</option>
-                        <option value="9" selected>9 AM</option>
-                        <option value="10">10 AM</option>
-                        <option value="11">11 AM</option>
-                        <option value="12">12 PM</option>
+                    <label for="wtcWork">Working Hours (Optional)</label>
+                    <select id="wtcWork">
+                        <option value="7-16">7 AM – 4 PM</option>
+                        <option value="8-17">8 AM – 5 PM</option>
+                        <option value="9-17">9 AM – 5 PM</option>
+                        <option value="9-18" selected>9 AM – 6 PM</option>
+                        <option value="10-18">10 AM – 6 PM</option>
+                        <option value="10-19">10 AM – 7 PM</option>
+                        <option value="8-20">8 AM – 8 PM</option>
+                        <option value="7-22">7 AM – 10 PM (awake)</option>
                     </select>
                 </div>
-                <div class="field">
-                    <label for="wtcWorkEnd">to</label>
-                    <select id="wtcWorkEnd">
-                        <option value="14">2 PM</option>
-                        <option value="15">3 PM</option>
-                        <option value="16">4 PM</option>
-                        <option value="17">5 PM</option>
-                        <option value="18" selected>6 PM</option>
-                        <option value="19">7 PM</option>
-                        <option value="20">8 PM</option>
-                        <option value="21">9 PM</option>
-                        <option value="22">10 PM</option>
-                    </select>
-                </div>
+                <button type="button" class="wtc-best" id="wtcBest" aria-live="polite"></button>
+                <button class="btn wtc-copy" id="wtcCopy" type="button">⧉ Copy</button>
             </div>
 
-            <div class="wtc-meet-result" id="wtcMeetResult" aria-live="polite"></div>
+            <details class="wtc-more">
+                <summary>More times and working hours</summary>
+                <div class="wtc-meet-result" id="wtcMeetResult"></div>
+                <div class="wtc-strip" id="wtcStrip"></div>
+                <p class="muted wtc-strip-key">Green bars are each city's working hours, drawn on your preferred city's day (midnight to midnight). Blue is when everyone is at work.</p>
+            </details>
 
-            <div class="btn-row">
-                <button class="btn" id="wtcCopy" type="button" hidden>Copy best time</button>
+        </section>
+
+        <section class="tool-card wtc-mapcard">
+
+            <div class="wtc-map-head">
+                <h2><span aria-hidden="true">🌐</span> World Map</h2>
+                <a href="city-times.html">View All Cities →</a>
             </div>
 
-            <h3 class="wtc-strip-title">Working hours across the day</h3>
-            <div class="wtc-strip" id="wtcStrip"></div>
-            <p class="muted wtc-strip-key">Green bars are each city's working hours, drawn on your preferred city's day (midnight to midnight).</p>
+            <div class="wtc-map" id="wtcMap" role="img" aria-label="World map with your cities"></div>
+
+            <ul class="wtc-map-legend" id="wtcMapLegend" aria-hidden="true"></ul>
 
         </section>
 
@@ -295,10 +312,10 @@
             <h3>How to use it</h3>
 
             <ol>
-                <li>Check <strong>Your preferred location</strong>. Press <strong>Change</strong> to pick another one.</li>
-                <li>Press <strong>+ Add City</strong> and search by city, country or time zone (for example "Dubai", "Japan", "EST" or "+5:30"). Tap ☆ to make a city a favourite.</li>
-                <li>Drag the slider or pick a date to compare another time. Press <strong>Reset to Now</strong> to go back.</li>
-                <li>In the Meeting Planner, tap a suggested time to see it on the city cards, or press <strong>Copy best time</strong> for your invite.</li>
+                <li>Check <strong>Your Preferred Location</strong>. Press <strong>Change</strong> to pick another one.</li>
+                <li>Type in <strong>Search for a city</strong> at the top, or press <strong>+ Add City</strong>, and search by city, country or time zone (for example "Dubai", "Japan", "EST" or "+5:30"). Tap ☆ in the list to make a city a favourite.</li>
+                <li>Drag the slider, or pick a date at the top, to compare another time. Press <strong>Reset to Now</strong> to go back.</li>
+                <li>In the Meeting Planner, tap <strong>Best Overlap</strong> to see it on the city cards, or press <strong>Copy</strong> for your invite. Open <strong>More times</strong> for other choices.</li>
             </ol>
 
             <h3>Common questions</h3>

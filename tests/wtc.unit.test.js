@@ -85,6 +85,7 @@ test("search by city, country, time zone and offset", () => {
     assert.equal(names("dubai")[0], "dubai");
     assert.equal(names("Sao")[0], "sao-paulo");
     assert.ok(names("japan").includes("tokyo"));
+    assert.deepEqual(plain(names("ja").slice(0, 3)), ["jakarta", "jamaica", "osaka"], "name, then country");
     assert.ok(names("united kingdom").includes("london"));
     assert.ok(names("Asia/Singapore").includes("singapore"));
     assert.ok(names("IST").includes("india"));

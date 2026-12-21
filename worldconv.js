@@ -163,9 +163,10 @@ const UTL_WTC = (function () {
         const rank = c => {
             const n = norm(c.name);
             if (n.indexOf(q) === 0) return 0;
-            if (n.indexOf(q) !== -1) return 1;
-            if (norm(c.country).indexOf(q) === 0) return 2;
-            return 3;
+            if (norm(c.country).indexOf(q) === 0) return 1;
+            if ((" " + n).indexOf(" " + q) !== -1) return 2;
+            if (n.indexOf(q) !== -1) return 3;
+            return 4;
         };
         return hits.sort((a, b) => (rank(a) - rank(b)) || a.name.localeCompare(b.name));
     }
@@ -267,6 +268,7 @@ const UTL_WTC = (function () {
     const KEY = "utl.wtc";
     const DEFAULTS = ["india", "new-york", "london", "dubai", "singapore"];
     const esc = UTL.escapeHtml;
+    const pad2 = n => String(n).padStart(2, "0");
 
     let format = UTL.getFormat();
     let live = true;          // follow the current time until the visitor moves the slider or date
@@ -274,10 +276,11 @@ const UTL_WTC = (function () {
     let favs = [];            // favourite city slugs (shown first in the search list)
     let meet = { duration: 60, workStart: 9, workEnd: 18 };
     let refYmd = "", refMins = 0; // reference date + time in the preferred city
-    let pickerMode = "add";   // "add" or "preferred"
+    let pickerMode = "add";   // "add", "top" (search bar at the top) or "preferred"
     let lastPlan = null;
 
     const pref = () => cities[0];
+    const cityName = c => c.name.replace(/ \(.*\)$/, "");
 
     /* ---------- saving ---------- */
 
@@ -343,7 +346,28 @@ const UTL_WTC = (function () {
         return UTL.dtf({ timeZone: zone, weekday: "short", month: "short", day: "numeric" }).format(date);
     }
 
-    function cityName(c) { return c.name.replace(/ \(.*\)$/, ""); }
+    function removeBtn(c) {
+        const x = document.createElement("button");
+        x.type = "button";
+        x.className = "wc-x";
+        x.setAttribute("aria-label", "Remove " + c.name);
+        x.textContent = "×";
+        x.addEventListener("click", () => {
+            const r = W.removeCity(cities, c.slug);
+            if (r.ok) { cities = r.list; save(); render(); }
+        });
+        return x;
+    }
+
+    function star() {
+        const s = document.createElement("span");
+        s.className = "wtc-star";
+        s.title = "Your preferred location. Use Change to pick another.";
+        s.setAttribute("role", "img");
+        s.setAttribute("aria-label", "Preferred location");
+        s.textContent = "★";
+        return s;
+    }
 
     /* ---------- render ---------- */
 
@@ -354,10 +378,28 @@ const UTL_WTC = (function () {
         el("wtcPrefZone").textContent = zoneText(c.zone, when);
     }
 
+    function renderChips(when) {
+        const ul = el("wtcChips");
+        ul.innerHTML = "";
+        cities.forEach((c, i) => {
+            const li = document.createElement("li");
+            li.className = "wtc-chip" + (i === 0 ? " wtc-chip-pref" : "");
+            li.setAttribute("data-slug", c.slug);
+            li.innerHTML = "<span class=\"wtc-flag\" aria-hidden=\"true\">" + W.flag(c.cc) + "</span>" +
+                "<span class=\"wtc-chip-text\"><b>" + esc(cityName(c)) + "</b><small>" + esc(W.abbr(c.zone, when)) + "</small></span>";
+            li.appendChild(i === 0 ? star() : removeBtn(c));
+            ul.appendChild(li);
+        });
+        el("wtcCount").textContent = cities.length + " of " + W.MAX;
+        const full = cities.length >= W.MAX;
+        // still opens when full: the list then explains the 5-city limit
+        el("wtcAddBtn").classList.toggle("wtc-full", full);
+        el("wtcAddBtn").title = full ? "5 cities is the limit. Remove one to add another." : "";
+    }
+
     function renderCards(when) {
         const list = el("wtcCards");
         const prefParts = W.parts(when, pref().zone);
-        const prefOff = UTL.offsetMinutes(pref().zone, when);
         list.innerHTML = "";
         cities.forEach((c, i) => {
             const p = W.parts(when, c.zone);
@@ -367,40 +409,17 @@ const UTL_WTC = (function () {
             const card = document.createElement("article");
             card.className = "wc-card wtc-card" + (i === 0 ? " wtc-card-pref" : "") + (night ? " wc-night" : "");
             card.setAttribute("data-slug", c.slug);
+            card.title = c.name + ", " + c.country + " (" + c.zone + ")";
             card.innerHTML =
                 "<div class=\"wtc-card-head\"><span class=\"wtc-flag\" aria-hidden=\"true\">" + W.flag(c.cc) + "</span>" +
-                "<div class=\"wc-name\">" + esc(c.name) + "<small>" + esc(c.country) + "</small></div></div>" +
-                "<span class=\"wtc-abbr\">" + esc(W.abbr(c.zone, when)) + "</span>" +
+                "<div class=\"wc-name\">" + esc(cityName(c)) +
+                "<small><span class=\"wtc-abbr\">" + esc(W.abbr(c.zone, when)) + "</span> <span class=\"wtc-off\">" + W.offsetLabel(off) + "</span></small></div></div>" +
                 "<div class=\"wc-time wtc-time\">" + fmt(p) + "</div>" +
                 "<div class=\"wc-meta wtc-date\">" + niceDate(when, c.zone) +
-                (shift ? " <b class=\"wtc-shift\">" + (shift > 0 ? "+1 day" : "−1 day") + "</b>" : "") + "</div>" +
-                "<div class=\"wc-meta\">" + W.offsetLabel(off) + (i === 0 ? " · your city" : " · " + UTL_CITIES.diffLabel(off - prefOff) + " vs " + esc(cityName(pref()))) + "</div>";
-            if (i === 0) {
-                const star = document.createElement("span");
-                star.className = "wtc-star";
-                star.title = "Your preferred location. Use Change to pick another.";
-                star.setAttribute("aria-label", "Preferred location");
-                star.textContent = "★";
-                card.appendChild(star);
-            } else {
-                const x = document.createElement("button");
-                x.type = "button";
-                x.className = "wc-x";
-                x.setAttribute("aria-label", "Remove " + c.name);
-                x.textContent = "×";
-                x.addEventListener("click", () => {
-                    const r = W.removeCity(cities, c.slug);
-                    if (r.ok) { cities = r.list; save(); render(); }
-                });
-                card.appendChild(x);
-            }
+                (shift ? " <b class=\"wtc-shift\">" + (shift > 0 ? "+1 day" : "−1 day") + "</b>" : "") + "</div>";
+            card.appendChild(i === 0 ? star() : removeBtn(c));
             list.appendChild(card);
         });
-        el("wtcCount").textContent = cities.length + " of " + W.MAX;
-        const full = cities.length >= W.MAX;
-        // still opens when full: the list then explains the 5-city limit
-        el("wtcAddBtn").classList.toggle("wtc-full", full);
-        el("wtcAddBtn").title = full ? "5 cities is the limit. Remove one to add another." : "";
     }
 
     function renderSlider(when) {
@@ -429,36 +448,50 @@ const UTL_WTC = (function () {
         el("wtcDst").textContent = notes.length ? "Clocks change on this date in " + notes.join(", ") + ". Times above already include it." : "";
     }
 
-    const pad2 = n => String(n).padStart(2, "0");
+    function showSlot(s) {
+        const p = W.parts(s.start, pref().zone);
+        live = false; refYmd = p.ymd; refMins = p.mins;
+        render();
+    }
 
     function renderMeeting() {
-        const box = el("wtcMeetResult");
         if (!refYmd) return;
-        const plan = W.planMeeting({ cities, ymd: refYmd, duration: meet.duration, workStart: meet.workStart, workEnd: meet.workEnd });
-        lastPlan = plan;
+        const best = el("wtcBest"), box = el("wtcMeetResult");
         const z = pref().zone;
         const span = s => fmt(W.parts(s.start, z)) + " – " + fmt(W.parts(s.end, z));
-        let html = "";
         if (cities.length < 2) {
-            html = "<p class=\"wtc-meet-head\">Add at least one more city to plan a meeting.</p>";
-            box.className = "wtc-meet-result";
-            box.innerHTML = html;
-            el("wtcCopy").hidden = true;
+            lastPlan = null;
+            best.className = "wtc-best";
+            best.disabled = true;
+            best.innerHTML = "<span class=\"wtc-best-title\">Add a city</span><small>to plan a meeting</small>";
+            box.innerHTML = "";
             el("wtcStrip").innerHTML = "";
+            el("wtcCopy").disabled = true;
             return;
         }
-        if (plan.full) {
-            box.className = "wtc-meet-result wtc-good";
-            html += "<p class=\"wtc-meet-head\">✓ Best overlap: " + plan.windows.map(w => esc(span(w))).join(", ") + " " + esc(W.abbr(z, plan.best[0].start)) + "</p>";
-            html += "<p class=\"muted\">Works for all " + cities.length + " cities on " + esc(shortDate(plan.best[0].start, z)) + " (" + esc(cityName(pref())) + " date).</p>";
-        } else if (plan.max > 0) {
-            box.className = "wtc-meet-result wtc-partial";
-            const who = cities.filter((_, i) => !plan.best[0].fits[i]).map(cityName);
-            html += "<p class=\"wtc-meet-head\">No time fits everyone's working hours. Best: works for " + plan.max + " of " + cities.length + " cities.</p>";
-            html += "<p class=\"muted\">Outside working hours: " + esc(who.join(", ")) + ". Try longer working hours or a shorter meeting.</p>";
+        const plan = W.planMeeting({ cities, ymd: refYmd, duration: meet.duration, workStart: meet.workStart, workEnd: meet.workEnd });
+        lastPlan = plan;
+        const top = plan.best[0];
+        best.disabled = !top;
+        el("wtcCopy").disabled = !top;
+        if (top) {
+            best.className = "wtc-best" + (plan.full ? " wtc-good" : " wtc-partial");
+            best.innerHTML = "<span class=\"wtc-best-ico\" aria-hidden=\"true\">" + (plan.full ? "✓" : "!") + "</span><span>" +
+                "<span class=\"wtc-best-title\">Best Overlap:</span>" +
+                "<strong class=\"wtc-best-time\">" + esc(span(top)) + " " + esc(W.abbr(z, top.start)) + "</strong>" +
+                "<small>" + (plan.full ? "✓ " : "") + "Works for " + plan.max + " of " + cities.length + " locations</small></span>";
+            best.title = "Show this time on the city cards";
         } else {
-            box.className = "wtc-meet-result wtc-partial";
-            html += "<p class=\"wtc-meet-head\">No city has a " + meet.duration + " minute gap in these working hours.</p>";
+            best.className = "wtc-best wtc-partial";
+            best.innerHTML = "<span class=\"wtc-best-ico\" aria-hidden=\"true\">!</span><span><span class=\"wtc-best-title\">No overlap</span>" +
+                "<small>No " + meet.duration + " min gap inside these working hours</small></span>";
+        }
+        let html = "";
+        if (plan.full) {
+            html += "<p class=\"wtc-meet-head\">Everyone is at work: " + plan.windows.map(w => esc(span(w))).join(", ") + " " + esc(W.abbr(z, top.start)) + "</p>";
+        } else if (top) {
+            const who = cities.filter((_, i) => !top.fits[i]).map(cityName);
+            html += "<p class=\"wtc-meet-head\">No time fits everyone. Outside working hours at the best time: " + esc(who.join(", ")) + ".</p>";
         }
         if (plan.best.length) {
             html += "<ul class=\"wtc-suggest\">";
@@ -474,12 +507,8 @@ const UTL_WTC = (function () {
             html += "</ul>";
         }
         box.innerHTML = html;
-        el("wtcCopy").hidden = !plan.best.length;
         box.querySelectorAll(".wtc-slot").forEach(b => b.addEventListener("click", () => {
-            const s = plan.best[+b.getAttribute("data-k")];
-            const p = W.parts(s.start, z);
-            live = false; refYmd = p.ymd; refMins = p.mins;
-            render();
+            showSlot(plan.best[+b.getAttribute("data-k")]);
             el("wtcCards").scrollIntoView({ behavior: "smooth", block: "nearest" });
         }));
         renderStrip(plan);
@@ -487,11 +516,11 @@ const UTL_WTC = (function () {
 
     /* One row per city across the preferred city's day: green = working hours */
     function renderStrip(plan) {
-        const z = pref().zone;
-        const b = W.dayBounds(refYmd, z);
+        const b = W.dayBounds(refYmd, pref().zone);
         const total = b.end - b.start;
+        const bar = (from, to) => "<i style=\"left:" + ((from - b.start) / total * 100).toFixed(2) + "%;width:" + ((to - from) / total * 100).toFixed(2) + "%\"></i>";
         let html = "";
-        cities.forEach((c, i) => {
+        cities.forEach(c => {
             html += "<div class=\"wtc-strip-row\"><span class=\"wtc-strip-name\">" + W.flag(c.cc) + " " + esc(cityName(c)) + "</span><div class=\"wtc-strip-bar\">";
             let runStart = null;
             plan.slots.forEach((s, k) => {
@@ -500,43 +529,65 @@ const UTL_WTC = (function () {
                 const last = k === plan.slots.length - 1;
                 if (inWork && runStart === null) runStart = s.start;
                 if (runStart !== null && (!inWork || last)) {
-                    const endT = inWork && last ? b.end : s.start;
-                    html += "<i style=\"left:" + ((runStart - b.start) / total * 100).toFixed(2) + "%;width:" + ((endT - runStart) / total * 100).toFixed(2) + "%\"></i>";
+                    html += bar(runStart, inWork && last ? b.end : s.start);
                     runStart = null;
                 }
             });
             html += "</div></div>";
         });
         html += "<div class=\"wtc-strip-row wtc-strip-all\"><span class=\"wtc-strip-name\">Everyone</span><div class=\"wtc-strip-bar\">";
-        plan.windows.forEach(w => {
-            html += "<i style=\"left:" + ((w.start - b.start) / total * 100).toFixed(2) + "%;width:" + ((Math.min(w.end, b.end) - w.start) / total * 100).toFixed(2) + "%\"></i>";
-        });
+        plan.windows.forEach(w => { html += bar(w.start, Math.min(w.end, b.end)); });
         html += "</div></div>";
         el("wtcStrip").innerHTML = html;
+    }
+
+    /* Dots on the world map (equirectangular, latitudes 84 N to 58 S like world-map.svg) */
+    function renderMap(when) {
+        const map = el("wtcMap");
+        map.innerHTML = "";
+        cities.forEach((c, i) => {
+            if (!c.ll) return;
+            const x = (c.ll[1] + 180) / 360 * 100, y = (84 - c.ll[0]) / 142 * 100;
+            const m = document.createElement("div");
+            m.className = "wtc-pin" + (i === 0 ? " wtc-pin-pref" : "") + (x > 78 ? " wtc-pin-left" : "") + (i % 2 ? " wtc-pin-low" : "");
+            m.style.left = x.toFixed(2) + "%";
+            m.style.top = y.toFixed(2) + "%";
+            m.setAttribute("data-slug", c.slug);
+            m.innerHTML = "<i></i><span><b>" + esc(cityName(c)) + "</b>" + fmt(W.parts(when, c.zone)) + "</span>";
+            map.appendChild(m);
+        });
+        el("wtcMapLegend").innerHTML = cities.map((c, i) => "<li" + (i === 0 ? " class=\"wtc-pin-pref\"" : "") + "><i></i>" + W.flag(c.cc) + " " + esc(cityName(c)) + " <b>" + fmt(W.parts(when, c.zone)) + "</b></li>").join("");
+        map.setAttribute("aria-label", "World map: " + cities.map(c => cityName(c) + " " + fmt(W.parts(when, c.zone))).join(", "));
     }
 
     function render() {
         const when = refInstant();
         renderPreferred(when);
+        renderChips(when);
         renderCards(when);
         renderSlider(when);
         renderMeeting();
+        renderMap(when);
     }
 
-    /* ---------- city picker (Add City / Change preferred) ---------- */
+    /* ---------- city picker (top search, Add City, Change preferred) ---------- */
 
-    function openPicker(mode, anchorBtn) {
+    const pickerOpen = () => el("wtcPicker").classList.contains("open");
+
+    function openPicker(mode) {
         pickerMode = mode;
         const panel = el("wtcPicker");
-        const slot = mode === "add" ? el("wtcAddSlot") : el("wtcPrefSlot");
-        slot.appendChild(panel);
+        const slot = { add: "wtcAddSlot", top: "wtcTopSlot", preferred: "wtcPrefSlot" }[mode];
+        el(slot).appendChild(panel);
         panel.classList.add("open");
+        panel.setAttribute("data-mode", mode);
         panel.hidden = false;
-        el("wtcPickTitle").textContent = mode === "add" ? "Add a city" : "Choose your preferred location";
-        el("wtcSearch").value = "";
+        el("wtcPickTitle").textContent = mode === "preferred" ? "Choose your preferred location" : "Add a city";
+        if (mode !== "top") el("wtcSearch").value = "";
         renderPicker();
-        el("wtcSearch").focus();
-        (anchorBtn || {}).setAttribute && anchorBtn.setAttribute("aria-expanded", "true");
+        (mode === "top" ? el("wtcTopSearch") : el("wtcSearch")).focus();
+        el("wtcAddBtn").setAttribute("aria-expanded", mode === "add" ? "true" : "false");
+        el("wtcChange").setAttribute("aria-expanded", mode === "preferred" ? "true" : "false");
     }
 
     function closePicker() {
@@ -548,14 +599,15 @@ const UTL_WTC = (function () {
     }
 
     function renderPicker() {
-        const q = el("wtcSearch").value;
+        const q = pickerMode === "top" ? el("wtcTopSearch").value : el("wtcSearch").value;
         const now = new Date();
         let found = W.search(q, UTL_CITIES.cities, now);
         if (!q.trim() && favs.length) {
             const f = favs.map(s => UTL_CITIES.get(s)).filter(Boolean);
             found = f.concat(found.filter(c => !favs.includes(c.slug)));
         }
-        const full = pickerMode === "add" && cities.length >= W.MAX;
+        const adding = pickerMode !== "preferred";
+        const full = adding && cities.length >= W.MAX;
         el("wtcPickNote").textContent = full
             ? "You can compare up to " + W.MAX + " cities. Remove one to add another."
             : (pickerMode === "preferred" ? "Your preferred city is kept until you pick a new one here." : "");
@@ -570,25 +622,25 @@ const UTL_WTC = (function () {
             li.className = "wtc-opt";
             const added = cities.some(x => x.slug === c.slug);
             const isPref = pref().slug === c.slug;
-            const disabled = pickerMode === "add" ? (added || full) : isPref;
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "wtc-opt-btn";
             btn.setAttribute("data-slug", c.slug);
-            btn.disabled = disabled;
+            btn.disabled = adding ? (added || full) : isPref;
             btn.innerHTML = "<span class=\"wtc-flag\" aria-hidden=\"true\">" + W.flag(c.cc) + "</span>" +
                 "<span class=\"wtc-opt-text\"><b>" + esc(c.name) + "</b><small>" + esc(c.country) + " · " +
                 esc(zoneText(c.zone, now)) + " · " + esc(c.zone) + "</small></span>" +
                 (isPref ? "<span class=\"wtc-tag\">Preferred</span>" : (added ? "<span class=\"wtc-tag\">Added</span>" : ""));
             btn.addEventListener("click", () => choose(c));
+            const on = favs.includes(c.slug);
             const fav = document.createElement("button");
             fav.type = "button";
-            fav.className = "wtc-fav" + (favs.includes(c.slug) ? " on" : "");
-            fav.setAttribute("aria-pressed", favs.includes(c.slug) ? "true" : "false");
-            fav.setAttribute("aria-label", (favs.includes(c.slug) ? "Remove " : "Add ") + c.name + (favs.includes(c.slug) ? " from favourites" : " to favourites"));
-            fav.textContent = favs.includes(c.slug) ? "★" : "☆";
+            fav.className = "wtc-fav" + (on ? " on" : "");
+            fav.setAttribute("aria-pressed", on ? "true" : "false");
+            fav.setAttribute("aria-label", on ? "Remove " + c.name + " from favourites" : "Add " + c.name + " to favourites");
+            fav.textContent = on ? "★" : "☆";
             fav.addEventListener("click", () => {
-                favs = favs.includes(c.slug) ? favs.filter(s => s !== c.slug) : favs.concat([c.slug]);
+                favs = on ? favs.filter(s => s !== c.slug) : favs.concat([c.slug]);
                 save();
                 renderPicker();
             });
@@ -601,16 +653,17 @@ const UTL_WTC = (function () {
     }
 
     function choose(c) {
-        if (pickerMode === "add") {
-            const r = W.addCity(cities, c);
-            if (!r.ok) return;
-            cities = r.list;
-        } else {
+        if (pickerMode === "preferred") {
             const wasLive = live;
             const keep = refInstant();
             cities = W.setPreferred(cities, c);
             // keep the same moment; only the city it's shown in changes
             if (!wasLive) { const p = W.parts(keep, c.zone); refYmd = p.ymd; refMins = p.mins; }
+        } else {
+            const r = W.addCity(cities, c);
+            if (!r.ok) return;
+            cities = r.list;
+            el("wtcTopSearch").value = "";
         }
         save();
         closePicker();
@@ -649,50 +702,63 @@ const UTL_WTC = (function () {
     });
     el("wtcNow").addEventListener("click", () => { live = true; setNow(); render(); });
 
-    el("wtcAddBtn").addEventListener("click", e => {
-        if (el("wtcPicker").classList.contains("open") && pickerMode === "add") return closePicker();
-        openPicker("add", e.currentTarget);
+    el("wtcAddBtn").addEventListener("click", () => {
+        if (pickerOpen() && pickerMode === "add") return closePicker();
+        openPicker("add");
     });
-    el("wtcChange").addEventListener("click", e => {
-        if (el("wtcPicker").classList.contains("open") && pickerMode === "preferred") return closePicker();
-        openPicker("preferred", e.currentTarget);
+    el("wtcChange").addEventListener("click", () => {
+        if (pickerOpen() && pickerMode === "preferred") return closePicker();
+        openPicker("preferred");
     });
+    const top = el("wtcTopSearch");
+    top.addEventListener("focus", () => { if (!pickerOpen() || pickerMode !== "top") openPicker("top"); });
+    top.addEventListener("input", () => { if (!pickerOpen() || pickerMode !== "top") openPicker("top"); else renderPicker(); });
     el("wtcPickClose").addEventListener("click", closePicker);
     el("wtcSearch").addEventListener("input", renderPicker);
-    el("wtcPicker").addEventListener("keydown", e => {
-        if (e.key === "Escape") { closePicker(); (pickerMode === "add" ? el("wtcAddBtn") : el("wtcChange")).focus(); return; }
+
+    function firstOption() { return el("wtcResults").querySelector(".wtc-opt-btn:not(:disabled)"); }
+    [el("wtcSearch"), top].forEach(inp => inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") { const f = firstOption(); if (f) { e.preventDefault(); f.click(); } }
+    }));
+    app.addEventListener("keydown", e => {
+        if (!pickerOpen()) return;
+        const inPicker = el("wtcPicker").contains(e.target) || e.target === top;
+        if (!inPicker) return;
+        if (e.key === "Escape") {
+            closePicker();
+            ({ add: el("wtcAddBtn"), preferred: el("wtcChange"), top })[pickerMode].focus();
+            return;
+        }
         if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
         const opts = [...el("wtcResults").querySelectorAll(".wtc-opt-btn:not(:disabled)")];
         if (!opts.length) return;
         e.preventDefault();
         const i = opts.indexOf(document.activeElement);
         const next = e.key === "ArrowDown" ? (i < 0 ? 0 : Math.min(i + 1, opts.length - 1)) : (i <= 0 ? -1 : i - 1);
-        if (next < 0) el("wtcSearch").focus(); else opts[next].focus();
-    });
-    el("wtcSearch").addEventListener("keydown", e => {
-        if (e.key !== "Enter") return;
-        const first = el("wtcResults").querySelector(".wtc-opt-btn:not(:disabled)");
-        if (first) first.click();
+        if (next < 0) (pickerMode === "top" ? top : el("wtcSearch")).focus(); else opts[next].focus();
     });
     document.addEventListener("click", e => {
         const panel = el("wtcPicker");
-        if (!panel.classList.contains("open")) return;
-        if (panel.contains(e.target) || el("wtcAddBtn").contains(e.target) || el("wtcChange").contains(e.target)) return;
+        if (!pickerOpen()) return;
+        if (panel.contains(e.target) || e.target === top || el("wtcAddBtn").contains(e.target) || el("wtcChange").contains(e.target)) return;
         if (!document.body.contains(e.target)) return; // clicked node was re-rendered away
         closePicker();
     });
 
     el("wtcDuration").value = String(meet.duration);
-    el("wtcWorkStart").value = String(meet.workStart);
-    el("wtcWorkEnd").value = String(meet.workEnd);
+    const workSel = el("wtcWork");
+    workSel.value = meet.workStart + "-" + meet.workEnd;
+    if (workSel.value !== meet.workStart + "-" + meet.workEnd) { workSel.value = "9-18"; meet.workStart = 9; meet.workEnd = 18; }
     el("wtcDuration").addEventListener("change", e => { meet.duration = +e.target.value; save(); renderMeeting(); });
-    ["wtcWorkStart", "wtcWorkEnd"].forEach(id => el(id).addEventListener("change", () => {
-        let a = +el("wtcWorkStart").value, b = +el("wtcWorkEnd").value;
-        if (b <= a) { b = Math.min(24, a + 1); el("wtcWorkEnd").value = String(b); }
+    workSel.addEventListener("change", () => {
+        const [a, b] = workSel.value.split("-").map(Number);
         meet.workStart = a; meet.workEnd = b;
         save();
         renderMeeting();
-    }));
+    });
+    el("wtcBest").addEventListener("click", () => {
+        if (lastPlan && lastPlan.best.length) showSlot(lastPlan.best[0]);
+    });
 
     el("wtcCopy").addEventListener("click", e => {
         if (!lastPlan || !lastPlan.best.length) return;
