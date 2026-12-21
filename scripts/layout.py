@@ -21,14 +21,15 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.18.3"
+VERSION = "1.19.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
 LASTMOD = "2026-12-21"  # sitemap date, bump with real content changes
 
 # Pages that are not tools (no WebApplication structured data)
-NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "city-times.html", "sitemap.html"}
+NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "city-times.html", "sitemap.html",
+             "about.html", "terms.html", "international-date-line.html", "time-format-guide.html"}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -48,30 +49,72 @@ HEADER_LINKS = [
     ("unix-timestamp.html", "Unix Time"),
 ]
 
-FOOTER_LINKS = [
-    ("work-hours.html", "Work Hours Tracker"),
-    ("current-time.html", "Current Time Now"),
-    ("time-zone.html", "Current Time Zone"),
-    ("time-zones.html", "Time Zones"),
-    ("this-day-in-history.html", "This Day in History"),
-    ("countdown.html", "Countdown"),
-    ("timer.html", "Timer"),
-    ("calendar.html", "Calendar"),
-    ("utc-to-ist.html", "UTC to IST"),
-    ("ist-to-utc.html", "IST to UTC"),
-    ("utc-to-est.html", "UTC to EST"),
-    ("gmt-vs-utc.html", "GMT vs UTC"),
-    ("city-times.html", "City to City Time"),
-    ("meeting-planner.html", "Meeting Planner"),
-    ("world-time-converter.html", "World Time Converter"),
-    ("unix-timestamp.html", "Unix Timestamp Converter"),
-    ("privacy.html", "Privacy Policy"),
-    ("faq.html", "FAQ"),
-    ("how-to-use.html", "How to Use UTC Time Live"),
-    ("sitemap.html", "Site Map"),
+# Footer: every page grouped by category (sp, v1.19.0). Empty categories are
+# left out until their pages exist (Sun & Moon v1.20.0, Weather v1.21.0).
+FOOTER_GROUPS = [
+    ("World Clock", [
+        ("index.html", "UTC Clock and World Clock"),
+        ("current-time.html", "Current Time Now"),
+        ("world-time-converter.html", "World Time Converter"),
+        ("time-zone.html", "My Time Zone"),
+    ]),
+    ("Time Zone Tools", [
+        ("time-zones.html", "Time Zone Converter"),
+        ("meeting-planner.html", "Meeting Planner"),
+        ("city-times.html", "City to City Time"),
+        ("world-time-differences.html", "Time Difference Chart"),
+        ("daylight-saving-time.html", "Daylight Saving Time"),
+        ("utc-to-ist.html", "UTC to IST"),
+        ("ist-to-utc.html", "IST to UTC"),
+        ("utc-to-est.html", "UTC to EST"),
+        ("unix-timestamp.html", "Unix Timestamp Converter"),
+    ]),
+    ("Calendar", [
+        ("calendar.html", "Monthly Calendar"),
+        ("year-calendar.html", "Yearly Calendar"),
+        ("public-holidays.html", "Public Holidays"),
+        ("weekday-finder.html", "Date and Weekday Finder"),
+        ("date-calculator.html", "Date Calculator"),
+        ("this-day-in-history.html", "This Day in History"),
+    ]),
+    ("Timers & Calculators", [
+        ("timer.html", "Timer and Stopwatch"),
+        ("countdown.html", "Countdown"),
+        ("new-year-countdown.html", "World New Year Countdown"),
+        ("date-difference.html", "Date Difference"),
+        ("age-calculator.html", "Age Calculator"),
+        ("working-days.html", "Working Days Calculator"),
+        ("work-hours.html", "Work Hours Tracker"),
+    ]),
+    ("Time Information", [
+        ("time-zones-by-country.html", "Time Zones by Country"),
+        ("time-zones-by-city.html", "Time Zones by City"),
+        ("gmt-vs-utc.html", "UTC and GMT Explained"),
+        ("international-date-line.html", "International Date Line"),
+        ("time-format-guide.html", "Time Format Guide"),
+        ("faq.html", "FAQ"),
+    ]),
+    ("Popular Countries & Cities", [
+        ("india-to-new-york.html", "India to New York"),
+        ("london-to-new-york.html", "London to New York"),
+        ("india-to-london.html", "India to London"),
+        ("dubai-to-india.html", "Dubai to India"),
+        ("ist-to-pst.html", "IST to PST"),
+        ("ist-to-est.html", "IST to EST"),
+        ("sydney-to-london.html", "Sydney to London"),
+    ]),
+    ("About", [
+        ("about.html", "About"),
+        ("how-to-use.html", "How to Use"),
+        ("privacy.html", "Privacy Policy"),
+        ("terms.html", "Terms of Use"),
+        ("sitemap.html", "Site Map"),
+    ]),
 ]
 
-ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js", "cities.js", "meeting.js", "worldconv.js"]
+FOOTER_LINKS = [link for _, group in FOOTER_GROUPS for link in group]
+
+ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js", "cities.js", "meeting.js", "worldconv.js", "datecalc.js"]
 
 
 # Runs before the page draws so a saved light theme never flashes dark (v1.16.0)
@@ -132,11 +175,22 @@ def header(current):
 </header>"""
 
 
+def footer_groups(current):
+    cols = []
+    for title, items in FOOTER_GROUPS:
+        cols.append(
+            f'        <div class="footer-col">\n            <p class="footer-head">{html.escape(title)}</p>\n'
+            + links(items, current).replace("        <a", "            <a")
+            + "\n        </div>"
+        )
+    return "\n".join(cols)
+
+
 def footer(current):
     return f"""<footer>
 
-    <nav class="footer-links" aria-label="Site pages">
-{links(FOOTER_LINKS, current)}
+    <nav class="footer-links footer-groups" aria-label="Site pages">
+{footer_groups(current)}
     </nav>
 
     <div class="footer-meta">
@@ -350,7 +404,7 @@ def link_list(names, titles):
 
 
 def page_group(name):
-    if name in ("faq.html", "how-to-use.html", "privacy.html", "sitemap.html"):
+    if name in ("faq.html", "how-to-use.html", "privacy.html", "sitemap.html", "about.html", "terms.html"):
         return "info"
     m = re.match(r"^([a-z]+(?:-[a-z]+)*)-to-([a-z]+(?:-[a-z]+)*)\.html$", name)
     if name == "gmt-vs-utc.html" or (m and len(m.group(1)) <= 4 and len(m.group(2)) <= 4 and "-" not in m.group(1) + m.group(2)):

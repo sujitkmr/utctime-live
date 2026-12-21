@@ -1,6 +1,17 @@
 # Changelog
 
-## v1.18.3 (2026-12-21)
+## v1.19.0 (2026-12-21)
+
+- **Organised footer on every page**, in categories: World Clock, Time Zone Tools, Calendar, Timers & Calculators, Time Information, Popular Countries & Cities, and About. Sun & Moon, Weather and Personal Tools join when their pages ship (v1.20.0 and v1.21.0).
+- **Fixed a broken link:** the footer's "How to Use" link went to a page that didn't exist. There is now a real How to Use page that explains every tool.
+- **New calendar tools:** Yearly Calendar (all 12 months, printable, with holidays), Public Holidays for 51 countries (2025 to 2030), Date and Weekday Finder (incl. "2nd Sunday of May" and Friday the 13th) and Date Calculator (add or subtract days, weeks, months, years or working days).
+- **New calculators:** Date Difference, Age Calculator (with next birthday) and Working Days Calculator (skips weekends and your country's holidays, Fri–Sat weekends too).
+- **New World New Year Countdown:** your own countdown plus every time zone from Kiribati to Baker Island.
+- **New time information pages:** Time Zones by Country (all IANA zones), Time Zones by City, World Time Differences chart, Daylight Saving Time (live status and next clock change), International Date Line and Time Format Guide.
+- **New About and Terms of Use pages.** All new pages are in the sitemap with their own titles, descriptions, canonical links and structured data.
+- v1.18.3 is marked as the stable version.
+
+## v1.18.3 (2026-12-21) · stable
 
 - **World Time Converter page:** removed the clock icon in front of the "World Time Converter" heading. The heading now starts on its own.
 - v1.18.2 is marked as the stable version.
