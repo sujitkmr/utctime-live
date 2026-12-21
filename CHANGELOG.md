@@ -1,6 +1,12 @@
 # Changelog
 
-## v1.18.1 (2026-12-21)
+## v1.18.2 (2026-12-21)
+
+- **Logo built from code, no image and no white box.** "utctime.live" is now real text in the header, sitting straight on it, so it stays sharp at any size.
+- Dark theme: the text is white so it can be read on the dark header. Light theme: the text stays black. The red dot still blinks in both.
+- v1.18.1 is marked as the stable version.
+
+## v1.18.1 (2026-12-21) · stable
 
 - **Logo is now text only**: the globe, clock and orbit picture is removed, so the header shows just "utctime.live" in black, taken from the same logo.
 - The red dot between "utctime" and "live" still blinks (and stays still for visitors who turn on "reduce motion"). It still sits on a small white panel in the dark theme.
