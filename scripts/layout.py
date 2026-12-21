@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.17.0"
+VERSION = "1.17.1"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -96,7 +96,7 @@ def links(items, current, badges=False):
 def header(current):
     return f"""<header>
 
-    <a class="logo" href="index.html">UTC Time</a>
+    <a class="logo" href="index.html" aria-label="UTC Time home"><svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 12v13l8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-text">UTC Time</span></a>
 
     <button
         class="theme-toggle"

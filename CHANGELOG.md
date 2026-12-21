@@ -1,6 +1,12 @@
 # Changelog
 
-## v1.17.0 (2026-12-21)
+## v1.17.1 (2026-12-21)
+
+- **Clock logo in the header on every page.** The clock icon from the World Time Converter title now sits just before the "UTC Time" logo on all pages (home, tools, city pages and the rest).
+- Cyan in the dark theme and deep blue in the light theme, same as the converter icon. Tapping it goes to the home page, like the logo text.
+- v1.17.0 is marked as the stable version.
+
+## v1.17.0 (2026-12-21) · stable
 
 - **New World Time Converter**, now 2nd in the header (right after Home) with a cyan **NEW** badge on every page. Same dark/light theme as the rest of the site.
 - Laid out like sp's design: title with a clock icon, a **date picker** and a **Search for a city** bar at the top, one panel with **Your Preferred Location** and **Select Cities (Up to 5)** chips, city cards, the time slider, a one-row **Meeting Planner** with a **Best Overlap** box and **Copy**, and a **World Map** with a dot and the local time for each city.

@@ -96,6 +96,19 @@ header {
     cursor: pointer;
 }
 
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    color: #38bdf8;
+}
+
 nav a {
 
     color: var(--text-secondary);
@@ -4330,6 +4343,9 @@ html[data-theme="light"] header {
 }
 html[data-theme="light"] .logo {
     color: #0f172a;
+}
+html[data-theme="light"] .logo-icon {
+    color: #0369a1;
 }
 html[data-theme="light"] nav a {
     color: var(--text-secondary);
