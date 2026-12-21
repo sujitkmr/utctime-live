@@ -5,11 +5,11 @@
 
     <meta charset="UTF-8">
 
-    <title>World Time Converter – One Time in Every City</title>
+    <title>World Time Converter – Compare Cities and Plan Meetings</title>
 
     <meta
         name="description"
-        content="Pick any date and time in one city and see the same moment in London, New York, India, Dubai, Tokyo, Sydney and 60+ other cities. Handles daylight saving.">
+        content="Compare the time in up to 5 cities with a 24-hour slider, 12/24 hour clock and daylight saving built in. Find the best meeting time across time zones.">
 
     <meta
         name="viewport"
@@ -25,15 +25,15 @@
     <meta name="theme-color" content="#020617">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="UTC Time Live">
-    <meta property="og:title" content="World Time Converter – One Time in Every City">
-    <meta property="og:description" content="Pick any date and time in one city and see the same moment in London, New York, India, Dubai, Tokyo, Sydney and 60+ other cities. Handles daylight saving.">
+    <meta property="og:title" content="World Time Converter – Compare Cities and Plan Meetings">
+    <meta property="og:description" content="Compare the time in up to 5 cities with a 24-hour slider, 12/24 hour clock and daylight saving built in. Find the best meeting time across time zones.">
     <meta property="og:url" content="https://utctime.live/world-time-converter.html">
     <meta property="og:image" content="https://utctime.live/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="World Time Converter – One Time in Every City">
-    <meta name="twitter:description" content="Pick any date and time in one city and see the same moment in London, New York, India, Dubai, Tokyo, Sydney and 60+ other cities. Handles daylight saving.">
+    <meta name="twitter:title" content="World Time Converter – Compare Cities and Plan Meetings">
+    <meta name="twitter:description" content="Compare the time in up to 5 cities with a 24-hour slider, 12/24 hour clock and daylight saving built in. Find the best meeting time across time zones.">
     <meta name="twitter:image" content="https://utctime.live/og-image.png">
     <script type="application/ld+json">
 {
@@ -43,7 +43,7 @@
       "@type": "WebApplication",
       "name": "World Time Converter",
       "url": "https://utctime.live/world-time-converter.html",
-      "description": "Pick any date and time in one city and see the same moment in London, New York, India, Dubai, Tokyo, Sydney and 60+ other cities. Handles daylight saving.",
+      "description": "Compare the time in up to 5 cities with a 24-hour slider, 12/24 hour clock and daylight saving built in. Find the best meeting time across time zones.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
@@ -83,7 +83,7 @@
           "name": "How do I convert a time to several time zones at once?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pick the city, date and time you know, and the converter lists the matching time in every city on your list straight away. You don't need to convert one pair at a time."
+            "text": "Add the cities you need, then drag the slider to the time you know in your preferred city. Every city card shows the matching local time and date straight away."
           }
         },
         {
@@ -99,15 +99,23 @@
           "name": "Does it handle daylight saving time?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Each city is converted with its official time zone rules for the date you choose, so a time in July and a time in January can give different answers for places like London, New York or Sydney."
+            "text": "Yes. Each city is converted with its official time zone rules for the date you choose, so a time in July and a time in January can give different answers for places like London, New York or Sydney. On the day the clocks change, the page tells you."
           }
         },
         {
           "@type": "Question",
-          "name": "How is this different from the time zone converter?",
+          "name": "Why can I only add 5 cities?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The time zone converter turns one time zone into one other. This page turns one time into many cities at once, which is quicker for events and team announcements. To find a time that suits everyone, use the meeting planner."
+            "text": "Five cities keep the cards and the meeting planner easy to read on a phone. Remove a city with × to add another. Your preferred location can't be removed, only changed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the meeting planner pick the best time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It checks every 15 minutes of your preferred city's day and keeps the times when the whole meeting is inside working hours in every city. The best time is the one furthest from the start and end of everyone's working day. If no time suits everyone, it shows the time that suits the most cities."
           }
         }
       ]
@@ -116,12 +124,12 @@
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.16.0" defer></script>
+    <script src="analytics.js?v=1.17.0" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.16.0">
+        href="style.css?v=1.17.0">
 
 </head>
 
@@ -148,10 +156,10 @@
 
     <nav id="siteNav" class="site-nav" aria-label="Main">
         <a href="index.html">Home</a>
+        <a href="world-time-converter.html" class="nav-new" aria-current="page">World Time Converter <span class="new-badge">New</span></a>
         <a href="work-hours.html">Work Hours</a>
         <a href="city-times.html">City to City</a>
         <a href="meeting-planner.html">Meeting Planner</a>
-        <a href="world-time-converter.html" aria-current="page">Time Converter</a>
         <a href="unix-timestamp.html">Unix Time</a>
     </nav>
 
@@ -159,79 +167,162 @@
 
 <main class="tool-page">
 
-    <div class="tool-wrap">
+    <div class="tool-wrap wtc-wrap" id="wtcApp">
 
-        <section class="tool-card">
+        <section class="tool-card wtc-top">
 
-            <h1 class="center">World Time Converter</h1>
-
-            <p class="lead center">Pick a time in one city and see what time it is everywhere else.</p>
-
-            <div class="form-row">
-                <div class="field">
-                    <label for="wcFrom">City</label>
-                    <select id="wcFrom"></select>
+            <div class="wtc-hero">
+                <div class="wtc-title">
+                    <svg class="wtc-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 12v13l8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div>
+                        <h1>World Time <span>Converter</span></h1>
+                        <p class="lead">Compare time across cities. Plan across time zones.</p>
+                    </div>
                 </div>
-                <div class="field">
-                    <label for="wcDate">Date</label>
-                    <input type="date" id="wcDate">
+                <div class="wtc-hero-tools">
+                    <label class="wtc-date-field" for="wtcDate"><span class="sr-only">Date</span><input type="date" id="wtcDate"></label>
+                    <div class="wtc-topsearch" id="wtcTopSlot">
+                        <svg class="wtc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                        <input class="search-input" id="wtcTopSearch" type="search" placeholder="Search for a city…" aria-label="Search for a city to add" autocomplete="off" aria-controls="wtcPicker">
+                    </div>
                 </div>
-                <div class="field">
-                    <label for="wcTime">Time</label>
-                    <input type="time" id="wcTime">
-                </div>
-                <button class="btn" id="wcNow" type="button">Now</button>
             </div>
 
-            <p class="cv-result" id="wcHeadline" aria-live="polite">Loading the converter…</p>
+            <div class="wtc-setup">
 
-            <div class="toggle">
-                <button id="btn24" class="active" type="button">24 Hour</button>
-                <button id="btn12" type="button">12 Hour (AM/PM)</button>
+                <div class="wtc-pref" id="wtcPrefSlot">
+                    <p class="wtc-label"><span class="wtc-gold" aria-hidden="true">★</span> Your Preferred Location <span class="wtc-info" title="Times and the meeting planner are shown for this city first. It can't be removed, only changed." aria-label="About preferred location" role="img">ⓘ</span></p>
+                    <div class="wtc-pref-row">
+                        <span class="wtc-flag wtc-flag-lg" id="wtcPrefFlag" aria-hidden="true"></span>
+                        <div class="wtc-pref-text">
+                            <strong id="wtcPrefName">Loading…</strong>
+                            <small id="wtcPrefZone"></small>
+                        </div>
+                        <button class="btn wtc-change" id="wtcChange" type="button" aria-expanded="false" aria-controls="wtcPicker">Change</button>
+                    </div>
+                </div>
+
+                <div class="wtc-select" id="wtcAddSlot">
+                    <div class="wtc-select-head">
+                        <p class="wtc-label"><span aria-hidden="true">👥</span> Select Cities (Up to 5) <span class="wtc-count" id="wtcCount">1 of 5</span></p>
+                        <button class="btn primary wtc-addbtn" id="wtcAddBtn" type="button" aria-expanded="false" aria-controls="wtcPicker">+ Add City ▾</button>
+                    </div>
+                    <ul class="wtc-chips" id="wtcChips" aria-label="Selected cities"></ul>
+                </div>
+
+                <div class="wtc-picker" id="wtcPicker" role="dialog" aria-labelledby="wtcPickTitle" hidden>
+                    <div class="wtc-pick-head">
+                        <strong id="wtcPickTitle">Add a city</strong>
+                        <button class="wc-x wtc-pick-close" id="wtcPickClose" type="button" aria-label="Close">×</button>
+                    </div>
+                    <input class="search-input" id="wtcSearch" type="search" placeholder="Search city, country or time zone…" aria-label="Search city, country or time zone" autocomplete="off">
+                    <p class="wtc-pick-note" id="wtcPickNote" hidden></p>
+                    <ul class="wtc-results" id="wtcResults"></ul>
+                    <p class="wtc-showing" id="wtcShowing"></p>
+                </div>
+
+            </div>
+
+            <div class="wc-list wtc-cards" id="wtcCards" aria-live="polite"></div>
+
+            <div class="wtc-slider-box">
+                <div class="wtc-slider-top">
+                    <p class="wtc-slider-label" id="wtcSliderLabel"></p>
+                    <div class="wtc-controls">
+                        <div class="toggle wtc-format">
+                            <button id="btn12" type="button">12 h</button>
+                            <button id="btn24" class="active" type="button">24 h</button>
+                        </div>
+                        <button class="btn" id="wtcNow" type="button">Reset to Now</button>
+                    </div>
+                </div>
+                <input class="wtc-slider" id="wtcSlider" type="range" min="0" max="1425" step="15" value="720" aria-label="Time of day in your preferred city">
+                <div class="wtc-ticks" id="wtcTicks" aria-hidden="true"></div>
+                <p class="wtc-dst" id="wtcDst" hidden></p>
             </div>
 
         </section>
 
-        <section class="tool-card">
+        <section class="tool-card wtc-meet">
 
-            <h2>The same moment around the world</h2>
-
-            <p class="muted" id="wcCount">16 cities. Night-time (10 PM to 7 AM) is dimmed.</p>
-
-            <div class="wc-list" id="wcList"></div>
-
-            <div class="form-row wc-add">
-                <div class="field">
-                    <label for="wcAddCity">Add a city</label>
-                    <select id="wcAddCity"></select>
+            <div class="wtc-meet-row">
+                <div class="wtc-meet-title">
+                    <span class="wtc-meet-ico" aria-hidden="true">📅</span>
+                    <div>
+                        <h2>Meeting Planner</h2>
+                        <p class="muted">Find the best time for your international meeting.</p>
+                    </div>
                 </div>
-                <button class="btn primary" id="wcAdd" type="button">+ Add city</button>
-                <button class="btn" id="wcReset" type="button">Reset list</button>
-                <button class="btn" id="wcShare" type="button">Copy share link</button>
+                <div class="field">
+                    <label for="wtcDuration">Meeting Duration</label>
+                    <select id="wtcDuration">
+                        <option value="30">30 min</option>
+                        <option value="45">45 min</option>
+                        <option value="60" selected>60 min</option>
+                        <option value="90">90 min</option>
+                        <option value="120">120 min</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="wtcWork">Working Hours (Optional)</label>
+                    <select id="wtcWork">
+                        <option value="7-16">7 AM – 4 PM</option>
+                        <option value="8-17">8 AM – 5 PM</option>
+                        <option value="9-17">9 AM – 5 PM</option>
+                        <option value="9-18" selected>9 AM – 6 PM</option>
+                        <option value="10-18">10 AM – 6 PM</option>
+                        <option value="10-19">10 AM – 7 PM</option>
+                        <option value="8-20">8 AM – 8 PM</option>
+                        <option value="7-22">7 AM – 10 PM (awake)</option>
+                    </select>
+                </div>
+                <button type="button" class="wtc-best" id="wtcBest" aria-live="polite"></button>
+                <button class="btn wtc-copy" id="wtcCopy" type="button">⧉ Copy</button>
             </div>
+
+            <details class="wtc-more">
+                <summary>More times and working hours</summary>
+                <div class="wtc-meet-result" id="wtcMeetResult"></div>
+                <div class="wtc-strip" id="wtcStrip"></div>
+                <p class="muted wtc-strip-key">Green bars are each city's working hours, drawn on your preferred city's day (midnight to midnight). Blue is when everyone is at work.</p>
+            </details>
+
+        </section>
+
+        <section class="tool-card wtc-mapcard">
+
+            <div class="wtc-map-head">
+                <h2><span aria-hidden="true">🌐</span> World Map</h2>
+                <a href="city-times.html">View All Cities →</a>
+            </div>
+
+            <div class="wtc-map" id="wtcMap" role="img" aria-label="World map with your cities"></div>
+
+            <ul class="wtc-map-legend" id="wtcMapLegend" aria-hidden="true"></ul>
 
         </section>
 
         <section class="tool-card faq page-guide">
 
-            <h2>Convert one time to every time zone</h2>
+            <h2>Compare time zones and plan meetings</h2>
 
-            <p>Planning a webinar, a product launch or a call with people in many countries? Enter the time once, in the city where you are, and the converter shows the same moment in every other city on your list, with the date, the time difference and the local time zone name. When the date changes across the world, the card says "next day" or "day before".</p>
-            <p>The list starts with 16 major cities and you can add any of more than 60, from Honolulu to Auckland. Your list is saved in this browser, and daylight saving time is applied for the exact date you pick.</p>
+            <p>Working with people in other countries? Set your preferred location, add up to four more cities and see the local time, date, time zone and UTC offset in each one. Drag the 24-hour slider or pick a date, and every city updates at once. When the date is different in another city, its card says "+1 day" or "−1 day".</p>
+            <p>The Meeting Planner below uses the same cities. Choose how long the meeting is and your working hours, and it finds the times when everyone is at work, using each city's real time zone rules for that date, including daylight saving time. Your cities, favourites and 12/24 hour choice are saved in this browser.</p>
 
             <h3>How to use it</h3>
 
             <ol>
-                <li>Choose your <strong>City</strong>, then the <strong>Date</strong> and <strong>Time</strong>. Press <strong>Now</strong> to go back to the current time.</li>
-                <li>Read the time in every city below. Cards where it's night are dimmed.</li>
-                <li>Add or remove cities, and press <strong>Copy share link</strong> to send the same time to others.</li>
+                <li>Check <strong>Your Preferred Location</strong>. Press <strong>Change</strong> to pick another one.</li>
+                <li>Type in <strong>Search for a city</strong> at the top, or press <strong>+ Add City</strong>, and search by city, country or time zone (for example "Dubai", "Japan", "EST" or "+5:30"). Tap ☆ in the list to make a city a favourite.</li>
+                <li>Drag the slider, or pick a date at the top, to compare another time. Press <strong>Reset to Now</strong> to go back.</li>
+                <li>In the Meeting Planner, tap <strong>Best Overlap</strong> to see it on the city cards, or press <strong>Copy</strong> for your invite. Open <strong>More times</strong> for other choices.</li>
             </ol>
 
             <h3>Common questions</h3>
 
             <details>
                 <summary>How do I convert a time to several time zones at once?</summary>
-                <p>Pick the city, date and time you know, and the converter lists the matching time in every city on your list straight away. You don't need to convert one pair at a time.</p>
+                <p>Add the cities you need, then drag the slider to the time you know in your preferred city. Every city card shows the matching local time and date straight away.</p>
             </details>
             <details>
                 <summary>What time is 9 AM IST in London, New York and Dubai?</summary>
@@ -239,11 +330,15 @@
             </details>
             <details>
                 <summary>Does it handle daylight saving time?</summary>
-                <p>Yes. Each city is converted with its official time zone rules for the date you choose, so a time in July and a time in January can give different answers for places like London, New York or Sydney.</p>
+                <p>Yes. Each city is converted with its official time zone rules for the date you choose, so a time in July and a time in January can give different answers for places like London, New York or Sydney. On the day the clocks change, the page tells you.</p>
             </details>
             <details>
-                <summary>How is this different from the time zone converter?</summary>
-                <p>The <a href="time-zones.html">time zone converter</a> turns one time zone into one other. This page turns one time into many cities at once, which is quicker for events and team announcements. To find a time that suits everyone, use the <a href="meeting-planner.html">meeting planner</a>.</p>
+                <summary>Why can I only add 5 cities?</summary>
+                <p>Five cities keep the cards and the meeting planner easy to read on a phone. Remove a city with × to add another. Your preferred location can't be removed, only changed.</p>
+            </details>
+            <details>
+                <summary>How does the meeting planner pick the best time?</summary>
+                <p>It checks every 15 minutes of your preferred city's day and keeps the times when the whole meeting is inside working hours in every city. The best time is the one furthest from the start and end of everyone's working day. If no time suits everyone, it shows the time that suits the most cities.</p>
             </details>
 
             <p class="related">Related: <a href="meeting-planner.html">Meeting planner</a> · <a href="city-times.html">City to city time</a> · <a href="time-zones.html">Time zones</a> · <a href="index.html">UTC time now</a></p>
@@ -284,18 +379,18 @@
     </div>
 
     <div class="footer-version">
-        <a href="sitemap.html#changes" title="Site version: see what changed">v1.16.0</a>
+        <a href="sitemap.html#changes" title="Site version: see what changed">v1.17.0</a>
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.16.0"></script>
+<script src="tools.js?v=1.17.0"></script>
 
-<script src="cities.js?v=1.16.0"></script>
+<script src="cities.js?v=1.17.0"></script>
 
-<script src="worldconv.js?v=1.16.0"></script>
+<script src="worldconv.js?v=1.17.0"></script>
 
-<script src="nav.js?v=1.16.0" defer></script>
+<script src="nav.js?v=1.17.0" defer></script>
 
 </body>
 </html>

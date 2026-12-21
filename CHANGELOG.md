@@ -1,6 +1,20 @@
 # Changelog
 
-## v1.16.0 (2026-12-17)
+## v1.17.0 (2026-12-21)
+
+- **New World Time Converter**, now 2nd in the header (right after Home) with a cyan **NEW** badge on every page. Same dark/light theme as the rest of the site.
+- Laid out like sp's design: title with a clock icon, a **date picker** and a **Search for a city** bar at the top, one panel with **Your Preferred Location** and **Select Cities (Up to 5)** chips, city cards, the time slider, a one-row **Meeting Planner** with a **Best Overlap** box and **Copy**, and a **World Map** with a dot and the local time for each city.
+- **Your preferred location** is shown first with a ★. It can't be removed by accident, only replaced with **Change**. It starts as your own city.
+- **Up to 5 cities.** **+ Add City** opens a search list (city, country, time zone like "IST" or "Asia/Dubai", or offset like "+5:30") with flags, about 7 rows at a time and a scrollbar through all 158 cities. Duplicates and a 6th city are blocked. Tap ☆ to keep favourites at the top.
+- **City cards** show local time, date, time zone, UTC offset, the difference from your city and "+1 day" / "−1 day" when the date changes.
+- **24-hour slider**, date picker, **12 h / 24 h** switch and **Reset to Now**. A note appears on days when clocks change for daylight saving.
+- **Meeting Planner** on the same page: pick meeting duration and working hours, see the best overlap (tap it to see it on the cards) and **Copy** it. **More times and working hours** shows the best 3 times and a working-hours bar per city.
+- Your preferred city, cities, favourites, 12/24 hour choice and meeting settings are saved in this browser and restored next time.
+- 98 more cities in the shared city list (the separate Meeting Planner page gets them too).
+- Added automated tests (`npm test`): 13 unit tests for time zone maths and 16 browser tests.
+- v1.16.0 is marked as the stable version.
+
+## v1.16.0 (2026-12-17) · stable
 
 - **Light and dark theme switch** in the header on every page. Tap **☀ Light** to switch to a bright theme, or **☾ Dark** to go back. Dark stays the default, and the choice is remembered on every page and on the next visit (no dark flash on page load).
 - Every page and tool is readable in the light theme: clocks, converters, tables, the Meeting Planner, Work Hours, calendar, Unix timestamp tools and all 1,228 city pages. The light colours are built automatically from the dark ones by `scripts/theme.py`, so future pages get both themes.
