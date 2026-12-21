@@ -256,6 +256,25 @@ const UTL = (function () {
         } catch (e) { /* audio not available */ }
     }
 
+    /* Next moment a zone's UTC offset changes (daylight saving), within about
+       400 days: { at: Date, from, to } in minutes, or null (v1.20.0) */
+
+    function nextOffsetChange(zone, from = new Date()) {
+        const H = 3600000, start = offsetMinutes(zone, from), step = 7 * 24 * H, t0 = from.getTime();
+        for (let t = t0 + step; t < t0 + 400 * 24 * H; t += step) {
+            if (offsetMinutes(zone, new Date(t)) !== start) {
+                let a = t - step, b = t;
+                while (b - a > 60000) {
+                    const m = Math.floor((a + b) / 2);
+                    if (offsetMinutes(zone, new Date(m)) === start) a = m; else b = m;
+                }
+                const at = Math.floor(b / 60000) * 60000 > a ? Math.floor(b / 60000) * 60000 : b; // changes happen on whole minutes
+                return { at: new Date(at), from: start, to: offsetMinutes(zone, new Date(b)) };
+            }
+        }
+        return null;
+    }
+
     function escapeHtml(s) {
         return String(s).replace(/[&<>"']/g, c => ({
             "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
@@ -265,7 +284,7 @@ const UTL = (function () {
     return {
         pad, getFormat, bindFormatToggle, userTimeZone, offsetMinutes,
         formatOffset, zonedToDate, timeString, dateString, zoneName, dtf,
-        allTimeZones, isoWeek, dayOfYear, isLeap, beep, escapeHtml
+        allTimeZones, isoWeek, dayOfYear, isLeap, beep, escapeHtml, nextOffsetChange
     };
 
 })();

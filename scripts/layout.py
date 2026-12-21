@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.19.0"
+VERSION = "1.20.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -29,7 +29,8 @@ LASTMOD = "2026-12-21"  # sitemap date, bump with real content changes
 
 # Pages that are not tools (no WebApplication structured data)
 NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "city-times.html", "sitemap.html",
-             "about.html", "terms.html", "international-date-line.html", "time-format-guide.html"}
+             "about.html", "terms.html", "international-date-line.html", "time-format-guide.html",
+             "countries-and-cities.html"}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -50,7 +51,7 @@ HEADER_LINKS = [
 ]
 
 # Footer: every page grouped by category (sp, v1.19.0). Empty categories are
-# left out until their pages exist (Sun & Moon v1.20.0, Weather v1.21.0).
+# left out until their pages exist (Weather and Personal Tools: v1.21.0).
 FOOTER_GROUPS = [
     ("World Clock", [
         ("index.html", "UTC Clock and World Clock"),
@@ -86,6 +87,12 @@ FOOTER_GROUPS = [
         ("working-days.html", "Working Days Calculator"),
         ("work-hours.html", "Work Hours Tracker"),
     ]),
+    ("Sun & Moon", [
+        ("sunrise-sunset.html", "Sunrise and Sunset"),
+        ("sunrise-sunset.html#golden-hour", "Golden Hour and Twilight"),
+        ("sunrise-sunset.html#day-length", "Day Length"),
+        ("moonrise-moonset.html", "Moonrise and Moon Phase"),
+    ]),
     ("Time Information", [
         ("time-zones-by-country.html", "Time Zones by Country"),
         ("time-zones-by-city.html", "Time Zones by City"),
@@ -95,13 +102,19 @@ FOOTER_GROUPS = [
         ("faq.html", "FAQ"),
     ]),
     ("Popular Countries & Cities", [
+        ("time-in-india.html", "Time in India"),
+        ("time-in-united-states.html", "Time in the USA"),
+        ("time-in-united-kingdom.html", "Time in the UK"),
+        ("time-in-united-arab-emirates.html", "Time in the UAE"),
+        ("time-in-australia.html", "Time in Australia"),
+        ("time-in-canada.html", "Time in Canada"),
+        ("time-in-new-york.html", "Time in New York"),
+        ("time-in-london.html", "Time in London"),
+        ("time-in-dubai.html", "Time in Dubai"),
+        ("time-in-singapore.html", "Time in Singapore"),
         ("india-to-new-york.html", "India to New York"),
-        ("london-to-new-york.html", "London to New York"),
-        ("india-to-london.html", "India to London"),
-        ("dubai-to-india.html", "Dubai to India"),
         ("ist-to-pst.html", "IST to PST"),
-        ("ist-to-est.html", "IST to EST"),
-        ("sydney-to-london.html", "Sydney to London"),
+        ("countries-and-cities.html", "All Countries and Cities"),
     ]),
     ("About", [
         ("about.html", "About"),
@@ -114,7 +127,7 @@ FOOTER_GROUPS = [
 
 FOOTER_LINKS = [link for _, group in FOOTER_GROUPS for link in group]
 
-ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js", "cities.js", "meeting.js", "worldconv.js", "datecalc.js"]
+ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js", "cities.js", "meeting.js", "worldconv.js", "datecalc.js", "astro.js", "sunmoon.js"]
 
 
 # Runs before the page draws so a saved light theme never flashes dark (v1.16.0)
@@ -411,13 +424,15 @@ def page_group(name):
         return "zones"
     if m or name == "city-times.html":
         return "cities"
+    if name.startswith("time-in-") or name == "countries-and-cities.html":
+        return "places"
     return "main"
 
 
 def sitemap_page(names, titles, hist):
     """Body of sitemap.html: a readable list of every page plus what changed."""
     count = len(names)
-    groups = {"main": [], "zones": [], "cities": [], "info": []}
+    groups = {"main": [], "zones": [], "cities": [], "places": [], "info": []}
     for n in names:
         groups[page_group(n)].append(n)
     main_order = ["index.html"] + [h for h, _ in HEADER_LINKS if h in groups["main"] and h != "index.html"]
@@ -498,6 +513,15 @@ def sitemap_page(names, titles, hist):
             <h2>City to city time ({len(pairs)})</h2>
             <p class="map-note">All pairs on one page: <a href="city-times.html">City to City Time</a>. Tap a city to see its pages.</p>
 {city_blocks}
+
+            <h2>Time in countries and cities ({len(groups["places"])})</h2>
+            <p class="map-note">All on one page: <a href="countries-and-cities.html">Current Time in Countries and Cities</a>.</p>
+            <details class="map-group">
+                <summary>Show all {len(groups["places"])} pages</summary>
+                <ul class="pair-list">
+{link_list(groups["places"], titles)}
+                </ul>
+            </details>
 
             <h2>Help and info ({len(groups["info"])})</h2>
             <ul class="pair-list">
