@@ -1,6 +1,15 @@
 # Changelog
 
-## v1.19.0 (2026-12-21)
+## v1.20.0 (2026-12-21)
+
+- **New Sunrise and Sunset page:** sunrise, sunset, day length (and the change from the day before), solar noon, golden hour, blue hour, and civil, nautical and astronomical twilight, plus the next 7 days. Pick any of 157 cities or tap "Use my location" (it stays on your device).
+- **New Moonrise, Moonset and Moon Phase page:** moonrise and moonset, today's phase and how much is lit, the next new moon, first quarter, full moon and last quarter, and a moon phase calendar for the month.
+- All sun and moon times are worked out in the browser, with no outside service. Checked against two independent astronomy libraries: sun times within 1 to 2 minutes, moon times within a few minutes, phases within about 10 minutes.
+- **"Current time in" pages for 157 cities and 79 countries**, such as Time in India, Time in the United States and Time in London. Each has a live clock, time zone (IST, GMT/BST and so on), UTC offset, daylight saving dates, today's sunrise and sunset, differences with major cities and common questions. Country pages list every time zone and city in the country.
+- **New Countries and Cities page** listing them all. The footer gets a **Sun & Moon** section, and Popular Countries & Cities now links to the new pages. Time Zones by Country and by City link to them too.
+- v1.19.0 is marked as the stable version.
+
+## v1.19.0 (2026-12-21) · stable
 
 - **Organised footer on every page**, in categories: World Clock, Time Zone Tools, Calendar, Timers & Calculators, Time Information, Popular Countries & Cities, and About. Sun & Moon, Weather and Personal Tools join when their pages ship (v1.20.0 and v1.21.0).
 - **Fixed a broken link:** the footer's "How to Use" link went to a page that didn't exist. There is now a real How to Use page that explains every tool.
