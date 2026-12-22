@@ -219,6 +219,33 @@ test("home: 12/24 hour buttons, theme switch and phone menu", { skip }, async ()
     await ctx.close();
 });
 
+test("home: the world map stays behind the page and never catches a tap", { skip }, async () => {
+    for (const phone of [false, true]) {
+        const ctx = await context(phone);
+        const { page, errors } = await open(ctx, siteUrl);
+        const r = await page.evaluate(() => {
+            const map = document.querySelector(".home-map"), land = map.querySelector(".home-map-land");
+            const hits = [];
+            for (let x = 5; x < innerWidth; x += 40) for (let y = 5; y < innerHeight; y += 40) {
+                const el = document.elementFromPoint(x, y);
+                if (el && map.contains(el)) hits.push([x, y]);
+            }
+            return {
+                hits, hidden: map.getAttribute("aria-hidden"), dots: land.children.length, cities: document.querySelectorAll(".world-card").length,
+                image: getComputedStyle(land, "::before").backgroundImage, height: land.offsetHeight, wide: document.documentElement.scrollWidth > innerWidth
+            };
+        });
+        assert.deepEqual(r.hits, []);
+        assert.equal(r.hidden, "true");
+        assert.equal(r.dots, r.cities);
+        assert.match(r.image, /world-map\.svg/);
+        assert.ok(r.height > 300);
+        assert.equal(r.wide, false);
+        assert.deepEqual(errors, []);
+        await ctx.close();
+    }
+});
+
 test("old epoch-converter address still forwards, keeping its query", { skip }, async () => {
     const ctx = await context(false);
     const page = await ctx.newPage();
