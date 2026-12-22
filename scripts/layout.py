@@ -32,6 +32,29 @@ NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "
              "about.html", "terms.html", "international-date-line.html", "time-format-guide.html",
              "countries-and-cities.html", "my-events.html"}
 
+# Pages with the world map behind them: only pages about time around the world
+# (sp, v1.24.0), plus every "X to Y" and "Time in X" page. Not calculators,
+# calendars, timers, personal events, help or legal pages.
+MAP_PAGES = {"index.html", "current-time.html", "world-time-converter.html", "my-world-clock.html",
+             "time-zone.html", "time-zones.html", "time-zones-by-country.html", "time-zones-by-city.html",
+             "meeting-planner.html", "city-times.html", "countries-and-cities.html", "world-time-differences.html",
+             "daylight-saving-time.html", "gmt-vs-utc.html", "international-date-line.html"}
+
+
+def is_map_page(name):
+    return name in MAP_PAGES or name.startswith("time-in-") or ("-to-" in name and name != "how-to-use.html")
+
+
+def map_class(name, main_tag):
+    """Adds or removes the map-page class on a page's <main ...> tag."""
+    m = re.search(r' class="([^"]*)"', main_tag)
+    classes = [c for c in (m.group(1).split() if m else []) if c != "map-page"]
+    if is_map_page(name):
+        classes.append("map-page")
+    attr = f' class="{" ".join(classes)}"' if classes else ""
+    return main_tag.replace(m.group(0), attr, 1) if m else main_tag.replace("<main", "<main" + attr, 1)
+
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Old addresses kept as small redirect pages (not in the sitemap, no header/footer)
@@ -598,6 +621,7 @@ ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
 def render(name, text):
     text = add_seo(name, text)
     text = re.sub(r"<header>.*?</header>", lambda m: header(name), text, count=1, flags=re.S)
+    text = re.sub(r"<main\b[^>]*>", lambda m: map_class(name, m.group(0)), text, count=1)
     text = re.sub(r"<footer>.*?</footer>", lambda m: footer(name), text, count=1, flags=re.S)
     for asset in ASSETS:
         text = re.sub(

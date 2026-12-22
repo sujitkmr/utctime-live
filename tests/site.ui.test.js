@@ -219,10 +219,10 @@ test("home: 12/24 hour buttons, theme switch and phone menu", { skip }, async ()
     await ctx.close();
 });
 
-test("every kind of page has the world map behind it, and it never catches a tap", { skip }, async () => {
+test("pages about time around the world have the map behind them, other pages stay plain", { skip }, async () => {
     for (const phone of [false, true]) {
         const ctx = await context(phone);
-        for (const name of ["index.html", "world-time-converter.html", "india-to-new-york.html", "time-in-india.html", "privacy.html", "sitemap.html"]) {
+        for (const name of ["index.html", "world-time-converter.html", "india-to-new-york.html", "time-in-india.html", "time-zones.html"]) {
             const { page, errors } = await open(ctx, siteUrl + name);
             const r = await page.evaluate(() => {
                 const main = document.querySelector("main");
@@ -240,6 +240,11 @@ test("every kind of page has the world map behind it, and it never catches a tap
             }
             assert.equal(r.wide, false, name);
             assert.deepEqual(errors, []);
+            await page.close();
+        }
+        for (const name of ["privacy.html", "how-to-use.html", "age-calculator.html", "timer.html", "calendar.html", "work-hours.html"]) {
+            const { page } = await open(ctx, siteUrl + name);
+            assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("main"), "::before").content), "none", name);
             await page.close();
         }
         await ctx.close();
