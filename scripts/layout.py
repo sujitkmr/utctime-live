@@ -21,11 +21,11 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.23.0"
+VERSION = "1.24.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
-LASTMOD = "2026-12-22"  # sitemap date, bump with real content changes
+LASTMOD = "2026-12-23"  # sitemap date, bump with real content changes
 
 # Pages that are not tools (no WebApplication structured data)
 NOT_TOOLS = {"privacy.html", "faq.html", "how-to-use.html", "gmt-vs-utc.html", "city-times.html", "sitemap.html",

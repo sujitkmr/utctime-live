@@ -138,13 +138,13 @@ MANUAL = f"""
 {L} .site-nav a.nav-new {{
     color: #0e7490;
 }}
-{L} .home-map-land::before {{
+{L} main::before {{
     opacity: 0.2;
 }}
-{L} .home-map-land i {{
-    background: #0284c7;
+{L} .tool-card {{
+    backdrop-filter: blur(18px);
 }}
-{L} .home-main .world-card {{
+{L} .world-card {{
     backdrop-filter: blur(14px) brightness(1.4);
 }}
 /* blue / green / red filled controls keep white text */
