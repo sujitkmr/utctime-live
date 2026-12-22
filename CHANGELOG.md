@@ -1,6 +1,14 @@
 # Changelog
 
-## v1.22.0 (2026-12-22)
+## v1.23.0 (2026-12-22)
+
+- **World map behind the home page:** the same map as the World Time Converter now sits see-through behind the clocks, with a glowing dot for each of the 24 cities. It stays still while the page scrolls.
+- Works in the dark and light themes. Phones and tablets show a larger map centred on Europe, Africa and Asia.
+- The Unix Time card is now frosted glass like the clock cards, so its text stays easy to read over the map.
+- The map is decoration only: it can't be tapped, screen readers skip it, and it is left out when printing.
+- v1.22.0 is marked as the stable version.
+
+## v1.22.0 (2026-12-22) · stable
 
 - **Protected production build:** the live site can now be published from a build that contains only what browsers need. Scripts are minified and obfuscated (names shortened, text moved to a shuffled table), pages and styles are minified, developer comments are removed, and there are no source maps. Scripts, tests, notes and settings files are never published.
 - **Security policy on every page** (Content Security Policy): only the site's own scripts and Google Analytics can run, so injected scripts are blocked. Pages upgrade any http request to https.
