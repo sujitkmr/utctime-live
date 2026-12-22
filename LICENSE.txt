@@ -1,0 +1,34 @@
+UTCTime.live - Proprietary Software Licence
+Copyright (c) 2026 UTCTime.live. All rights reserved.
+
+1. Ownership. The source code, compiled and minified code, design, layout,
+   text, graphics and other material of the UTCTime.live website (the "Work")
+   belong to the owner of UTCTime.live and are protected by copyright law.
+
+2. What you may do. You may visit and use the website in a browser, link to any
+   page, and freely use the results the tools give you.
+
+3. What you may not do. Without prior written permission from the owner you may
+   not copy, modify, publish, distribute, sublicense, sell, mirror or host the
+   Work or any substantial part of it, or remove its copyright notices. You may
+   not reverse engineer the code to build a copy of the website, except where
+   the law gives you that right regardless of this licence.
+
+4. No licence by access. Being able to view or download the Work, including from
+   a public repository, does not give you any licence to it beyond section 2.
+   Rights granted to other GitHub users by GitHub's Terms of Service for public
+   repositories are not affected.
+
+5. No warranty. The Work is provided "as is", without warranty of any kind. To
+   the extent the law allows, the owner is not liable for any claim or damage
+   arising from the Work or its use.
+
+Third-party material
+--------------------
+The following is not owned by UTCTime.live and stays under its own terms:
+
+- Public holiday dates: generated with the Python "holidays" library
+  (MIT Licence), https://github.com/vacanza/holidays
+- World map outlines: Natural Earth (public domain) via world-atlas
+- Weather forecasts: MET Norway (CC BY 4.0), https://api.met.no
+- "This Day in History" content: Wikipedia contributors (CC BY-SA 4.0)

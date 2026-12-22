@@ -11,7 +11,7 @@ const path = require("path");
 let chromium;
 try { ({ chromium } = require("playwright")); } catch (e) { chromium = null; }
 
-const ROOT = path.join(__dirname, "..");
+const ROOT = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : path.join(__dirname, "..");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".xml": "text/xml", ".txt": "text/plain" };
 const NOW = new Date("2026-12-21T06:00:00Z");
 

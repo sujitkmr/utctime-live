@@ -1,6 +1,16 @@
 # Changelog
 
-## v1.21.0 (2026-12-21)
+## v1.22.0 (2026-12-22)
+
+- **Protected production build:** the live site can now be published from a build that contains only what browsers need. Scripts are minified and obfuscated (names shortened, text moved to a shuffled table), pages and styles are minified, developer comments are removed, and there are no source maps. Scripts, tests, notes and settings files are never published.
+- **Security policy on every page** (Content Security Policy): only the site's own scripts and Google Analytics can run, so injected scripts are blocked. Pages upgrade any http request to https.
+- **Copyright and licence:** a proprietary licence (LICENSE.txt), copyright notices in every page, script and stylesheet, and a Copyright and licence section in the Terms of Use.
+- **Light image deterrent:** right-click and drag are turned off on the world map only. Selecting text, copying, links and all keyboard shortcuts work as before.
+- **Automatic checks before every release:** no secrets or source files in the build, the same text, links and SEO as the source, and every tool's fields and buttons compared with the readable version. After publishing, the live site is checked too.
+- No change to the design, tools or page addresses. SECURITY.md explains the setup, the limits and how to go live.
+- v1.21.0 is marked as the stable version. It is the last version published as readable code.
+
+## v1.21.0 (2026-12-21) · stable
 
 - **New Weather page:** current weather, temperature, wind, humidity, pressure and rain, the next 24 hours and the coming days, for 157 cities or your own location, in °C or °F and in the city's local time. Free forecasts from MET Norway (CC BY 4.0, credited on the page), fetched by your browser with no API key and kept on your device for at least 30 minutes.
 - **New Birthday, Anniversary, Wedding, Exam and Event countdowns.** Birthdays show the age they'll turn and anniversaries which one it is, and both roll on every year by themselves. Wedding, exam and event countdowns can use a time and time zone.
