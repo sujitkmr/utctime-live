@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.24.0"
+VERSION = "1.25.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"
@@ -165,7 +165,7 @@ FOOTER_GROUPS = [
 
 FOOTER_LINKS = [link for _, group in FOOTER_GROUPS for link in group]
 
-ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js", "cities.js", "meeting.js", "worldconv.js", "datecalc.js", "astro.js", "sunmoon.js", "events.js", "personal.js", "weather.js", "citypage.js"]
+ASSETS = ["style.css", "tools.js", "nav.js", "script.js", "ads.js", "convert.js", "pair.js", "analytics.js", "epoch.js", "cities.js", "meeting.js", "worldconv.js", "datecalc.js", "astro.js", "sunmoon.js", "events.js", "personal.js", "weather.js", "citypage.js", "citytimes.js"]
 
 
 # Runs before the page draws so a saved light theme never flashes dark (v1.16.0)

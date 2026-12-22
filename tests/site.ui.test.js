@@ -178,7 +178,8 @@ describe("every field and button does the same as in the source", { concurrency:
                         window.pendingFetches++;
                         const done = () => setTimeout(() => window.pendingFetches--, 15);
                         const p = real(...a);
-                        p.then(done, done);
+                        // finished means the whole body is here, not only the headers
+                        p.then(r => r.clone().arrayBuffer()).then(done, done);
                         return p;
                     };
                 });

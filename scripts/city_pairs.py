@@ -451,17 +451,30 @@ def hub(pairs):
 
     <div class="tool-wrap">
 
+        <div class="pairs-intro">
+
+            <h1>City to City Time</h1>
+
+            <p>Pick two places to see live clocks, the time difference, a converter and the best time to meet.</p>
+
+            <p>Comparing more than two cities? Use the <a href="meeting-planner.html">Meeting Planner</a> or the <a href="world-time-converter.html">World Time Converter</a>.</p>
+
+        </div>
+
+        <form class="pairs-search" id="pairSearch" role="search">
+            <input class="search-input" id="pairQuery" type="search" placeholder="Search, e.g. IST to PST" aria-label="Search time zone pairs by city, country or time zone" autocomplete="off" enterkeyhint="search">
+            <button class="btn primary" type="submit">Search</button>
+        </form>
+
         <section class="tool-card">
 
-            <h1 class="center">City to City Time</h1>
+            <div id="pairResults" role="status" hidden>
+                <h2 id="pairResultsTitle">Results</h2>
+                <ul class="pair-list" id="pairResultsList"></ul>
+                <p id="pairNone" hidden>No matching pair. Check the spelling, or compare any two places in the <a href="world-time-converter.html">World Time Converter</a>.</p>
+            </div>
 
-            <p class="lead center">Pick two places to see live clocks, the time difference, a converter and the best time to meet.</p>
-
-            <p class="center">Comparing more than two cities? Use the <a href="meeting-planner.html">Meeting Planner</a> or the <a href="world-time-converter.html">World Time Converter</a>.</p>
-
-        </section>
-
-        <section class="tool-card">
+            <div id="pairAll">
 
             <h2>Popular time zone pairs</h2>
             <ul class="pair-list">
@@ -469,6 +482,8 @@ def hub(pairs):
             </ul>
 
 {chr(10).join(blocks)}
+
+            </div>
 
         </section>
 
@@ -481,6 +496,8 @@ def hub(pairs):
 <script src="tools.js"></script>
 
 <script src="nav.js" defer></script>
+
+<script src="citytimes.js" defer></script>
 
 </body>
 </html>
