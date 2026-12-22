@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.21.0 (2026-12-21)
+## v1.21.0 (2026-12-21) · stable
 
 - **New Weather page:** current weather, temperature, wind, humidity, pressure and rain, the next 24 hours and the coming days, for 157 cities or your own location, in °C or °F and in the city's local time. Free forecasts from MET Norway (CC BY 4.0, credited on the page), fetched by your browser with no API key and kept on your device for at least 30 minutes.
 - **New Birthday, Anniversary, Wedding, Exam and Event countdowns.** Birthdays show the age they'll turn and anniversaries which one it is, and both roll on every year by themselves. Wedding, exam and event countdowns can use a time and time zone.
