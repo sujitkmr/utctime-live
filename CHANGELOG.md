@@ -1,6 +1,12 @@
 # Changelog
 
-## v1.24.0 (2026-12-23)
+## v1.25.0 (2026-12-23)
+
+- **Simpler City to City page:** the heading and its two lines are now plain text instead of a card, with the same Meeting Planner and World Time Converter links. The popular time zone pairs sit higher on the page.
+- **New search box**, as wide as the popular pairs card: type a city, country or time zone (such as "IST to PST", "Japan" or "London India") and press Search or Enter. Clear the box to see the full lists again.
+- v1.24.0 is marked as the stable version.
+
+## v1.24.0 (2026-12-23) · stable
 
 - **World map behind the pages about time around the world:** the home page's see-through map with glowing city dots is now also behind the World Time Converter, Meeting Planner, My World Clock, Current Time, City to City and every "X to Y" page, every "Time in" page, and the time zone pages. Calculators, calendars, timers, sun and moon, weather, help and legal pages stay plain.
 - The map is softened and dimmed under cards, so clocks, forms and long text stay easy to read. It can't be tapped and is left out when printing.
