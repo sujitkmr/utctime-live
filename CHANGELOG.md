@@ -1,6 +1,13 @@
 # Changelog
 
-## v1.23.0 (2026-12-22)
+## v1.24.0 (2026-12-23)
+
+- **World map behind the pages about time around the world:** the home page's see-through map with glowing city dots is now also behind the World Time Converter, Meeting Planner, My World Clock, Current Time, City to City and every "X to Y" page, every "Time in" page, and the time zone pages. Calculators, calendars, timers, sun and moon, weather, help and legal pages stay plain.
+- The map is softened and dimmed under cards, so clocks, forms and long text stay easy to read. It can't be tapped and is left out when printing.
+- **Smaller main clocks:** the UTC and local time cards on the home page are 20% smaller in width and height.
+- v1.23.0 is marked as the stable version.
+
+## v1.23.0 (2026-12-22) · stable
 
 - **World map behind the home page:** the same map as the World Time Converter now sits see-through behind the clocks, with a glowing dot for each of the 24 cities. It stays still while the page scrolls.
 - Works in the dark and light themes. Phones and tablets show a larger map centred on Europe, Africa and Asia.

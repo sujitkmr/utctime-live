@@ -219,29 +219,34 @@ test("home: 12/24 hour buttons, theme switch and phone menu", { skip }, async ()
     await ctx.close();
 });
 
-test("home: the world map stays behind the page and never catches a tap", { skip }, async () => {
+test("pages about time around the world have the map behind them, other pages stay plain", { skip }, async () => {
     for (const phone of [false, true]) {
         const ctx = await context(phone);
-        const { page, errors } = await open(ctx, siteUrl);
-        const r = await page.evaluate(() => {
-            const map = document.querySelector(".home-map"), land = map.querySelector(".home-map-land");
-            const hits = [];
-            for (let x = 5; x < innerWidth; x += 40) for (let y = 5; y < innerHeight; y += 40) {
-                const el = document.elementFromPoint(x, y);
-                if (el && map.contains(el)) hits.push([x, y]);
+        for (const name of ["index.html", "world-time-converter.html", "india-to-new-york.html", "time-in-india.html", "time-zones.html"]) {
+            const { page, errors } = await open(ctx, siteUrl + name);
+            const r = await page.evaluate(() => {
+                const main = document.querySelector("main");
+                const layer = which => {
+                    const s = getComputedStyle(main, which);
+                    return { image: s.backgroundImage, position: s.position, z: s.zIndex, taps: s.pointerEvents, height: parseFloat(s.height) };
+                };
+                return { map: layer("::before"), dots: layer("::after"), wide: document.documentElement.scrollWidth > innerWidth };
+            });
+            assert.match(r.map.image, /world-map\.svg/, name);
+            assert.match(r.dots.image, /world-dots\.svg/, name);
+            for (const l of [r.map, r.dots]) {
+                assert.deepEqual([l.position, l.z, l.taps], ["fixed", "-1", "none"], name);
+                assert.ok(l.height > 300, name);
             }
-            return {
-                hits, hidden: map.getAttribute("aria-hidden"), dots: land.children.length, cities: document.querySelectorAll(".world-card").length,
-                image: getComputedStyle(land, "::before").backgroundImage, height: land.offsetHeight, wide: document.documentElement.scrollWidth > innerWidth
-            };
-        });
-        assert.deepEqual(r.hits, []);
-        assert.equal(r.hidden, "true");
-        assert.equal(r.dots, r.cities);
-        assert.match(r.image, /world-map\.svg/);
-        assert.ok(r.height > 300);
-        assert.equal(r.wide, false);
-        assert.deepEqual(errors, []);
+            assert.equal(r.wide, false, name);
+            assert.deepEqual(errors, []);
+            await page.close();
+        }
+        for (const name of ["privacy.html", "how-to-use.html", "age-calculator.html", "timer.html", "calendar.html", "work-hours.html"]) {
+            const { page } = await open(ctx, siteUrl + name);
+            assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("main"), "::before").content), "none", name);
+            await page.close();
+        }
         await ctx.close();
     }
 });
