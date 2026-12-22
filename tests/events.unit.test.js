@@ -7,7 +7,7 @@ const vm = require("vm");
 
 const ctx = { Date, Math, JSON, String, Number, Array, Map, Set, Object, RegExp, Intl, isNaN, isFinite, URLSearchParams, console, localStorage: undefined };
 vm.createContext(ctx);
-const root = path.join(__dirname, "..");
+const root = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : path.join(__dirname, "..");
 vm.runInContext(["tools.js", "events.js", "weather.js"].map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n;\n") +
     "\n;this.UTL = UTL; this.E = UTL_EVENTS; this.W = UTL_WEATHER;", ctx);
 const { E, W } = ctx;

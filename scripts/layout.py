@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-VERSION = "1.21.0"
+VERSION = "1.22.0"
 
 SITE = "https://utctime.live"
 SITE_NAME = "UTC Time Live"

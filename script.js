@@ -438,6 +438,10 @@ function setFormat(type) {
     updateTime();
 }
 
+btn24.addEventListener("click", () => setFormat("24"));
+
+btn12.addEventListener("click", () => setFormat("12"));
+
 /* ---------- INITIAL LOAD ---------- */
 
 updateTime();

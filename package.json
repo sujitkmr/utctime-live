@@ -1,8 +1,25 @@
 {
   "name": "utctime-live",
   "private": true,
-  "description": "Static site for utctime.live. No build step; this file only runs the tests.",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "description": "Static site for utctime.live. Readable source lives here; `npm run build` writes the protected production site to dist/.",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "build": "node build/build.mjs",
+    "verify": "node build/verify.mjs",
     "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "7.2.0",
+    "javascript-obfuscator": "5.12.2",
+    "lightningcss": "1.33.0",
+    "parse5": "8.1.1",
+    "playwright": "1.63.0",
+    "terser": "5.51.4"
+  },
+  "overrides": {
+    "minimatch": "^11.0.8"
   }
 }

@@ -8,7 +8,8 @@ const vm = require("vm");
 
 const ctx = { Date, Math, JSON, String, Number, Array, Map, Set, Object, RegExp };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "datecalc.js"), "utf8") + "\n;this.D = UTL_DATE;", ctx);
+const root = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : path.join(__dirname, "..");
+vm.runInContext(fs.readFileSync(path.join(root, "datecalc.js"), "utf8") + "\n;this.D = UTL_DATE;", ctx);
 const D = ctx.D;
 const p = s => D.parse(s);
 const plain = x => JSON.parse(JSON.stringify(x));
@@ -80,7 +81,7 @@ test("working days skip weekends and holidays", () => {
 });
 
 test("holiday files are valid, sorted and cover 2025-2030", () => {
-    const dir = path.join(__dirname, "..", "holidays");
+    const dir = path.join(root, "holidays");
     const files = fs.readdirSync(dir).filter(f => f.endsWith(".json"));
     assert.ok(files.length >= 50);
     for (const f of files) {

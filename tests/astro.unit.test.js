@@ -9,7 +9,7 @@ const vm = require("vm");
 
 const ctx = { Date, Math, JSON, String, Number, Array, Map, Set, Object, RegExp, Intl, isNaN, console };
 vm.createContext(ctx);
-const root = path.join(__dirname, "..");
+const root = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : path.join(__dirname, "..");
 vm.runInContext(["tools.js", "astro.js"].map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n;\n") +
     "\n;this.UTL = UTL; this.A = UTL_ASTRO;", ctx);
 const { UTL, A } = ctx;

@@ -46,3 +46,20 @@
 
     paint();
 })();
+
+/* Ownership notice and a light deterrent against casual image saving (v1.22.0).
+   Only the right-click menu and dragging on the site's own artwork are affected.
+   Text selection, copying, links, form fields and every keyboard shortcut are left alone. */
+(function () {
+    const ART = "img, .wtc-map";
+
+    function ownArt(e) {
+        const el = e.target instanceof Element && !e.target.closest("a, button, input, select, textarea") && e.target.closest(ART);
+        return el && (el.tagName !== "IMG" || el.src.startsWith(location.origin));
+    }
+
+    ["contextmenu", "dragstart"].forEach(type =>
+        document.addEventListener(type, e => { if (ownArt(e)) e.preventDefault(); }));
+
+    console.info("© 2026 UTCTime.live. All rights reserved. This code is proprietary: https://utctime.live/terms.html#copyright");
+})();
