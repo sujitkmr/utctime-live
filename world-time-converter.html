@@ -124,12 +124,12 @@
 }
     </script>
     <!-- Google Analytics (ID is set in analytics.js; off until set) -->
-    <script src="analytics.js?v=1.24.0" defer></script>
+    <script src="analytics.js?v=1.24.1" defer></script>
     <!-- seo:end -->
 
     <link
         rel="stylesheet"
-        href="style.css?v=1.24.0">
+        href="style.css?v=1.24.1">
 
 </head>
 
@@ -192,10 +192,10 @@
                 <div class="wtc-pref" id="wtcPrefSlot">
                     <p class="wtc-label"><span class="wtc-gold" aria-hidden="true">★</span> Your Preferred Location <span class="wtc-info" title="Times and the meeting planner are shown for this city first. It can't be removed, only changed." aria-label="About preferred location" role="img">ⓘ</span></p>
                     <div class="wtc-pref-row">
-                        <span class="wtc-flag wtc-flag-lg" id="wtcPrefFlag" aria-hidden="true"></span>
+                        <span class="wtc-flag wtc-flag-lg" id="wtcPrefFlag" aria-hidden="true">🌐</span>
                         <div class="wtc-pref-text">
                             <strong id="wtcPrefName">Loading…</strong>
-                            <small id="wtcPrefZone"></small>
+                            <small id="wtcPrefZone">&nbsp;</small>
                         </div>
                         <button class="btn wtc-change" id="wtcChange" type="button" aria-expanded="false" aria-controls="wtcPicker">Change</button>
                     </div>
@@ -206,7 +206,8 @@
                         <p class="wtc-label"><span aria-hidden="true">👥</span> Select Cities (Up to 5) <span class="wtc-count" id="wtcCount">1 of 5</span></p>
                         <button class="btn primary wtc-addbtn" id="wtcAddBtn" type="button" aria-expanded="false" aria-controls="wtcPicker">+ Add City ▾</button>
                     </div>
-                    <ul class="wtc-chips" id="wtcChips" aria-label="Selected cities"></ul>
+                    <!-- default cities, shown before the script runs so the page does not jump; worldconv.js replaces them -->
+                    <ul class="wtc-chips" id="wtcChips" aria-label="Selected cities"><li class="wtc-chip wtc-chip-pref" data-slug="india"><span class="wtc-flag" aria-hidden="true">🇮🇳</span><span class="wtc-chip-text"><b>India</b><small>IST</small></span><span class="wtc-star" aria-hidden="true">★</span></li><li class="wtc-chip" data-slug="new-york"><span class="wtc-flag" aria-hidden="true">🇺🇸</span><span class="wtc-chip-text"><b>New York</b><small>EST</small></span><span class="wc-x" aria-hidden="true">×</span></li><li class="wtc-chip" data-slug="london"><span class="wtc-flag" aria-hidden="true">🇬🇧</span><span class="wtc-chip-text"><b>London</b><small>GMT</small></span><span class="wc-x" aria-hidden="true">×</span></li><li class="wtc-chip" data-slug="dubai"><span class="wtc-flag" aria-hidden="true">🇦🇪</span><span class="wtc-chip-text"><b>Dubai</b><small>GST</small></span><span class="wc-x" aria-hidden="true">×</span></li><li class="wtc-chip" data-slug="singapore"><span class="wtc-flag" aria-hidden="true">🇸🇬</span><span class="wtc-chip-text"><b>Singapore</b><small>SGT</small></span><span class="wc-x" aria-hidden="true">×</span></li></ul>
                 </div>
 
                 <div class="wtc-picker" id="wtcPicker" role="dialog" aria-labelledby="wtcPickTitle" hidden>
@@ -454,18 +455,18 @@
     </div>
 
     <div class="footer-version">
-        <a href="sitemap.html#changes" title="Site version: see what changed">v1.24.0</a>
+        <a href="sitemap.html#changes" title="Site version: see what changed">v1.24.1</a>
     </div>
 
 </footer>
 
-<script src="tools.js?v=1.24.0"></script>
+<script src="tools.js?v=1.24.1"></script>
 
-<script src="cities.js?v=1.24.0"></script>
+<script src="cities.js?v=1.24.1"></script>
 
-<script src="worldconv.js?v=1.24.0"></script>
+<script src="worldconv.js?v=1.24.1"></script>
 
-<script src="nav.js?v=1.24.0" defer></script>
+<script src="nav.js?v=1.24.1" defer></script>
 
 </body>
 </html>

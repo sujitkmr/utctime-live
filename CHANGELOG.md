@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.24.1 (2026-12-23)
+
+- **World Time Converter** no longer jumps while it loads. The default cities and the preferred-location line are now in the page from the start, so nothing moves when the script fills them in.
+- Google's Lighthouse test (phone): layout shift 0.279 to 0, speed score 80 to 94.
+
 ## v1.24.0 (2026-12-23)
 
 - **World map behind the pages about time around the world:** the home page's see-through map with glowing city dots is now also behind the World Time Converter, Meeting Planner, My World Clock, Current Time, City to City and every "X to Y" page, every "Time in" page, and the time zone pages. Calculators, calendars, timers, sun and moon, weather, help and legal pages stay plain.
